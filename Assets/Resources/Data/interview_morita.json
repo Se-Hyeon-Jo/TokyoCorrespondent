@@ -1,0 +1,439 @@
+{
+ "id": "morita",
+ "name": "모리타",
+ "title": "비서",
+ "role": "자민당 의원 비서",
+ "place": "외무성 근처 찻집",
+ "time": "오후 9시 30분",
+ "blurb": "말이 많고, 들은 말을 부풀린다.",
+ "opening": "아이고, 먼저 와 계셨네. 한잔 사려고 했는데 찻집이라 커피로 참지요.",
+ "openingFace": "soft",
+ "walkout": "기자 양반, 오늘은 여기까지 합시다.",
+ "timeout": "아차, 의원님 모시러 갈 시간이네요.",
+ "endBad": "모리타는 뒤도 돌아보지 않고 나갔다. 당분간 전화를 받지 않을 것 같다.",
+ "endGood": "모리타는 다음에는 자기가 사겠다며 웃고 나갔다.",
+ "endPlain": "모리타는 시계를 보며 서둘러 나갔다.",
+ "patience": 80,
+ "tension": 10,
+ "trust": 25,
+ "minutes": 30,
+ "facts": [
+  {
+   "id": "party",
+   "text": "자민당 안에서는 '배상'이라는 말을 꺼리는 분위기가 강하다"
+  },
+  {
+   "id": "split",
+   "text": "실무선에도 이 문구가 나중에 문제가 될 거라고 보는 사람이 있다"
+  },
+  {
+   "id": "name",
+   "text": "일본 쪽 실무선은 이 돈을 배상이라고 부르지 않으려 한다"
+  },
+  {
+   "id": "extra",
+   "text": "협정 밖에 따로 주는 돈이 있다"
+  },
+  {
+   "id": "oppose",
+   "text": "사회당이 국회 비준을 막으려 한다"
+  }
+ ],
+ "questions": [
+  {
+   "id": "mood",
+   "stance": "공감",
+   "text": "요즘 의원실은 어떻습니까? 다들 신경이 곤두서 있다던데요.",
+   "minutes": 2,
+   "answers": [
+    {
+     "line": "말도 마십시오. 비준까지 생각하면 올여름 휴가는 없는 겁니다.",
+     "face": "soft",
+     "patience": 5,
+     "tension": -4,
+     "trust": 8,
+     "flags": [
+      "warm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flatter",
+   "stance": "떠보기",
+   "text": "의원님 곁에서 제일 많이 들으시는 분 아닙니까.",
+   "minutes": 2,
+   "answers": [
+    {
+     "line": "하하, 그건 그렇지요. 제가 모르는 건 선생님도 모르십니다.",
+     "face": "soft",
+     "tension": -3,
+     "trust": 5,
+     "flags": [
+      "boast"
+     ],
+     "act": "cup",
+     "tell": "찻잔을 들고 어깨를 편다"
+    }
+   ],
+   "hint": "기분은 좋아지지만 말이 부풀 수 있다"
+  },
+  {
+   "id": "party",
+   "stance": "떠보기",
+   "text": "자민당 안에서는 '배상'이라는 말을 어떻게 받아들입니까?",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "그 말이 나오면 회의가 멈춥니다. 어떤 선생은 책상을 치고 나갔어요. 제가 바로 옆에서 봤습니다.",
+     "face": "wide",
+     "when": [
+      "flag:boast"
+     ],
+     "tension": 6,
+     "trust": 2,
+     "learn": "party",
+     "origin": "모리타",
+     "lie": true,
+     "tell": "말하는 동안 손이 점점 커진다"
+    },
+    {
+     "line": "그 말은 아무도 먼저 꺼내지 않습니다. 저도 들은 이야기지만요.",
+     "face": "side",
+     "when": [
+      "trust>=28"
+     ],
+     "tension": 8,
+     "learn": "party",
+     "origin": ""
+    },
+    {
+     "line": "글쎄요, 그런 말을 누가 입에 올리겠습니까.",
+     "face": "calm",
+     "patience": -4,
+     "tension": 4
+    }
+   ]
+  },
+  {
+   "id": "partySure",
+   "stance": "근거",
+   "text": "그 회의에 직접 계셨습니까?",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "…문밖에 있었습니다. 안에서 나온 우리 선생한테 들은 겁니다.",
+     "face": "worried",
+     "when": [
+      "trust>=36"
+     ],
+     "patience": -6,
+     "tension": 12,
+     "originOf": "party",
+     "origin": "모리타의 의원"
+    },
+    {
+     "line": "그럼요. 맨 앞자리였지요.",
+     "face": "soft",
+     "patience": -8,
+     "tension": 10,
+     "tell": "웃으면서 문 쪽을 본다",
+     "act": "door",
+     "originOf": "party",
+     "origin": "모리타",
+     "lie": true,
+     "flags": [
+      "liedParty"
+     ]
+    }
+   ],
+   "needs": [
+    "last:party",
+    "learned:party"
+   ],
+   "hint": "들은 말인지 본 일인지 가른다"
+  },
+  {
+   "id": "partyPress",
+   "stance": "압박",
+   "text": "비서는 그 회의에 못 들어간다고 들었습니다.",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "…이거 참. 예, 선생한테 들었습니다. 그래도 책상 치는 소리는 밖에서도 들렸어요.",
+     "face": "nervous",
+     "when": [
+      "patience>=50"
+     ],
+     "patience": -14,
+     "tension": 18,
+     "trust": -2,
+     "originOf": "party",
+     "origin": "모리타의 의원"
+    },
+    {
+     "line": "사람을 거짓말쟁이로 모십니까?",
+     "face": "angry",
+     "patience": -30,
+     "trust": -12
+    }
+   ],
+   "needs": [
+    "last:partySure",
+    "flag:liedParty"
+   ],
+   "hint": "눈치챈 것을 짚는다"
+  },
+  {
+   "id": "split",
+   "stance": "떠보기",
+   "text": "외무성 실무자들은 문구에 문제가 없다고 보던가요?",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "걱정하는 사람이 꽤 됩니다. 나중에 꼭 문제가 된다고요. 외무성에 대학 동창이 있어서 잘 압니다.",
+     "face": "worried",
+     "when": [
+      "trust>=30"
+     ],
+     "tension": 10,
+     "learn": "split",
+     "origin": ""
+    },
+    {
+     "line": "외무성 일은 외무성에 물으셔야지요.",
+     "face": "calm",
+     "patience": -4,
+     "tension": 4
+    }
+   ]
+  },
+  {
+   "id": "splitWho",
+   "stance": "떠보기",
+   "text": "그 동창은 누굽니까?",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "가와구치입니다. …실은 제가 걱정된다고 했더니 고개를 끄덕인 정도지요. 먼저 꺼낸 건 접니다.",
+     "face": "worried",
+     "when": [
+      "trust>=38"
+     ],
+     "patience": -6,
+     "tension": 14,
+     "originOf": "split",
+     "origin": "모리타",
+     "fix": "가와구치:split:모리타"
+    },
+    {
+     "line": "이름까지는 곤란합니다. 외무성 사람이라고만 해 두지요.",
+     "face": "side",
+     "patience": -5,
+     "tension": 10,
+     "tell": "답을 하기 전에 문 쪽을 봤다",
+     "act": "door",
+     "originOf": "split",
+     "origin": "외무성 사람",
+     "lie": true
+    }
+   ],
+   "needs": [
+    "learned:split"
+   ],
+   "hint": "최초 출처를 캔다"
+  },
+  {
+   "id": "kawa",
+   "stance": "근거",
+   "text": "가와구치 과장도 같은 말을 했습니다. 두 분이 서로에게 들은 겁니까?",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "…그 친구가 제 말을 옮겼군요. 맞습니다. 술자리에서 제가 먼저 꺼냈습니다.",
+     "face": "nervous",
+     "patience": -8,
+     "tension": 14,
+     "trust": -3,
+     "originOf": "split",
+     "origin": "모리타",
+     "fix": "가와구치:split:모리타"
+    }
+   ],
+   "needs": [
+    "learned:split",
+    "from:가와구치:split"
+   ],
+   "hint": "가와구치에게 들은 말과 맞춰 본다"
+  },
+  {
+   "id": "name",
+   "stance": "근거",
+   "text": "외무성은 배상이라는 말을 피한다고 들었습니다. 당에서 시킨 겁니까?",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "시켰다기보다, 그 말로는 국회를 못 넘는다고 일러 준 거지요. 우리 선생이 하신 말씀입니다.",
+     "face": "side",
+     "when": [
+      "trust>=30"
+     ],
+     "patience": -5,
+     "tension": 12,
+     "learn": "name",
+     "origin": "모리타의 의원"
+    },
+    {
+     "line": "저는 그런 이야기 들은 적 없습니다.",
+     "face": "annoyed",
+     "patience": -10,
+     "tension": 8
+    }
+   ],
+   "needs": [
+    "known:name"
+   ]
+  },
+  {
+   "id": "rumor",
+   "stance": "떠보기",
+   "text": "협정 밖에 따로 주는 돈이 있다는 말이 돕니다.",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "있지요. 꽤 큰돈이라고 합디다. 아니, 생각보다 더 클 수도 있고.",
+     "face": "wide",
+     "when": [
+      "flag:warm"
+     ],
+     "tension": 4,
+     "trust": 2,
+     "learn": "extra",
+     "origin": "",
+     "lie": true,
+     "tell": "말할수록 금액이 커진다"
+    },
+    {
+     "line": "저는 모르는 일입니다.",
+     "face": "side",
+     "patience": -5,
+     "tension": 6
+    }
+   ],
+   "hint": "익명 제보를 던져 본다"
+  },
+  {
+   "id": "rumorWho",
+   "stance": "압박",
+   "text": "누가 그렇게 말했습니까?",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "…누구라기보다, 다들 그러니까요.",
+     "face": "nervous",
+     "patience": -8,
+     "tension": 12,
+     "act": "cup",
+     "tell": "찻잔을 들었다가 마시지 않고 내려놓는다",
+     "originOf": "extra",
+     "origin": "",
+     "flags": [
+      "rumorEmpty"
+     ]
+    }
+   ],
+   "needs": [
+    "learned:extra"
+   ],
+   "hint": "최초 출처를 캔다"
+  },
+  {
+   "id": "oppose",
+   "stance": "떠보기",
+   "text": "비준은 순조롭겠습니까?",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "사회당이 끝까지 막겠다고 합니다. 우리 선생도 각오하고 계세요.",
+     "face": "worried",
+     "tension": 5,
+     "learn": "oppose",
+     "origin": "모리타의 의원"
+    }
+   ]
+  },
+  {
+   "id": "promise",
+   "stance": "공감",
+   "text": "이름은 쓰지 않겠습니다. 편하게 말씀하십시오.",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "그 말씀 믿겠습니다. 제 이름이 나가면 저는 당장 잘립니다.",
+     "face": "soft",
+     "patience": 8,
+     "tension": -10,
+     "trust": 12,
+     "promise": "모리타의 이름을 기사에 쓰지 않는다"
+    }
+   ],
+   "hint": "지켜야 할 약속이 생긴다"
+  },
+  {
+   "id": "silence",
+   "stance": "침묵",
+   "text": "아무 말 없이 기다린다.",
+   "minutes": 2,
+   "answers": [
+    {
+     "line": "……아니, 뭐. 사실 제가 조금 보탠 것도 있습니다.",
+     "face": "nervous",
+     "when": [
+      "tension>=40"
+     ],
+     "patience": -4,
+     "tension": 6,
+     "trust": 3,
+     "tell": "침묵을 견디지 못했다",
+     "act": "pause"
+    },
+    {
+     "line": "……커피가 쓰네요. 왜 말씀이 없으십니까?",
+     "face": "side",
+     "patience": -4,
+     "tension": 12
+    }
+   ],
+   "repeat": true
+  },
+  {
+   "id": "blame",
+   "stance": "압박",
+   "text": "말씀이 자꾸 달라집니다. 지어내신 겁니까?",
+   "minutes": 2,
+   "answers": [
+    {
+     "line": "…제가 말이 좀 앞섭니다. 하지만 없는 말을 만든 건 아니에요.",
+     "face": "worried",
+     "when": [
+      "trust>=42"
+     ],
+     "patience": -25,
+     "tension": 16,
+     "trust": -10
+    },
+    {
+     "line": "됐습니다! 다시는 부르지 마십시오.",
+     "face": "angry",
+     "patience": -80,
+     "trust": -25,
+     "end": true
+    }
+   ],
+   "needs": [
+    "asked:party"
+   ],
+   "hint": "자리를 뜰 수 있다"
+  }
+ ]
+}

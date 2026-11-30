@@ -1,0 +1,756 @@
+fileFormatVersion: 2
+guid: d4da594152738417f89449a403be1a22
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8367052511004369848
+    second: bob02_0
+  - first:
+      213: -1564692256517139711
+    second: bob02_1
+  - first:
+      213: -1888128890150064487
+    second: bob02_2
+  - first:
+      213: -3556409850500001158
+    second: bob02_3
+  - first:
+      213: -1029311472513566982
+    second: bob02_4
+  - first:
+      213: 9006063085783053078
+    second: bob02_5
+  - first:
+      213: -8248020753676089155
+    second: bob02_6
+  - first:
+      213: 4571889531235949720
+    second: bob02_7
+  - first:
+      213: -7328800927085343336
+    second: bob02_8
+  - first:
+      213: 5029425700985268883
+    second: bob02_9
+  - first:
+      213: 5317819742384744203
+    second: bob02_10
+  - first:
+      213: 6680940979674290176
+    second: bob02_11
+  - first:
+      213: 440752243441607073
+    second: bob02_12
+  - first:
+      213: 5815529485421423045
+    second: bob02_13
+  - first:
+      213: 4462107430586502003
+    second: bob02_14
+  - first:
+      213: -696335568901631796
+    second: bob02_15
+  - first:
+      213: 5476050736900554310
+    second: bob02_16
+  - first:
+      213: 3865743236213599533
+    second: bob02_17
+  - first:
+      213: 8884397742726558401
+    second: bob02_18
+  - first:
+      213: -6103475209136250345
+    second: bob02_19
+  - first:
+      213: -1024695574274211847
+    second: bob02_20
+  - first:
+      213: -5304547451773345040
+    second: bob02_21
+  - first:
+      213: -1135588204341843860
+    second: bob02_22
+  - first:
+      213: -2019730493510008290
+    second: bob02_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bob02_0
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 517
+        width: 1420
+        height: 1516
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b3a47f9dedbd1470800000000000000
+      internalID: 8367052511004369848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob02_1
+      rect:
+        serializedVersion: 2
+        x: 1587
+        y: 1716
+        width: 25
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 103dd7bcea8194ae0800000000000000
+      internalID: -1564692256517139711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob02_2
+      rect:
+        serializedVersion: 2
+        x: 1598
+        y: 1712
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99ee37437c40cc5e0800000000000000
+      internalID: -1888128890150064487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob02_3
+      rect:
+        serializedVersion: 2
+        x: 1729
+        y: 1447
+        width: 35
+        height: 521
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a725f39651815aec0800000000000000
+      internalID: -3556409850500001158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob02_4
+      rect:
+        serializedVersion: 2
+        x: 1809
+        y: 1447
+        width: 61
+        height: 535
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af638955ba627b1f0800000000000000
+      internalID: -1029311472513566982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob02_5
+      rect:
+        serializedVersion: 2
+        x: 1898
+        y: 1440
+        width: 90
+        height: 519
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6137bdc09a6fbfc70800000000000000
+      internalID: 9006063085783053078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob02_6
+      rect:
+        serializedVersion: 2
+        x: 1423
+        y: 992
+        width: 36
+        height: 403
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db8461d03d4298d80800000000000000
+      internalID: -8248020753676089155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob02_7
+      rect:
+        serializedVersion: 2
+        x: 1499
+        y: 1013
+        width: 31
+        height: 381
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89c55a54e4d927f30800000000000000
+      internalID: 4571889531235949720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob02_8
+      rect:
+        serializedVersion: 2
+        x: 1556
+        y: 995
+        width: 46
+        height: 396
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89d468fe26eda4a90800000000000000
+      internalID: -7328800927085343336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob02_9
+      rect:
+        serializedVersion: 2
+        x: 1629
+        y: 1024
+        width: 54
+        height: 376
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39a627b270c1cc540800000000000000
+      internalID: 5029425700985268883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob02_10
+      rect:
+        serializedVersion: 2
+        x: 1703
+        y: 1019
+        width: 44
+        height: 391
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b07e66471e0bcc940800000000000000
+      internalID: 5317819742384744203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob02_11
+      rect:
+        serializedVersion: 2
+        x: 1770
+        y: 1040
+        width: 59
+        height: 351
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00816d28c6877bc50800000000000000
+      internalID: 6680940979674290176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob02_12
+      rect:
+        serializedVersion: 2
+        x: 1271
+        y: 461
+        width: 89
+        height: 499
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a12b4884dddd1600800000000000000
+      internalID: 440752243441607073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob02_13
+      rect:
+        serializedVersion: 2
+        x: 1375
+        y: 471
+        width: 95
+        height: 473
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c9aa574149e4b050800000000000000
+      internalID: 5815529485421423045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob02_14
+      rect:
+        serializedVersion: 2
+        x: 1503
+        y: 422
+        width: 82
+        height: 531
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37b4dbd11179ced30800000000000000
+      internalID: 4462107430586502003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob02_15
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 507
+        width: 90
+        height: 433
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc0162b4d7e1656f0800000000000000
+      internalID: -696335568901631796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob02_16
+      rect:
+        serializedVersion: 2
+        x: 1721
+        y: 437
+        width: 54
+        height: 530
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64e39f0c127defb40800000000000000
+      internalID: 5476050736900554310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob02_17
+      rect:
+        serializedVersion: 2
+        x: 1815
+        y: 457
+        width: 41
+        height: 505
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2d6163edf0e5a530800000000000000
+      internalID: 3865743236213599533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob02_18
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 105
+        width: 50
+        height: 393
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c2bf7aeca8bb4b70800000000000000
+      internalID: 8884397742726558401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob02_19
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 110
+        width: 44
+        height: 387
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 712e70882a91c4ba0800000000000000
+      internalID: -6103475209136250345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob02_20
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 87
+        width: 169
+        height: 385
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ff7874edcc87c1f0800000000000000
+      internalID: -1024695574274211847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob02_21
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 80
+        width: 51
+        height: 395
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f2a8d282367266b0800000000000000
+      internalID: -5304547451773345040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob02_22
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 65
+        width: 42
+        height: 404
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c68a4157b849d30f0800000000000000
+      internalID: -1135588204341843860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob02_23
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 81
+        width: 39
+        height: 378
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e12cf4031d978f3e0800000000000000
+      internalID: -2019730493510008290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bob02_0: 8367052511004369848
+      bob02_1: -1564692256517139711
+      bob02_10: 5317819742384744203
+      bob02_11: 6680940979674290176
+      bob02_12: 440752243441607073
+      bob02_13: 5815529485421423045
+      bob02_14: 4462107430586502003
+      bob02_15: -696335568901631796
+      bob02_16: 5476050736900554310
+      bob02_17: 3865743236213599533
+      bob02_18: 8884397742726558401
+      bob02_19: -6103475209136250345
+      bob02_2: -1888128890150064487
+      bob02_20: -1024695574274211847
+      bob02_21: -5304547451773345040
+      bob02_22: -1135588204341843860
+      bob02_23: -2019730493510008290
+      bob02_3: -3556409850500001158
+      bob02_4: -1029311472513566982
+      bob02_5: 9006063085783053078
+      bob02_6: -8248020753676089155
+      bob02_7: 4571889531235949720
+      bob02_8: -7328800927085343336
+      bob02_9: 5029425700985268883
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

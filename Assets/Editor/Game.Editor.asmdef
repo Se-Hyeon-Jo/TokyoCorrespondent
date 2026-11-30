@@ -1,0 +1,1 @@
+{ "name": "Game.Editor", "references": ["Game", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Editor"], "includePlatforms": ["Editor"] }

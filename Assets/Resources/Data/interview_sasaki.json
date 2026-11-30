@@ -1,0 +1,400 @@
+{
+ "id": "sasaki",
+ "name": "사사키",
+ "title": "기자",
+ "role": "일본 신문 정치부 기자",
+ "place": "외무성 근처 찻집",
+ "time": "오후 11시",
+ "blurb": "주는 만큼 준다. 내가 준 말을 먼저 쓸 수 있다.",
+ "opening": "정보는 서로 나누는 거죠. 그쪽은 뭘 들고 왔습니까?",
+ "openingFace": "calm",
+ "walkout": "장사가 안 되는군요. 먼저 갑니다.",
+ "timeout": "마감입니다. 다음에 봅시다.",
+ "endBad": "사사키는 돈만 내려놓고 나갔다. 다음 거래는 없을 것 같다.",
+ "endGood": "사사키는 조인 날 기자실에서 보자며 나갔다.",
+ "endPlain": "사사키는 수첩을 덮고 나갔다.",
+ "patience": 75,
+ "tension": 15,
+ "trust": 18,
+ "minutes": 28,
+ "facts": [
+  {
+   "id": "sign",
+   "text": "조인은 6월 22일 도쿄에서 한다"
+  },
+  {
+   "id": "party",
+   "text": "자민당 안에서는 '배상'이라는 말을 꺼리는 분위기가 강하다"
+  },
+  {
+   "id": "split",
+   "text": "실무선에도 이 문구가 나중에 문제가 될 거라고 보는 사람이 있다"
+  },
+  {
+   "id": "name",
+   "text": "일본 쪽 실무선은 이 돈을 배상이라고 부르지 않으려 한다"
+  },
+  {
+   "id": "person",
+   "text": "개인이 입은 피해까지 정리되는지, 두 나라의 설명이 다르다"
+  },
+  {
+   "id": "oppose",
+   "text": "사회당이 국회 비준을 막으려 한다"
+  },
+  {
+   "id": "extra",
+   "text": "협정 밖에 따로 주는 돈이 있다"
+  }
+ ],
+ "questions": [
+  {
+   "id": "talk",
+   "stance": "공감",
+   "text": "밤늦게까지 고생하십니다. 그쪽도 조인 기사로 정신없겠습니다.",
+   "minutes": 2,
+   "answers": [
+    {
+     "line": "피차 마찬가지죠. 요즘은 집보다 기자실에서 더 잡니다.",
+     "face": "soft",
+     "patience": 4,
+     "tension": -4,
+     "trust": 6
+    }
+   ]
+  },
+  {
+   "id": "sign",
+   "stance": "떠보기",
+   "text": "22일 조인은 확실합니까?",
+   "minutes": 2,
+   "answers": [
+    {
+     "line": "편집국은 이미 지면을 비워 뒀습니다. 그건 거저 드리죠.",
+     "face": "calm",
+     "tension": 2,
+     "learn": "sign",
+     "origin": "일본 신문 편집국"
+    }
+   ]
+  },
+  {
+   "id": "giveName",
+   "stance": "거래",
+   "text": "외무성이 배상이라는 말을 피한다는 이야기를 드리지요.",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "호, 그건 쓸 만하군요. 그럼 저도 하나 내놓죠. 뭐가 궁금합니까?",
+     "face": "wide",
+     "trust": 16,
+     "tension": 4,
+     "flags": [
+      "traded"
+     ],
+     "leak": "외무성이 배상이라는 말을 피한다는 이야기를 사사키에게 넘겼다"
+    }
+   ],
+   "needs": [
+    "known:name",
+    "!asked:nameAsk"
+   ],
+   "hint": "사사키가 먼저 쓸 수 있다"
+  },
+  {
+   "id": "giveSplit",
+   "stance": "거래",
+   "text": "실무선에도 문구를 걱정하는 사람이 있다고 합니다.",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "그거 재미있네요. 좋습니다, 저도 빚지고는 못 삽니다.",
+     "face": "soft",
+     "trust": 14,
+     "tension": 4,
+     "flags": [
+      "traded"
+     ],
+     "leak": "실무선에서 걱정한다는 이야기를 사사키에게 넘겼다"
+    }
+   ],
+   "needs": [
+    "known:split",
+    "!learned:split"
+   ],
+   "hint": "사사키가 먼저 쓸 수 있다"
+  },
+  {
+   "id": "giveParty",
+   "stance": "거래",
+   "text": "자민당에서 배상이라는 말을 꺼린다는 이야기를 들었습니다.",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "당 쪽도 파셨군요. 그럼 저도 하나 드려야죠.",
+     "face": "soft",
+     "trust": 12,
+     "tension": 4,
+     "flags": [
+      "traded"
+     ],
+     "leak": "자민당 분위기를 사사키에게 넘겼다"
+    }
+   ],
+   "needs": [
+    "known:party",
+    "!learned:party"
+   ],
+   "hint": "사사키가 먼저 쓸 수 있다"
+  },
+  {
+   "id": "giveRumor",
+   "stance": "거래",
+   "text": "협정 밖에 따로 주는 돈이 있다는 제보가 있습니다.",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "그거, 모리타한테 들었죠? 요즘 만나는 기자마다 그 이야기를 합니다. 저는 안 씁니다.",
+     "face": "soft",
+     "patience": -4,
+     "trust": 2,
+     "act": "hat",
+     "tell": "모자챙을 만지며 웃는다",
+     "learn": "extra",
+     "origin": "모리타",
+     "fix": "모리타:extra:모리타"
+    }
+   ],
+   "needs": [
+    "known:extra"
+   ],
+   "hint": "소문을 던져 본다"
+  },
+  {
+   "id": "split",
+   "stance": "떠보기",
+   "text": "문구를 두고 일본 쪽 실무선은 어떻습니까?",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "대장성 사람에게 들었습니다. 이대로 두면 나중에 시끄러울 거라고요.",
+     "face": "side",
+     "when": [
+      "flag:traded"
+     ],
+     "patience": -3,
+     "tension": 8,
+     "learn": "split",
+     "origin": "대장성 관리"
+    },
+    {
+     "line": "빈손으로 물으시면 곤란하죠.",
+     "face": "annoyed",
+     "patience": -9,
+     "tension": 4,
+     "act": "smoke",
+     "tell": "대답 대신 연기를 먼저 뿜는다"
+    }
+   ]
+  },
+  {
+   "id": "party",
+   "stance": "떠보기",
+   "text": "자민당 안은 어떻습니까?",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "회의에 들어간 의원에게 직접 들었습니다. 배상이라는 말은 금기랍니다.",
+     "face": "side",
+     "when": [
+      "flag:traded"
+     ],
+     "patience": -3,
+     "tension": 6,
+     "learn": "party",
+     "origin": "회의에 들어간 의원"
+    },
+    {
+     "line": "그쪽부터 하나 내놓으시죠.",
+     "face": "annoyed",
+     "patience": -9,
+     "tension": 4
+    }
+   ]
+  },
+  {
+   "id": "person",
+   "stance": "떠보기",
+   "text": "개인이 입은 피해를 두고 두 나라 말이 다릅니까?",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "한국대표부 사람 말을 들었는데, 이쪽 해설과 달랐습니다. 누구인지는 말 못 합니다.",
+     "face": "worried",
+     "when": [
+      "flag:traded",
+      "trust>=34"
+     ],
+     "patience": -4,
+     "tension": 10,
+     "learn": "person",
+     "origin": "한국대표부 직원",
+     "act": "door",
+     "tell": "답을 하기 전에 문 쪽을 봤다"
+    },
+    {
+     "line": "그건 좀 비싼 질문인데요.",
+     "face": "calm",
+     "patience": -6,
+     "tension": 5,
+     "act": "smoke",
+     "tell": "대답 대신 연기를 먼저 뿜는다"
+    }
+   ]
+  },
+  {
+   "id": "nameAsk",
+   "stance": "떠보기",
+   "text": "외무성이 왜 배상이라는 말을 피하는지 아십니까?",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "피하죠. 저도 그렇게 들었습니다.",
+     "face": "calm",
+     "tension": 4,
+     "learn": "name",
+     "origin": ""
+    }
+   ]
+  },
+  {
+   "id": "nameWho",
+   "stance": "근거",
+   "text": "누구에게 들으셨습니까?",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "외무성 과장이요. 안경 쓴 사람. 그쪽도 만났을 텐데요.",
+     "face": "side",
+     "when": [
+      "trust>=30"
+     ],
+     "patience": -5,
+     "tension": 10,
+     "originOf": "name",
+     "origin": "가와구치",
+     "act": "smoke",
+     "tell": "한 모금 빨고 나서야 입을 연다"
+    },
+    {
+     "line": "취재원은 서로 묻지 않는 겁니다.",
+     "face": "annoyed",
+     "patience": -14,
+     "tension": 8,
+     "act": "hat",
+     "tell": "모자챙을 눌러 눈을 가린다"
+    }
+   ],
+   "needs": [
+    "learned:name"
+   ],
+   "hint": "같은 사람에게서 나온 말인지 가린다"
+  },
+  {
+   "id": "oppose",
+   "stance": "떠보기",
+   "text": "야당은 어떻게 나옵니까?",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "사회당 비서에게 들었습니다. 비준 때는 본회의장을 막을 거라고요.",
+     "face": "calm",
+     "tension": 3,
+     "learn": "oppose",
+     "origin": "사회당 의원 비서"
+    }
+   ]
+  },
+  {
+   "id": "when",
+   "stance": "압박",
+   "text": "제가 드린 이야기, 언제 쓰실 겁니까?",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "22일까지는 안 쓰겠습니다. 대신 그쪽도 제 이야기를 먼저 쓰지 마십시오.",
+     "face": "soft",
+     "when": [
+      "trust>=40"
+     ],
+     "trust": 4,
+     "promise": "사사키와 22일까지 서로의 이야기를 쓰지 않기로 했다"
+    },
+    {
+     "line": "먼저 쓰는 사람이 임자죠.",
+     "face": "soft",
+     "patience": -6,
+     "tension": 4,
+     "act": "hat",
+     "tell": "모자챙을 만지며 웃는다"
+    }
+   ],
+   "needs": [
+    "flag:traded"
+   ]
+  },
+  {
+   "id": "silence",
+   "stance": "침묵",
+   "text": "아무 말 없이 기다린다.",
+   "minutes": 2,
+   "answers": [
+    {
+     "line": "……알겠습니다, 하나만 거저 드리죠. 조인 날 기자실은 새벽부터 줄을 서야 합니다.",
+     "face": "side",
+     "when": [
+      "tension>=40"
+     ],
+     "patience": -5,
+     "trust": 2
+    },
+    {
+     "line": "……저도 기자입니다. 침묵은 안 통해요.",
+     "face": "soft",
+     "patience": -5,
+     "tension": 3
+    }
+   ],
+   "repeat": true
+  },
+  {
+   "id": "blame",
+   "stance": "압박",
+   "text": "남의 취재로 기사를 쓰시는군요.",
+   "minutes": 2,
+   "answers": [
+    {
+     "line": "…그 말은 못 들은 걸로 하죠.",
+     "face": "annoyed",
+     "when": [
+      "trust>=45"
+     ],
+     "patience": -28,
+     "tension": 12,
+     "trust": -12
+    },
+    {
+     "line": "그쪽과는 끝입니다.",
+     "face": "angry",
+     "patience": -80,
+     "trust": -25,
+     "end": true
+    }
+   ],
+   "needs": [
+    "flag:traded"
+   ],
+   "hint": "자리를 뜰 수 있다"
+  }
+ ]
+}

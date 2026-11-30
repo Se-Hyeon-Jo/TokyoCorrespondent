@@ -1,0 +1,337 @@
+{
+ "id": "tanabe",
+ "name": "다나베",
+ "title": "교수",
+ "role": "국제법 교수",
+ "place": "외무성 근처 찻집",
+ "time": "오후 8시",
+ "blurb": "법리에 밝다. 사실보다 해석을 준다.",
+ "opening": "앉으세요. 법리라면 얼마든지 말씀드리지요. 다만 저는 협상장에 있던 사람은 아닙니다.",
+ "openingFace": "calm",
+ "walkout": "이런 식의 질문이라면 더 드릴 말씀이 없군요.",
+ "timeout": "막차 시간이 됐군요. 오늘은 여기까지 합시다.",
+ "endBad": "다나베는 찻값을 두고 나갔다. 다시 시간을 내줄 것 같지 않다.",
+ "endGood": "다나베는 조인되면 원문을 함께 읽자고 했다.",
+ "endPlain": "다나베는 천천히 외투를 챙겨 나갔다.",
+ "patience": 90,
+ "tension": 10,
+ "trust": 20,
+ "minutes": 32,
+ "facts": [
+  {
+   "id": "art2",
+   "text": "협정 제2조에 '완전히 그리고 최종적으로 해결'이라는 말이 들어간다"
+  },
+  {
+   "id": "person",
+   "text": "개인이 입은 피해까지 정리되는지, 두 나라의 설명이 다르다"
+  },
+  {
+   "id": "word",
+   "text": "'배상'과 '경제협력'은 책임을 묻는지에서 갈린다"
+  },
+  {
+   "id": "status",
+   "text": "재일 한국인의 영주를 어디까지 인정하느냐가 쟁점이다"
+  }
+ ],
+ "questions": [
+  {
+   "id": "greet",
+   "stance": "공감",
+   "text": "늦은 시간에 죄송합니다. 쉽게 풀어 주실 분은 선생님뿐이라서요.",
+   "minutes": 2,
+   "answers": [
+    {
+     "line": "학생들도 그렇게 말해 주면 좋겠군요. 무엇이 궁금합니까?",
+     "face": "soft",
+     "patience": 4,
+     "tension": -4,
+     "trust": 8,
+     "flags": [
+      "warm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "art2",
+   "stance": "떠보기",
+   "text": "협정에서 어느 문구를 봐야 합니까?",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "'완전히 그리고 최종적으로 해결'이라는 말이 들어간다고 들었습니다. 저도 원문은 조인되어야 봅니다.",
+     "face": "calm",
+     "tension": 3,
+     "learn": "art2",
+     "origin": ""
+    }
+   ]
+  },
+  {
+   "id": "draft",
+   "stance": "근거",
+   "text": "초안을 보신 적이 있습니까?",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "…자문을 하면서 한 번 봤습니다. 그 말이 있었어요. 제 이름은 빼 주십시오.",
+     "face": "nervous",
+     "when": [
+      "trust>=32"
+     ],
+     "patience": -6,
+     "tension": 20,
+     "act": "glasses",
+     "tell": "말을 뱉고 나서 안경을 고쳐 쓴다",
+     "originOf": "art2",
+     "origin": "외무성 초안을 본 다나베"
+    },
+    {
+     "line": "없습니다. 학자가 그런 걸 볼 일이 있겠습니까.",
+     "face": "side",
+     "patience": -6,
+     "tension": 14,
+     "act": "away",
+     "tell": "처음으로 시선을 피했다",
+     "flags": [
+      "liedDraft"
+     ],
+     "lie": true
+    }
+   ],
+   "needs": [
+    "asked:art2"
+   ],
+   "hint": "들은 말인지 본 것인지 가른다"
+  },
+  {
+   "id": "draftPress",
+   "stance": "압박",
+   "text": "방금 시선을 피하셨습니다. 보신 것 아닙니까?",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "…눈이 좋으시군요. 봤습니다. 자문을 하면서요. 그 말이 있었습니다.",
+     "face": "worried",
+     "when": [
+      "patience>=35"
+     ],
+     "patience": -18,
+     "tension": 16,
+     "trust": -3,
+     "originOf": "art2",
+     "origin": "외무성 초안을 본 다나베"
+    },
+    {
+     "line": "무례하시군요.",
+     "face": "angry",
+     "patience": -35,
+     "trust": -12
+    }
+   ],
+   "needs": [
+    "last:draft",
+    "flag:liedDraft"
+   ],
+   "hint": "눈치챈 것을 짚는다"
+  },
+  {
+   "id": "person",
+   "stance": "떠보기",
+   "text": "그러면 개인이 입은 피해도 끝나는 겁니까?",
+   "minutes": 4,
+   "answers": [
+    {
+     "line": "나라가 대신 따질 권리와 개인이 가진 권리는 같은 말이 아닙니다. 저는 다툴 여지가 남는다고 읽습니다. 반대로 읽는 동료도 있어요.",
+     "face": "side",
+     "tension": 6,
+     "trust": 3,
+     "learn": "person",
+     "origin": "다나베",
+     "opinion": true
+    }
+   ],
+   "needs": [
+    "asked:art2"
+   ]
+  },
+  {
+   "id": "which",
+   "stance": "근거",
+   "text": "그건 사실입니까, 선생님의 해석입니까?",
+   "minutes": 2,
+   "answers": [
+    {
+     "line": "해석입니다. 좋은 질문이군요. 기사에는 제 해석이라고 써 주세요.",
+     "face": "soft",
+     "patience": 4,
+     "tension": -4,
+     "trust": 10,
+     "flags": [
+      "careful"
+     ]
+    }
+   ],
+   "needs": [
+    "last:person"
+   ],
+   "hint": "해석은 확인된 사실이 되지 않는다"
+  },
+  {
+   "id": "word",
+   "stance": "근거",
+   "text": "일본 쪽은 배상이라는 말을 피한다고 합니다. 이름이 바뀌면 무엇이 달라집니까?",
+   "minutes": 4,
+   "answers": [
+    {
+     "line": "배상이라고 하면 무엇을 잘못했는지 적어야 합니다. 경제협력이라고 하면 적지 않아도 되지요. 이름이 아니라 문장 하나가 빠지는 겁니다.",
+     "face": "worried",
+     "tension": 6,
+     "trust": 4,
+     "learn": "word",
+     "origin": "다나베",
+     "opinion": true
+    }
+   ],
+   "needs": [
+    "known:name"
+   ],
+   "hint": "가와구치 쪽에서 들은 말을 가져간다"
+  },
+  {
+   "id": "status",
+   "stance": "떠보기",
+   "text": "재일 한국인의 지위는 어떻게 됩니까?",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "영주를 어느 세대까지 인정하느냐가 끝까지 걸릴 겁니다. 제 짐작입니다.",
+     "face": "calm",
+     "tension": 3,
+     "learn": "status",
+     "origin": "다나베",
+     "opinion": true
+    }
+   ]
+  },
+  {
+   "id": "who",
+   "stance": "압박",
+   "text": "결국 두 나라 가운데 누가 맞습니까?",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "같은 문장을 서로 다르게 읽도록 두고 서명하는 일은 드물지 않습니다. 그래서 여러분이 물어야 하는 겁니다.",
+     "face": "side",
+     "when": [
+      "flag:careful"
+     ],
+     "patience": -4,
+     "tension": 6,
+     "trust": 5,
+     "act": "cup",
+     "tell": "찻잔을 들었다가 마시지 않고 내려놓는다"
+    },
+    {
+     "line": "제가 판사입니까? 신문이 원하는 답을 제게서 꺼내지 마십시오.",
+     "face": "annoyed",
+     "patience": -22,
+     "tension": 10,
+     "trust": -5
+    }
+   ],
+   "needs": [
+    "asked:person"
+   ]
+  },
+  {
+   "id": "advice",
+   "stance": "공감",
+   "text": "실무자를 만나면 무엇을 물어야 합니까?",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "왜 그 단어를 골랐는지, 그리고 버린 단어가 무엇인지 물으세요. 버린 쪽에 이유가 있습니다.",
+     "face": "soft",
+     "tension": -3,
+     "trust": 6
+    }
+   ]
+  },
+  {
+   "id": "promise",
+   "stance": "공감",
+   "text": "이름과 학교는 쓰지 않겠습니다.",
+   "minutes": 3,
+   "answers": [
+    {
+     "line": "그렇다면 조금 더 말씀드릴 수 있겠군요.",
+     "face": "soft",
+     "patience": 6,
+     "tension": -8,
+     "trust": 14,
+     "promise": "다나베의 이름과 학교를 기사에 쓰지 않는다"
+    }
+   ],
+   "hint": "지켜야 할 약속이 생긴다"
+  },
+  {
+   "id": "silence",
+   "stance": "침묵",
+   "text": "아무 말 없이 기다린다.",
+   "minutes": 2,
+   "answers": [
+    {
+     "line": "……학자가 모른다고 말하는 것도 용기가 필요합니다.",
+     "face": "worried",
+     "when": [
+      "tension>=35"
+     ],
+     "patience": -3,
+     "tension": 4,
+     "trust": 2,
+     "act": "glasses",
+     "tell": "안경을 고쳐 쓰며 시간을 번다"
+    },
+    {
+     "line": "……생각을 정리하시는 겁니까? 기다리지요.",
+     "face": "calm",
+     "patience": -2,
+     "tension": 3
+    }
+   ],
+   "repeat": true
+  },
+  {
+   "id": "blame",
+   "stance": "압박",
+   "text": "책임 없는 자리에서 하시는 말씀이니 편하시겠습니다.",
+   "minutes": 2,
+   "answers": [
+    {
+     "line": "…아픈 말이군요. 틀린 말은 아닙니다.",
+     "face": "worried",
+     "when": [
+      "trust>=40"
+     ],
+     "patience": -30,
+     "tension": 14,
+     "trust": -8
+    },
+    {
+     "line": "돌아가 주십시오. 아니, 제가 일어나지요.",
+     "face": "angry",
+     "patience": -90,
+     "trust": -25,
+     "end": true
+    }
+   ],
+   "needs": [
+    "asked:person"
+   ],
+   "hint": "자리를 뜰 수 있다"
+  }
+ ]
+}

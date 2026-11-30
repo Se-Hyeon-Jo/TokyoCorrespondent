@@ -1,0 +1,57 @@
+# ---- Unity가 다시 만드는 것 ----
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+*.csproj
+*.sln
+*.suo
+*.user
+*.pidb
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+.vs/
+.idea/
+.vscode/
+*.app
+*.unitypackage
+mono_crash.*.json
+crashlytics-buildid.txt
+.DS_Store
+__pycache__/
+*.log
+
+# ---- 코드로 다시 만드는 장면과 장면 데이터 (Unity 메뉴 Tokyo/… 로 다시 만든다) ----
+/Assets/Scenes/Interview.unity
+/Assets/Scenes/Interview.unity.meta
+/Assets/Scenes/Street.unity
+/Assets/Scenes/Street.unity.meta
+/Assets/Settings/Game3D/
+/Assets/Settings/Game3D.meta
+/Assets/Settings/Street3D/
+/Assets/Settings/Street3D.meta
+/Assets/Settings/Mock3D/
+/Assets/Settings/Mock3D.meta
+
+# ---- 시안 렌더 결과물 ----
+/Mock/
+
+# ---- 다시 받을 수 있는 원본·중간 산출물 (출처는 README) ----
+/Tools/RocketboxAnimations/
+/Tools/BandaiNamco/bvh/
+/Tools/BandaiNamco/fbx/
+/Tools/mpfb/tex/
+/Tools/mpfb/suit_backup/
+
+# ---- 게임에서 쓰지 않는 Rocketbox 사람 모델과 텍스처 (예전 분위기 시안 메뉴에서만 썼다) ----
+/Assets/ThirdParty/Rocketbox/Avatars/Professions/Business_Male_07/
+/Assets/ThirdParty/Rocketbox/Avatars/Professions/Business_Male_07.meta
+/Assets/ThirdParty/Rocketbox/Avatars/Professions/Business_Male_02/Textures/
+/Assets/ThirdParty/Rocketbox/Avatars/Professions/Business_Male_02/Textures.meta

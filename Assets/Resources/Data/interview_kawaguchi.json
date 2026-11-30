@@ -1,0 +1,81 @@
+{
+ "id": "kawaguchi", "name": "가와구치", "title": "과장", "time": "오후 7시 10분", "blurb": "입이 무겁다. 몰아붙이면 일어난다.", "role": "외무성 아시아국 과장", "place": "외무성 근처 찻집",
+ "opening": "오래는 못 있습니다. 오늘 여기서 뵌 건 없던 일로 해 주십시오.", "openingFace": "calm",
+ "walkout": "더 드릴 말씀이 없습니다. 먼저 일어나겠습니다.", "timeout": "시간이 됐군요. 들어가 봐야 합니다.",
+ "endBad": "가와구치는 불쾌한 얼굴로 나갔다. 다시 만나 주지 않을 수 있다.", "endGood": "가와구치는 먼저 고개를 숙이고 나갔다. 다음에도 전화를 받을 것 같다.", "endPlain": "가와구치는 주위를 살피고 나갔다.",
+ "patience": 70, "tension": 25, "trust": 15, "minutes": 30,
+ "facts": [
+  {"id": "name", "text": "일본 쪽 실무선은 이 돈을 배상이라고 부르지 않으려 한다"},
+  {"id": "person", "text": "개인이 입은 피해까지 정리되는지, 두 나라의 설명이 다르다"},
+  {"id": "split", "text": "실무선에도 이 문구가 나중에 문제가 될 거라고 보는 사람이 있다"},
+  {"id": "extra", "text": "협정 밖에 따로 주는 돈이 있다"}
+ ],
+ "questions": [
+  {"id": "weather", "stance": "공감", "text": "비 오는 날 나와 주셔서 고맙습니다. 협상 막바지라 못 주무셨겠습니다.", "needs": ["minutes>=22"], "minutes": 2,
+   "answers": [{"line": "…사흘째 집에 못 들어갔습니다. 커피라도 마시니 살 것 같군요.", "face": "soft", "patience": 6, "tension": -8, "trust": 9, "flags": ["warm"]}]},
+
+  {"id": "amount", "stance": "떠보기", "text": "금액은 무상 3억, 유상 2억 달러로 굳어진 겁니까?", "minutes": 3,
+   "answers": [{"line": "그건 신문에 다 나온 이야기 아닙니까. 숫자는 이제 움직이지 않습니다.", "face": "calm", "patience": -3, "flags": ["amount"]}]},
+
+  {"id": "nameDirect", "stance": "압박", "text": "왜 배상이라고 부르지 않습니까?", "hint": "정면으로 묻는다", "needs": ["!asked:nameSoft"], "minutes": 3,
+   "answers": [
+    {"when": ["flag:amount", "flag:warm"], "line": "금액이 문제가 아닙니다. 중요한 건 그 돈을 뭐라고 부르느냐죠. …방금 말은 빼 주십시오.", "face": "worried", "tell": "말을 뱉고 나서 안경을 고쳐 쓴다", "act": "glasses", "patience": -10, "tension": 25, "learn": "name", "origin": "가와구치"},
+    {"when": ["flag:amount"], "line": "경제협력입니다. 그렇게 정했고, 그렇게 쓰시면 됩니다.", "face": "annoyed", "tell": "대답이 너무 빨랐다", "patience": -14, "tension": 14},
+    {"line": "처음 뵙는 자리에서 그 이야기부터 하십니까? 저는 그 말을 쓸 수 없습니다.", "face": "angry", "patience": -26, "tension": 12, "trust": -8}]},
+
+  {"id": "nameSoft", "stance": "떠보기", "text": "한국 독자는 이 돈을 배상이라고 이해할 텐데, 일본 독자는 뭐라고 이해할까요?", "hint": "돌려서 묻는다", "needs": ["asked:amount", "!asked:nameDirect"], "minutes": 4,
+   "answers": [
+    {"when": ["trust>=20"], "line": "…일본에서 배상이라는 말을 쓰면 이야기가 처음으로 돌아갑니다. 그래서 다들 그 말을 피합니다.", "face": "worried", "patience": -4, "tension": 14, "trust": 3, "learn": "name", "origin": "가와구치"},
+    {"line": "독자가 어떻게 읽을지까지 제가 정할 수는 없지요.", "face": "calm", "patience": -5, "tension": 6}]},
+
+  {"id": "person", "stance": "압박", "text": "그럼 징용된 사람 개인의 피해도 이걸로 끝난다는 겁니까?", "needs": ["asked:amount"], "minutes": 4,
+   "answers": [
+    {"when": ["tension>=55"], "line": "그건… 우리 설명과 그쪽 설명이 같지는 않을 겁니다. 제가 그렇게 말했다고는 하지 마십시오.", "face": "nervous", "tell": "찻잔을 들었다가 마시지 않고 내려놓는다", "act": "cup", "patience": -12, "tension": 10, "learn": "person", "origin": "가와구치"},
+    {"line": "모두 정리된 문제입니다. 양쪽 설명이 다를 이유가 없습니다.", "face": "side", "tell": "처음으로 시선을 피했다", "act": "away", "patience": -10, "tension": 12, "flags": ["deniedPerson"]}]},
+
+  {"id": "tellPerson", "stance": "압박", "text": "방금 시선을 피하셨습니다. 정말 설명이 같습니까?", "hint": "눈치챈 것을 짚는다", "needs": ["last:person", "flag:deniedPerson"], "minutes": 3,
+   "answers": [
+    {"when": ["patience>=30"], "line": "…기자분들은 무섭군요. 같지 않습니다. 같을 수가 없지요.", "face": "nervous", "patience": -14, "tension": 18, "trust": -2, "learn": "person", "origin": "가와구치"},
+    {"line": "지금 저를 취조하는 겁니까?", "face": "angry", "patience": -25, "tension": 10, "trust": -10}]},
+
+  {"id": "draft", "stance": "근거", "text": "(입수한 초안을 꺼낸다) 여기 '최종적으로'라는 말, 나중에 문제가 되지 않겠습니까?", "hint": "초안 · 조인 전이라 미확인", "minutes": 4,
+   "answers": [
+    {"when": ["trust>=25"], "line": "그걸 어디서… 실무선에도 걱정하는 사람이 있습니다. 나중에 문제가 될 거라고요.", "face": "wide", "tell": "목소리가 낮아졌다", "act": "pause", "patience": -6, "tension": 18, "learn": "split", "origin": ""},
+    {"when": ["tension>=50"], "line": "집어넣으십시오! …그런 걱정을 하는 사람이 왜 없겠습니까.", "face": "nervous", "tell": "컵을 쥔 손이 떨린다", "act": "drop", "patience": -16, "tension": 16, "learn": "split", "origin": ""},
+    {"line": "출처도 모르는 종이를 두고 제가 할 말은 없습니다.", "face": "annoyed", "patience": -12, "tension": 12}]},
+
+  {"id": "splitWho", "stance": "떠보기", "text": "걱정한다는 이야기는 누구에게 들으셨습니까?", "hint": "최초 출처를 캔다", "needs": ["learned:split"], "minutes": 3,
+   "answers": [
+    {"when": ["trust>=30"], "line": "…모리타에게 들었습니다. 대학 동창이라 술자리에서요. 제가 직접 본 건 아닙니다.", "face": "soft", "patience": -3, "tension": 4, "originOf": "split", "origin": "모리타"},
+    {"line": "부서 안에서 다들 하는 이야기입니다. 누구라고 할 것도 없지요.", "face": "side", "tell": "답을 하기 전에 문 쪽을 봤다", "act": "door", "patience": -5, "tension": 10, "originOf": "split", "origin": "외무성 여러 사람", "lie": true, "flags": ["liedOrigin"]}]},
+
+  {"id": "splitAgain", "stance": "근거", "text": "의원실에서도 똑같은 말을 들었습니다. 혹시 같은 사람에게 들으신 겁니까?", "hint": "모리타에게 들은 말과 맞춰 본다", "needs": ["last:splitWho", "flag:liedOrigin", "from:모리타:split"], "minutes": 3,
+   "answers": [
+    {"when": ["patience>=15"], "line": "…모리타와 아는 사이십니까. 네, 그 친구한테 들은 이야기입니다.", "face": "worried", "patience": -10, "tension": 10, "originOf": "split", "origin": "모리타"},
+    {"line": "이름을 대면서 떠보지 마십시오.", "face": "angry", "patience": -22, "trust": -8}]},
+
+  {"id": "rumor", "stance": "떠보기", "text": "협정 밖에 따로 주는 돈이 있다는 제보가 있습니다.", "hint": "익명 제보를 던져 본다", "minutes": 3,
+   "answers": [
+    {"when": ["patience>=45"], "line": "그런 이야기가 도는 건 압니다. 하지만 저는 본 적도 들은 적도 없습니다.", "face": "calm", "patience": -8, "tension": 4},
+    {"line": "그런 소문까지 제게 확인하십니까? 쓰시려면 쓰십시오. 책임은 그쪽이 지는 겁니다.", "face": "annoyed", "patience": -18, "tension": 6, "learn": "extra", "origin": "", "lie": true}]},
+
+  {"id": "promise", "stance": "공감", "text": "이름도 부서도 쓰지 않겠습니다. 배경만 알려 주십시오.", "hint": "지켜야 할 약속이 생긴다", "needs": ["asked:amount"], "minutes": 3,
+   "answers": [
+    {"when": ["tension>=45"], "line": "…약속하신 겁니다. 제 이름이 나오면 저는 이 일을 더 못 합니다.", "face": "soft", "patience": 10, "tension": -14, "trust": 18, "promise": "가와구치의 이름과 부서를 기사에 쓰지 않는다", "flags": ["promised"]},
+    {"line": "약속은 고맙지만 아직 드릴 말씀이 없습니다.", "face": "calm", "patience": 4, "tension": -4, "trust": 10, "promise": "가와구치의 이름과 부서를 기사에 쓰지 않는다", "flags": ["promised"]}]},
+
+  {"id": "why", "stance": "공감", "text": "기사를 쓰려는 게 아니라 이유가 궁금합니다. 왜 그 말이 그렇게 어렵습니까?", "needs": ["flag:promised", "!learned:name"], "minutes": 4,
+   "answers": [{"line": "…배상이라고 하면 무엇을 잘못했는지부터 적어야 합니다. 이쪽에는 그 말을 쓸 수 있는 사람이 없습니다.", "face": "worried", "patience": -3, "tension": 8, "trust": 4, "learn": "name", "origin": "가와구치"}]},
+
+  {"id": "silence", "stance": "침묵", "text": "아무 말 없이 기다린다.", "repeat": true, "minutes": 3,
+   "answers": [
+    {"when": ["tension>=60", "!learned:person", "asked:person"], "line": "……설명이 같지 않다는 건, 아마 양쪽 다 알고 있을 겁니다.", "face": "nervous", "tell": "침묵을 견디지 못했다", "patience": -8, "tension": 6, "learn": "person", "origin": "가와구치"},
+    {"when": ["!patience>=35"], "line": "…하실 말씀이 없으면 일어나겠습니다.", "face": "annoyed", "patience": -18},
+    {"line": "……비가 그칠 생각을 안 하는군요.", "face": "side", "patience": -6, "tension": 9}]},
+
+  {"id": "blame", "stance": "압박", "text": "결국 책임을 피하려는 말장난 아닙니까?", "hint": "자리를 뜰 수 있다", "needs": ["asked:amount"], "minutes": 2,
+   "answers": [
+    {"when": ["patience>=60", "trust>=30"], "line": "…그렇게 쓰셔도 할 말은 없습니다. 하지만 저 같은 사람이 정한 건 아닙니다.", "face": "worried", "patience": -22, "tension": 14, "trust": -10},
+    {"line": "여기까지 하지요. 커피값은 제가 냅니다.", "face": "angry", "patience": -60, "tension": 10, "trust": -20, "end": true}]}
+ ]
+}

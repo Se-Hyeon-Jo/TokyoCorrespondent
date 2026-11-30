@@ -1,0 +1,730 @@
+fileFormatVersion: 2
+guid: 6e8b3b8b42d7349e69bcf0081f2fc982
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4264948523554689569
+    second: teeth_base_0
+  - first:
+      213: -835361614695716153
+    second: teeth_base_1
+  - first:
+      213: 3073616088044092811
+    second: teeth_base_2
+  - first:
+      213: -6884432411101147908
+    second: teeth_base_3
+  - first:
+      213: 2116961326139570691
+    second: teeth_base_4
+  - first:
+      213: 829559460496593953
+    second: teeth_base_5
+  - first:
+      213: 4387909641473636334
+    second: teeth_base_6
+  - first:
+      213: 9171572684769465377
+    second: teeth_base_7
+  - first:
+      213: -2624348137108117633
+    second: teeth_base_8
+  - first:
+      213: 9055621284568531380
+    second: teeth_base_9
+  - first:
+      213: -6720933071704145327
+    second: teeth_base_10
+  - first:
+      213: 8420289245826509322
+    second: teeth_base_11
+  - first:
+      213: -1172449571610444652
+    second: teeth_base_12
+  - first:
+      213: 7979618745305081281
+    second: teeth_base_13
+  - first:
+      213: 7846776368505970366
+    second: teeth_base_14
+  - first:
+      213: -106253248148558307
+    second: teeth_base_15
+  - first:
+      213: 2473049072876669655
+    second: teeth_base_16
+  - first:
+      213: 2069782182759826829
+    second: teeth_base_17
+  - first:
+      213: 8912705700724866168
+    second: teeth_base_18
+  - first:
+      213: 8799473773048697649
+    second: teeth_base_19
+  - first:
+      213: -949876066462410687
+    second: teeth_base_20
+  - first:
+      213: 6293764021449278955
+    second: teeth_base_21
+  - first:
+      213: 2449877207625548371
+    second: teeth_base_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: teeth_base_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1755
+        width: 227
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdd223c1aebdfc4c0800000000000000
+      internalID: -4264948523554689569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: teeth_base_1
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 1477
+        width: 278
+        height: 530
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7caa01199033864f0800000000000000
+      internalID: -835361614695716153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: teeth_base_2
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 1685
+        width: 242
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8d3bcf1c8da7aa20800000000000000
+      internalID: 3073616088044092811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: teeth_base_3
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 1855
+        width: 224
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfc412882359570a0800000000000000
+      internalID: -6884432411101147908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: teeth_base_4
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 1587
+        width: 242
+        height: 325
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30af9c72c15f06d10800000000000000
+      internalID: 2116961326139570691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: teeth_base_5
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 1819
+        width: 224
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 124d6f22fef238b00800000000000000
+      internalID: 829559460496593953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: teeth_base_6
+      rect:
+        serializedVersion: 2
+        x: 1351
+        y: 1746
+        width: 235
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee73c8e129cf4ec30800000000000000
+      internalID: 4387909641473636334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: teeth_base_7
+      rect:
+        serializedVersion: 2
+        x: 1580
+        y: 1745
+        width: 443
+        height: 303
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1241c5383c8f74f70800000000000000
+      internalID: 9171572684769465377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: teeth_base_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1475
+        width: 208
+        height: 285
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7766b01641749bd0800000000000000
+      internalID: -2624348137108117633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: teeth_base_9
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 1477
+        width: 279
+        height: 210
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b18c2f54970cad70800000000000000
+      internalID: 9055621284568531380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: teeth_base_10
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 1297
+        width: 209
+        height: 296
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15246e5faf27ab2a0800000000000000
+      internalID: -6720933071704145327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: teeth_base_11
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 1297
+        width: 212
+        height: 526
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0ae78bd470ead470800000000000000
+      internalID: 8420289245826509322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: teeth_base_12
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 1503
+        width: 181
+        height: 248
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49cb917935f9abfe0800000000000000
+      internalID: -1172449571610444652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: teeth_base_13
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 1297
+        width: 285
+        height: 211
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c525f498fc4dbe60800000000000000
+      internalID: 7979618745305081281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: teeth_base_14
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 209
+        width: 441
+        height: 1438
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebe5abc788955ec60800000000000000
+      internalID: 7846776368505970366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: teeth_base_15
+      rect:
+        serializedVersion: 2
+        x: 1684
+        y: 926
+        width: 182
+        height: 768
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1eafd7db33868ef0800000000000000
+      internalID: -106253248148558307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: teeth_base_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1297
+        width: 766
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7da4cec6709025220800000000000000
+      internalID: 2473049072876669655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: teeth_base_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 979
+        height: 1303
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8505d5dde759bc10800000000000000
+      internalID: 2069782182759826829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: teeth_base_18
+      rect:
+        serializedVersion: 2
+        x: 759
+        y: 647
+        width: 720
+        height: 557
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87cfd4ffc9a40bb70800000000000000
+      internalID: 8912705700724866168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: teeth_base_19
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 346
+        width: 219
+        height: 299
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1331fe466c20e1a70800000000000000
+      internalID: 8799473773048697649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: teeth_base_20
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 345
+        width: 211
+        height: 301
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 148dcdd00cc51d2f0800000000000000
+      internalID: -949876066462410687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: teeth_base_21
+      rect:
+        serializedVersion: 2
+        x: 975
+        y: 9
+        width: 459
+        height: 285
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be54e9e1801f75750800000000000000
+      internalID: 6293764021449278955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: teeth_base_22
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 10
+        width: 469
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 352c8df1756bff120800000000000000
+      internalID: 2449877207625548371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      teeth_base_0: -4264948523554689569
+      teeth_base_1: -835361614695716153
+      teeth_base_10: -6720933071704145327
+      teeth_base_11: 8420289245826509322
+      teeth_base_12: -1172449571610444652
+      teeth_base_13: 7979618745305081281
+      teeth_base_14: 7846776368505970366
+      teeth_base_15: -106253248148558307
+      teeth_base_16: 2473049072876669655
+      teeth_base_17: 2069782182759826829
+      teeth_base_18: 8912705700724866168
+      teeth_base_19: 8799473773048697649
+      teeth_base_2: 3073616088044092811
+      teeth_base_20: -949876066462410687
+      teeth_base_21: 6293764021449278955
+      teeth_base_22: 2449877207625548371
+      teeth_base_3: -6884432411101147908
+      teeth_base_4: 2116961326139570691
+      teeth_base_5: 829559460496593953
+      teeth_base_6: 4387909641473636334
+      teeth_base_7: 9171572684769465377
+      teeth_base_8: -2624348137108117633
+      teeth_base_9: 9055621284568531380
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
