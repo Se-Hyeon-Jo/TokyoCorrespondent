@@ -70,21 +70,19 @@ public static class ProjectSetup
         Debug.Log("BUILD " + r.summary.result + " " + r.summary.totalErrors + " size " + r.summary.totalSize / 1000000 + "MB");
         if (Application.isBatchMode) EditorApplication.Exit(r.summary.totalErrors == 0 ? 0 : 1);
     }
-    /// 웹판만 가볍게: 군중 텍스처 최대 1024, 거리 글씨판 512(웹 설정에만 덮어씀). 모델은 압축하고 안 쓰는 메시 정보는 뺀다
+    /// 웹판 화질은 맥용과 같아야 한다(최종 제출을 웹으로 한다). 예전에 웹용으로 낮춰 둔 텍스처 크기·모델 압축을 되돌린다.
+    /// 쓰지 않는 메시 정보 빼기(stripUnusedMeshComponents)는 화질과 상관없어 켜 둔다
     static void WebSizes()
     {
-        void Tex(string dir, int max)
-        {
+        foreach (var dir in new[] { "Assets/Crowd", "Assets/Street" })
             foreach (var g in AssetDatabase.FindAssets("t:Texture2D", new[] { dir }))
             {
                 var ti = AssetImporter.GetAtPath(AssetDatabase.GUIDToAssetPath(g)) as TextureImporter; if (ti == null) continue;
-                var o = ti.GetPlatformTextureSettings("WebGL"); if (o.overridden && o.maxTextureSize == max) continue;
-                o.overridden = true; o.maxTextureSize = max; o.format = TextureImporterFormat.Automatic; o.compressionQuality = 50; ti.SetPlatformTextureSettings(o); ti.SaveAndReimport();
+                var o = ti.GetPlatformTextureSettings("WebGL"); if (!o.overridden) continue;
+                o.overridden = false; ti.SetPlatformTextureSettings(o); ti.SaveAndReimport();
             }
-        }
-        Tex("Assets/Crowd", 1024); Tex("Assets/Street", 512);
         foreach (var g in AssetDatabase.FindAssets("t:Model", new[] { "Assets/Crowd" }))
-        { var mi = AssetImporter.GetAtPath(AssetDatabase.GUIDToAssetPath(g)) as ModelImporter; if (mi != null && mi.meshCompression != ModelImporterMeshCompression.Medium) { mi.meshCompression = ModelImporterMeshCompression.Medium; mi.SaveAndReimport(); } }
+        { var mi = AssetImporter.GetAtPath(AssetDatabase.GUIDToAssetPath(g)) as ModelImporter; if (mi != null && mi.meshCompression != ModelImporterMeshCompression.Off) { mi.meshCompression = ModelImporterMeshCompression.Off; mi.SaveAndReimport(); } }
         PlayerSettings.stripUnusedMeshComponents = true;
     }
     public static void BuildMac()
