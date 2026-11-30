@@ -145,7 +145,7 @@ public static partial class LookMock
     }
     /// 경찰 조끼: 가슴 뼈에 붙인 노란 형광 조끼와 은색 반사띠
     static int vestLog;
-    static Material vestMat;
+    static Material vestMat; static readonly Dictionary<Mesh, Mesh> vestMeshes = new Dictionary<Mesh, Mesh>();
     static void Vest(Walker w)
     {
         var an = w.GetComponent<Animator>(); var suit = w.GetComponentsInChildren<SkinnedMeshRenderer>().FirstOrDefault(r => r.name.Contains("suit")); if (suit == null) return;
@@ -161,8 +161,13 @@ public static partial class LookMock
         float y0 = hipY + .07f, y1 = chestY + .2f; var keep = new bool[v.Length]; var uv = new Vector2[v.Length];
         for (int i = 0; i < v.Length; i++) { float y = mat.MultiplyPoint3x4(wv[i]).y, lw = Limb(bw[i]), t = Mathf.InverseLerp(y0, y1, y) + (y < y0 ? (y - y0) / (y1 - y0) : y > y1 ? (y - y1) / (y1 - y0) : 0); keep[i] = lw < .7f && t > -.3f && t < 1.3f; uv[i] = new Vector2(.05f + .9f * lw, .05f + .9f * t); }
         var tri = m.triangles; var nt = new List<int>(); for (int i = 0; i < tri.Length; i += 3) if (keep[tri[i]] || keep[tri[i + 1]] || keep[tri[i + 2]]) nt.AddRange(new[] { tri[i], tri[i + 1], tri[i + 2] });
-        var nv = new Vector3[v.Length]; for (int i = 0; i < v.Length; i++) nv[i] = v[i] + nrm[i] * (.012f / Mathf.Max(1e-5f, k));
-        var vm = new Mesh { name = "vest_" + w.name, indexFormat = m.indexFormat, vertices = nv, normals = nrm, uv = uv, boneWeights = bw, bindposes = m.bindposes }; vm.triangles = nt.ToArray(); vm.RecalculateBounds();
+        if (!vestMeshes.TryGetValue(m, out var vm))
+        {
+            var map = new Dictionary<int, int>(); var cv = new List<Vector3>(); var cn = new List<Vector3>(); var cu = new List<Vector2>(); var cb = new List<BoneWeight>(); var ct = new List<int>();
+            foreach (var i in nt) { if (!map.TryGetValue(i, out var j)) { j = cv.Count; map[i] = j; cv.Add(v[i] + nrm[i] * (.012f / Mathf.Max(1e-5f, k))); cn.Add(nrm[i]); cu.Add(uv[i]); cb.Add(bw[i]); } ct.Add(j); }
+            vm = new Mesh { name = "vest_" + m.name, vertices = cv.ToArray(), normals = cn.ToArray(), uv = cu.ToArray(), boneWeights = cb.ToArray(), bindposes = m.bindposes }; vm.triangles = ct.ToArray(); vm.RecalculateBounds();
+            vestMeshes[m] = vm;
+        }
         if (vestMat == null)
         {
             var vt = Tex(64, 128, (x, y) => { float t = (y - .05f) / .9f; bool band = (t > .2f && t < .27f) || (t > .52f && t < .59f); var c = band ? new Color(.78f, .8f, .82f) : new Color(.86f, .95f, .12f); c.a = t > 0 && t < 1 && x < .05f + .9f * .3f ? 1 : 0; return c; });
@@ -415,7 +420,7 @@ public static partial class LookMock
     {
         srng = new System.Random(2013);
         CrowdImport();
-        EditorSceneManager.NewScene(NewSceneSetup.EmptyScene); mats.Clear();
+        EditorSceneManager.NewScene(NewSceneSetup.EmptyScene); mats.Clear(); vestMeshes.Clear(); vestMat = null;
         BuildStreet();
         var (heckler, officer) = BuildCrowd();
         var camGo = new GameObject("cam"); camGo.tag = "MainCamera"; var c = camGo.AddComponent<Camera>(); camGo.AddComponent<AudioListener>(); c.fieldOfView = 62; c.nearClipPlane = .05f; c.farClipPlane = 400; c.allowHDR = true;

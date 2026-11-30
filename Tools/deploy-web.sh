@@ -12,11 +12,11 @@ if [ "${1:-}" != "--no-build" ]; then
   "$UNITY" -batchmode -buildTarget WebGL -projectPath "$ROOT" -executeMethod ProjectSetup.BuildWeb -logFile "$LOG" </dev/null || { echo "웹 빌드 실패: $LOG"; grep -E "error CS|Exception" "$LOG" | head -5; exit 1; }
 fi
 [ -f Build/Web/index.html ] || { echo "Build/Web/index.html 없음"; exit 1; }
-big=$(find Build/Web -type f -size +95M | head -1); [ -z "$big" ] || { echo "100MB 넘는 파일이 있어 GitHub에 못 올림: $big"; exit 1; }
 sha=$(git rev-parse --short HEAD)
-tmp="$(mktemp -d)"; cp -R Build/Web/. "$tmp/"; touch "$tmp/.nojekyll"
-cd "$tmp"; git init -q -b gh-pages; git config user.name "$(git -C "$ROOT" config user.name)"; git config user.email "$(git -C "$ROOT" config user.email)"
-git add -A; git commit -q -m "웹 빌드 ($sha)"
-git push -q -f "$(git -C "$ROOT" remote get-url origin)" gh-pages
-cd "$ROOT"; rm -rf "$tmp"
-echo "배포함: https://se-hyeon-jo.github.io/TokyoCorrespondent/ (main $sha)"
+# 데이터 파일이 100MB를 넘어 git 으로는 못 올린다 → 릴리스(web-latest)에 zip 으로 올리고 Actions 가 Pages 에 배포
+zip="$ROOT/Logs/web.zip"; rm -f "$zip"; (cd Build/Web && zip -qr -0 "$zip" .)
+repo=Se-Hyeon-Jo/TokyoCorrespondent
+gh release view web-latest -R "$repo" >/dev/null 2>&1 || gh release create web-latest -R "$repo" --prerelease --title "웹 빌드 (자동)" --notes "Tools/deploy-web.sh 가 매번 덮어쓴다. 게임: https://se-hyeon-jo.github.io/TokyoCorrespondent/" >/dev/null
+gh release upload web-latest "$zip" -R "$repo" --clobber
+gh workflow run deploy-web.yml -R "$repo" --ref main
+echo "배포 시작: https://se-hyeon-jo.github.io/TokyoCorrespondent/ (main $sha, 1~3분 뒤 반영)"

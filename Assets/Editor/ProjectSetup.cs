@@ -62,12 +62,30 @@ public static class ProjectSetup
         EditorUserBuildSettings.webGLBuildSubtarget = WebGLTextureSubtarget.DXT;   // PC 브라우저용
         PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip; PlayerSettings.WebGL.decompressionFallback = true;
         PlayerSettings.WebGL.dataCaching = true; PlayerSettings.WebGL.initialMemorySize = 512; PlayerSettings.WebGL.maximumMemorySize = 4096;
+        WebSizes();
         CreateInterviewScene();
         LookMock.BuildStreetScene();
         EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true), new EditorBuildSettingsScene("Assets/Scenes/Street.unity", true) };
         var r = BuildPipeline.BuildPlayer(new[] { ScenePath, "Assets/Scenes/Street.unity" }, "Build/Web", BuildTarget.WebGL, BuildOptions.None);
         Debug.Log("BUILD " + r.summary.result + " " + r.summary.totalErrors + " size " + r.summary.totalSize / 1000000 + "MB");
         if (Application.isBatchMode) EditorApplication.Exit(r.summary.totalErrors == 0 ? 0 : 1);
+    }
+    /// 웹판만 가볍게: 군중 텍스처 최대 1024, 거리 글씨판 512(웹 설정에만 덮어씀). 모델은 압축하고 안 쓰는 메시 정보는 뺀다
+    static void WebSizes()
+    {
+        void Tex(string dir, int max)
+        {
+            foreach (var g in AssetDatabase.FindAssets("t:Texture2D", new[] { dir }))
+            {
+                var ti = AssetImporter.GetAtPath(AssetDatabase.GUIDToAssetPath(g)) as TextureImporter; if (ti == null) continue;
+                var o = ti.GetPlatformTextureSettings("WebGL"); if (o.overridden && o.maxTextureSize == max) continue;
+                o.overridden = true; o.maxTextureSize = max; o.format = TextureImporterFormat.Automatic; o.compressionQuality = 50; ti.SetPlatformTextureSettings(o); ti.SaveAndReimport();
+            }
+        }
+        Tex("Assets/Crowd", 1024); Tex("Assets/Street", 512);
+        foreach (var g in AssetDatabase.FindAssets("t:Model", new[] { "Assets/Crowd" }))
+        { var mi = AssetImporter.GetAtPath(AssetDatabase.GUIDToAssetPath(g)) as ModelImporter; if (mi != null && mi.meshCompression != ModelImporterMeshCompression.Medium) { mi.meshCompression = ModelImporterMeshCompression.Medium; mi.SaveAndReimport(); } }
+        PlayerSettings.stripUnusedMeshComponents = true;
     }
     public static void BuildMac()
     {
