@@ -1,23 +1,134 @@
 # 도쿄 특파원 (TokyoCorrespondent)
 
-팀 유메와 민승이 · 일미기 프로젝트. Unity 6000.6.10f1.
+도쿄 특파원이 되어 일본의 결정을 취재하고 "그때 왜 그랬어요?"를 묻는 일본 정치 취재 시뮬레이션.
+팀 **유메와 민승이** · 일미기 프로젝트 · Unity 6000.6.10f1
 
-## 처음 받았을 때
-1. Git LFS가 필요하다: `git lfs install --local` 후 `git lfs pull`
-2. Unity로 연다.
-3. 장면은 저장소에 없다. 코드로 다시 만든다. 메뉴 **Tokyo/인터뷰 장면 다시 만들기**, **Tokyo/신오쿠보 장면 만들기**
-   (또는 **Tokyo/맥용으로 빌드** 가 둘 다 만들고 빌드한다)
+**▶ 웹에서 바로 하기: https://se-hyeon-jo.github.io/TokyoCorrespondent/**
+(PC 브라우저. 처음 열 때 게임 데이터 약 290MB를 받아 1분 남짓 걸린다. 두 번째부터는 브라우저에 저장된 것을 쓴다)
 
-## 저장소에 없는 것과 출처
+---
+
+## 왜 만드나
+
+일본이 내린 결정은 한국의 안보와 경제에 닿는다. 결과는 뉴스로 접하지만, 그 결정이 왜 내려졌는지는 직접 찾아야 한다.
+
+| 닿는 곳 | 일본의 결정 | 질문 |
+| --- | --- | --- |
+| 안보 | 2022년 안보 3문서 개정, 반격 능력 보유 | 왜 반격 능력을 갖기로 했나 |
+| 경제·생활 | 2019년 반도체 소재 수출규제 | 왜 그 시점에 그 품목이었나 |
+| 역사 갈등 | 총리 담화, 야스쿠니 참배와 참배 보류 | 왜 사과했고, 왜 되풀이되나 |
+| 비슷한 고민 | 세습 정치, 한 정당의 장기 집권 | 왜 같은 집안과 같은 당이 계속 뽑히나 |
+
+이용자는 기자가 되어 자료를 찾고, 사람을 만나 묻고, 기사로 쓴다. 무엇을 근거로 썼는지에 따라 기사의 파장이 달라진다.
+
+대상: 일본 정치가 나와 무슨 상관인지 궁금한 20대, 뉴스에서 일본 소식을 보고 맥락이 궁금해진 사람, 일본 관련 수업을 듣거나 리포트를 쓰는 대학생.
+
+## 한 판의 흐름
+
+1. 첫 화면에서 일본의 결정이 한국에 닿은 이유를 만난다
+2. 취재원을 골라 인터뷰한다
+3. 질문의 태도(공감·떠보기·압박·근거 제시)에 따라 취재원의 반응이 달라진다
+4. 취재 수첩에서 여러 사람의 말을 서로 맞춰 보고, 확인된 사실과 소문을 가른다
+5. 기사를 송고하고, 기사가 낳은 파장(게임 속 가상)을 본다
+
+## 지금 들어 있는 장면
+
+### 1. 1965년 도쿄의 찻집 — 인터뷰
+
+한일 협정 체결 직전(1965년 6월 17일부터). 하루에 한 명씩 만난다.
+
+| 취재원 | 만나는 시각 | 성격 |
+| --- | --- | --- |
+| 모리타 비서 | 오후 9시 30분 | 말이 많고, 들은 말을 부풀린다 |
+| 다나베 교수 | 오후 8시 | 법리에 밝다. 사실보다 해석을 준다 |
+| 가와구치 과장 | 오후 7시 10분 | 입이 무겁다. 몰아붙이면 자리에서 일어난다 |
+| 사사키 기자 | 오후 11시 | 주는 만큼 준다. 내가 준 말을 먼저 쓸 수 있다 |
+
+- 인물마다 질문 14개 안팎. 질문마다 태도가 정해져 있고, 인내심·긴장·신뢰 수치가 움직인다
+- 한 사람에게 들은 말은 취재 수첩에 남아, 다음 사람에게 확인하거나 압박하는 근거가 된다
+- 인물은 표정·입 모양·시선·손동작이 대사에 맞춰 움직인다. 사사키는 담배를 피우고, 급하면 담배를 비벼 끄고 나간다
+
+### 2. 2013년 신오쿠보 오쿠보도리 — 시위 현장 (1인칭)
+
+혐한 시위 행진 현장에 기자로 나간다. 실제 현장 사진을 참고해 재구성한 가상 장면이고, 인물은 모두 가상이다.
+
+- 행진(깃발·손팻말), 맞은편 인도의 맞불 시위, 형광 조끼를 입은 경찰, 구경꾼까지 350명 남짓이 각자 움직인다
+- 마우스로 둘러보고, A/D로 인도를 따라 움직이고, 스페이스나 클릭으로 사진을 찍는다. 사진에 무엇이 찍혔는지가 수첩에 남는다
+- 행진 참가자 한 명이 대열을 벗어나 "어디 기자냐"며 따진다. 네 가지 대응 중 하나를 고른다
+
+| 대응 | 결과 |
+| --- | --- |
+| 기자증을 보여 주며 신분을 밝힌다 | 남자가 더 격해지고, 경찰이 끼어든다. 본 것을 적을 수 있지만 남자의 신원은 모른다 |
+| 카메라를 내리고 물러선다 | 충돌을 피한다. 대신 기록이 기자 한 사람의 경험으로만 남는다 |
+| 눈을 피하지 않고 계속 찍는다 | 얼굴 사진을 얻지만, 남자가 휴대전화를 던져 렌즈가 깨진다. 초상권과 피해 신고 문제가 남는다 |
+| 가까운 경찰을 부른다 | 경찰이 남자를 데리고 나간다. 경찰의 현장 관리가 기록으로 남는다 |
+
+- 혐오 구호는 화면에 그대로 옮기지 않는다. 누가 무엇을 외쳤는지만 적는다
+
+영상: [`Docs/videos/`](Docs/videos/) (사사키 흡연 장면, 신오쿠보 '계속 찍는다' 장면)
+
+## 방향 (2026년 11월 교수님 피드백 이후)
+
+- 다섯 시즌(1945년~현재)을 다 만들기보다 **에피소드 하나를 깊게**: 시즌 5(2012년~현재)를 중심으로, 그 시절 안에서 여러 사건을 취재한다
+- 자료의 양을 크게 늘린다. 공신력이 낮거나 일본과 관련이 적은 출처는 정리한다
+- 정치적 시각이 갈리는 문제는 사실·입장·평가를 나눠 다룬다
+
+## 자료 원칙
+
+자료는 노션 DB(출처·인물·사건·국제정세)에 먼저 쓰고, 검수한 것만 게임 데이터로 옮긴다.
+
+| 등급 | 자료 종류 |
+| --- | --- |
+| A | 원문 (조약문, 담화문, 정부 공식 문서) |
+| B | 공공기관 정리 |
+| C | 학술 |
+| D | 언론 |
+| E | 당사자 (정당·정치인 본인의 발언과 자료) |
+| F | 참고 (백과사전 등) |
+
+등급은 자료의 종류로만 매긴다. 등급이 기사 신뢰도에 영향을 준다.
+
+- 사실은 출처에 연결하고, 가상은 화면에 표시한다
+- 실존 인물이 하지 않은 말을 만들지 않는다. 대체 역사를 다루지 않는다
+- 특정 정당이나 정치인을 추천하지 않는다. 게임 실행 중 AI 자유 대화는 넣지 않는다
+
+## 개발
+
+### 처음 받았을 때
+1. Git LFS 설치 후 `git lfs install --local` → `git lfs pull`
+2. Unity 6000.6.10f1로 연다
+3. 장면은 저장소에 없다. 코드로 다시 만든다: 메뉴 **Tokyo/인터뷰 장면 다시 만들기**, **Tokyo/신오쿠보 장면 만들기**
+
+### 폴더
+| 폴더 | 내용 |
+| --- | --- |
+| `Assets/Scripts/` | 게임 코드. 인터뷰(`Interview.cs`, `InterviewScreen.cs`, `Case.cs`), 인물 연기(`Stage.cs`, `Puppet.cs`), 시위 현장(`Street/`) |
+| `Assets/Editor/` | 장면을 코드로 만드는 도구(`GameScene.cs`, `StreetScene.cs`), 빌드(`ProjectSetup.cs`) |
+| `Assets/Resources/Data/` | 인물별 인터뷰 대사(`interview_*.json`) |
+| `Assets/Characters/`, `Assets/Crowd/` | 인터뷰 인물 4명, 군중 21명 (MPFB로 생성) |
+| `Assets/ThirdParty/` | 동작 자료 (Rocketbox, 반다이남코) |
+| `Tools/` | 인물 생성(`mpfb/`), 간판·깃발 이미지(`street/`), 동작 변환(`BandaiNamco/`), 배포 스크립트 |
+
+### 저장하면 바로 웹에 반영
+이 맥의 Claude Code 세션(폴더 `TokyoCorrespondent`, worktree 끔)에서 작업이 끝날 때마다:
+1. `Tools/autoship.sh`가 바뀐 것을 커밋해 `main`에 올린다 (`.claude/settings.json`의 Stop 훅)
+2. 게임 내용(`Assets`·`ProjectSettings`·`Packages`)이 바뀌었으면 `Tools/deploy-web.sh`가 웹 빌드를 만들어 릴리스 `web-latest`에 올린다
+3. GitHub Actions(`웹 배포`)가 그 빌드를 GitHub Pages에 배포한다
+
+웹판 화질은 맥용 빌드와 같다(최종 제출을 웹으로 한다). 수동 배포: `bash Tools/deploy-web.sh`
+
+### 저장소에 없는 것과 출처
 | 폴더 | 내용 | 다시 얻는 법 |
 |---|---|---|
-| `Tools/RocketboxAnimations/` | Microsoft Rocketbox 동작 원본 1.4GB (MIT) | github.com/microsoft/Microsoft-Rocketbox. 쓰는 동작은 이미 `Assets/ThirdParty/` 에 있다 |
-| `Tools/BandaiNamco/bvh/`, `fbx/` | Bandai Namco Research Motion Dataset 1 (CC BY-NC 4.0) | `Tools/BandaiNamco/list.txt` 의 파일을 받아 `convert.py` 로 변환. 변환 결과는 `Assets/ThirdParty/BandaiNamco/` 에 있다 |
-| `Tools/mpfb/tex/`, `suit_backup/` | MPFB 군중 옷 원본 이미지와 손대기 전 백업 | MPFB(Blender)에서 `mk.py`·`crowd.py`·`ex.py` 로 다시 뽑는다 |
+| `Tools/RocketboxAnimations/` | Microsoft Rocketbox 동작 원본 1.4GB | github.com/microsoft/Microsoft-Rocketbox. 쓰는 동작은 이미 `Assets/ThirdParty/`에 있다 |
+| `Tools/BandaiNamco/bvh/`, `fbx/` | 반다이남코 동작 원본 | `Tools/BandaiNamco/list.txt`의 파일을 받아 `convert.py`로 변환 |
+| `Tools/mpfb/tex/`, `suit_backup/` | MPFB 옷 원본 이미지와 백업 | MPFB(Blender)에서 `mk.py`·`crowd.py`·`ex.py`로 다시 뽑는다 |
 | `Assets/Scenes/*.unity`, `Assets/Settings/*3D/` | 코드로 만드는 장면과 장면 데이터 | 위 Tokyo 메뉴 |
-| `Assets/ThirdParty/Rocketbox/Avatars/…/Business_Male_07/`, `Business_Male_02/Textures/` | 게임에서 쓰지 않는 Rocketbox 모델·텍스처 (분위기 시안 메뉴에서만 씀) | Microsoft Rocketbox 저장소 |
+| `Assets/ThirdParty/Rocketbox/Avatars/…/Business_Male_07/`, `Business_Male_02/Textures/` | 게임에서 쓰지 않는 모델·텍스처 | Microsoft Rocketbox 저장소 |
 
 ## 출처 표시
-- Microsoft Rocketbox (MIT)
-- Bandai Namco Research Motion Dataset (CC BY-NC 4.0) — 비상업
-- MakeHuman / MPFB 에셋 (CC0)
+
+- 동작: Microsoft Rocketbox Avatar Library (MIT)
+- 동작: Bandai Namco Research Motion Dataset (CC BY-NC 4.0, 비상업)
+- 인물: MakeHuman / MPFB 에셋 (CC0)
+- 글꼴: Noto Sans KR (SIL Open Font License 1.1)
