@@ -1,4 +1,4 @@
-# 웹 배포: 이 맥에서 만든 웹 빌드(릴리스 web-latest 의 web.zip)를 받아 GitHub Pages 에 올린다.
+# 웹 배포: 이 맥에서 만든 웹 빌드(릴리스 web-latest 의 web.zip)와 저장소의 Docs/prototype 을 GitHub Pages 에 올린다.
 # Tools/deploy-web.sh 가 web.zip 을 올린 뒤 이 워크플로를 부른다. Unity 빌드는 여기서 하지 않는다(라이선스·시간)
 name: 웹 배포
 on: workflow_dispatch
@@ -16,12 +16,16 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Docs/prototype
       - name: 웹 빌드 받기
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release download web-latest -R "${{ github.repository }}" -p web.zip
           mkdir site && unzip -q web.zip -d site && touch site/.nojekyll
+          mkdir -p site/prototype && cp Docs/prototype/*.html site/prototype/   # 예전 HTML 프로토타입: /prototype/
           du -sh site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

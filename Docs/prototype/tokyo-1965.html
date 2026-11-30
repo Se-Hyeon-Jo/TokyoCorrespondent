@@ -1,0 +1,784 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>도쿄 특파원 1965</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Nanum+Myeongjo:wght@800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: a management-sim console (dense tables, bars, a live feed) on a dark newsroom desk. Cobalt = data/UI, coral = risk/pressure. */
+:root{
+  --bg:#0f1622; --panel:#151f2f; --panel-2:#1b2738; --line:#26354b; --ink:#e7ecf4; --sub:#a9b6c8; --mute:#7f8ea4;
+  --paper:#f5f2ea; --paper-ink:#1a2130;
+  --cobalt:#2A6FB0; --cobalt-2:#4a8fd1; --coral:#E5735A; --good:#46a77a; --mid:#d6a23c;
+  --sans:"Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif; --serif:"Nanum Myeongjo",Georgia,serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:13.5px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cobalt-2);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-block:14px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.proto{font:600 10px var(--mono);letter-spacing:.06em;color:#1a1408;background:var(--mid);padding:2px 6px;border-radius:3px;white-space:nowrap}
+.fake{font:600 10px var(--mono);color:var(--mid)}
+
+/* top bar */
+.top{display:grid;grid-template-columns:auto repeat(3,minmax(120px,170px)) 1fr auto;gap:10px 18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:12px}
+.top .date{font:600 15px var(--mono)}
+.top .date small{display:block;font:500 11px var(--sans);color:var(--coral)}
+.meter{font-size:11.5px;color:var(--sub)}
+.meter .tr{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:4px}
+.meter .tr i{display:block;height:100%;background:var(--cobalt-2)}
+.meter.warn .tr i{background:var(--coral)}
+.go{background:var(--cobalt);border:0;color:#fff;font-weight:700;padding:10px 18px;border-radius:8px;white-space:nowrap}
+.go:hover{background:var(--cobalt-2)}
+.go:disabled{background:#33425a;color:#8b99ad;cursor:not-allowed}
+
+.shell{display:grid;grid-template-columns:176px minmax(0,1fr);gap:12px}
+nav{display:grid;gap:3px;align-content:start}
+nav button{text-align:left;background:transparent;border:0;border-radius:7px;padding:9px 12px;color:var(--sub);display:flex;justify-content:space-between}
+nav button:hover{background:var(--panel)}
+nav button[aria-current="true"]{background:var(--panel);color:#fff;box-shadow:inset 3px 0 0 var(--cobalt-2)}
+nav .b{font:600 10.5px var(--mono);background:var(--coral);color:#fff;border-radius:8px;padding:0 6px}
+main{min-width:0;display:grid;gap:12px;align-content:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.ph h2{font-size:15px;margin:0}
+.ph span{font-size:12px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th{text-align:left;font:600 10.5px var(--mono);color:var(--mute);letter-spacing:.04em;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer}
+.tbl td{padding:7px 8px;border-bottom:1px solid #1f2c40;white-space:nowrap}
+.tbl tr.sel td{background:#1e3150}
+.tbl tbody tr:hover td{background:var(--panel-2);cursor:pointer}
+.scroll{overflow-x:auto}
+.att{display:inline-block;min-width:26px;text-align:center;font:600 12px var(--mono);padding:1px 4px;border-radius:4px}
+.a-hi{background:rgba(74,143,209,.22);color:#9cc6f0}.a-md{background:rgba(214,162,60,.16);color:#e6c27c}.a-lo{background:rgba(229,115,90,.18);color:#f3a896}
+.rel{display:inline-flex;align-items:center;gap:6px}
+.rel i{display:inline-block;width:46px;height:5px;background:var(--line);border-radius:3px;position:relative;overflow:hidden}
+.rel i b{position:absolute;inset:0 auto 0 0;background:var(--good)}
+.tag{font:600 10.5px var(--mono);padding:1px 6px;border-radius:3px;white-space:nowrap}
+.t-un{background:#243248;color:var(--mute)}.t-ru{background:rgba(214,162,60,.18);color:#e6c27c}.t-ok{background:rgba(70,167,122,.2);color:#8fd6b3}.t-ban{background:rgba(229,115,90,.2);color:#f3a896}
+.gA{color:#8fd6b3}.gB{color:#9cc6f0}.gC{color:#e6c27c}.gD{color:#f3a896}
+
+/* inbox */
+.inbox{display:grid;gap:6px}
+.mail{display:grid;grid-template-columns:62px 58px minmax(0,1fr);gap:10px;align-items:center;background:var(--panel-2);border-radius:7px;padding:9px 11px;font-size:13px}
+.mail .d{font:500 11px var(--mono);color:var(--mute)}
+.mail .k{font:600 11px var(--mono);color:var(--cobalt-2)}
+.mail .k.h{color:var(--coral)}
+
+/* plan */
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:var(--panel-2);border:1px solid var(--line);border-radius:7px;padding:8px 12px;text-align:left;min-width:0}
+.seg button small{display:block;color:var(--mute);font-size:11px}
+.seg button[aria-pressed="true"]{border-color:var(--cobalt-2);background:#1d3250}
+.seg button.risk[aria-pressed="true"]{border-color:var(--coral);background:#3a2320}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+.field{display:grid;gap:6px;margin-bottom:12px}
+.field>label{font:600 10.5px var(--mono);color:var(--mute);letter-spacing:.06em}
+select{background:var(--panel-2);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:8px 10px;font:inherit;max-width:100%}
+.assist{background:var(--panel-2);border-left:3px solid var(--cobalt-2);border-radius:6px;padding:10px 12px;font-size:12.5px;color:var(--sub)}
+.assist b{color:var(--ink)}
+
+/* feed */
+.feed{background:#0c121c;border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:280px;max-height:440px;overflow:auto;font-size:13px;display:grid;gap:5px;align-content:start}
+.fl{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;animation:in .25s ease}
+.fl .tm{font:500 11.5px var(--mono);color:var(--mute);padding-top:1px}
+.fl.good .tx{color:#9fe0c0}.fl.bad .tx{color:#f6b3a3}.fl.star .tx{color:#ffd88a;font-weight:600}.fl.day{grid-template-columns:1fr;border-top:1px solid var(--line);padding-top:6px;margin-top:4px;font:600 11.5px var(--mono);color:var(--cobalt-2)}
+.decide{border:1px solid var(--coral);background:rgba(229,115,90,.08);border-radius:8px;padding:10px;display:grid;gap:8px}
+.decide p{margin:0}
+.decide .row{display:flex;flex-wrap:wrap;gap:6px}
+.btn{background:var(--cobalt);border:0;color:#fff;font-weight:600;padding:7px 12px;border-radius:7px;font-size:12.5px}
+.btn.alt{background:var(--panel-2);border:1px solid var(--line)}
+.btn.hot{background:var(--coral)}
+@keyframes in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+/* detail */
+.attrs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
+.attr{display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:12.5px;border-bottom:1px solid #1f2c40;padding:3px 0}
+.notes{font-size:12.5px;color:var(--sub);display:grid;gap:4px;margin-top:10px}
+
+/* facts */
+.facts{display:grid;gap:6px}
+.fact{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel-2);border-radius:7px;padding:9px 11px}
+.fact .c{font:600 10.5px var(--mono);color:var(--mute)}
+.fact .src{font-size:11.5px;color:var(--mute)}
+
+/* write */
+.hl{display:grid;gap:6px}
+.hl label,.ck label{display:flex;gap:10px;align-items:flex-start;background:var(--panel-2);border:1px solid var(--line);border-radius:7px;padding:8px 10px;cursor:pointer}
+.hl input,.ck input{margin-top:3px;accent-color:var(--cobalt-2)}
+.hl .s{margin-left:auto;font:600 10.5px var(--mono);color:var(--coral);white-space:nowrap}
+.ck{display:grid;gap:6px}
+input[type=range]{accent-color:var(--cobalt-2);width:100%}
+.paper{background:var(--paper);color:var(--paper-ink);border-radius:6px;padding:16px 18px}
+.paper .mast{display:flex;justify-content:space-between;font:800 12px var(--serif);letter-spacing:.08em;border-bottom:2px solid var(--paper-ink);padding-bottom:5px}
+.paper h3{font:800 21px/1.35 var(--serif);margin:10px 0 6px;text-wrap:balance}
+.paper p{margin:5px 0;font-size:13px}
+
+/* ripple */
+.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.metric{background:var(--panel-2);border-radius:8px;padding:10px}
+.metric span{display:block;font-size:11.5px;color:var(--mute)}
+.metric b{font:600 21px var(--mono)}
+.metric b.d{font-size:12px;margin-left:4px}
+.up{color:#8fd6b3}.dn{color:#f3a896}
+.end{border-radius:10px;padding:16px 18px;border:1px solid var(--cobalt-2);background:linear-gradient(135deg,#1b3050,#141f31)}
+.end.bad{border-color:var(--coral);background:linear-gradient(135deg,#40221c,#1d1717)}
+.end .l{font:600 11px var(--mono);letter-spacing:.14em;color:var(--mute)}
+.end h3{font:800 24px var(--serif);margin:4px 0}
+.carry{display:grid;gap:4px;font-size:12.5px;color:var(--sub)}
+.intro{max-width:680px;margin:6vh auto;display:grid;gap:18px}
+.intro h1{font:800 clamp(28px,4.6vw,42px)/1.25 var(--serif);margin:0;text-wrap:balance}
+.intro p{margin:0;color:#c3cede;font-size:15px}
+.intro .how{display:grid;gap:6px;font-size:13px;color:var(--sub);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+
+/* encounter scene (style A: colour illustration) */
+.stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#1b2638}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.s-hud{position:absolute;top:2.5%;left:1.6%;right:1.6%;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;pointer-events:none}
+.s-card{background:rgba(12,18,30,.84);border:1px solid #2c3d58;border-radius:9px;padding:8px 12px}
+.s-loc{font:600 11px var(--mono);color:#9fb2cc}.s-loc b{display:block;font:700 15px var(--sans);color:#fff;margin-top:2px}
+.s-g{display:grid;gap:6px;width:min(230px,40vw)}
+.s-g div{font-size:11.5px;color:#b8c6da}.s-g .t{height:6px;background:#26354d;border-radius:3px;margin-top:3px;overflow:hidden}.s-g .t i{display:block;height:100%;transition:width .4s}
+.s-tell{position:absolute;left:2%;top:24%;max-width:34%;background:#fff7d6;color:#3a2a00;font-size:12.5px;font-weight:600;border-radius:12px;padding:6px 11px;box-shadow:0 4px 14px rgba(0,0,0,.35);display:grid;gap:2px}
+.s-ev{position:absolute;right:1.6%;top:30%;width:min(300px,42%);background:var(--coral);color:#fff;border-radius:10px;padding:9px 13px;font-size:12.5px;box-shadow:0 6px 20px rgba(0,0,0,.4);animation:in .3s ease}
+.s-ev b{display:block;font:700 10.5px var(--mono);letter-spacing:.1em;opacity:.9}
+.s-ev .tmr{font:700 18px var(--mono)}
+.encui{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:12px;margin-top:12px}
+.dbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:0}
+.dbox .who{font:700 13.5px var(--sans);color:#8fbaf0}.dbox .who span{font:500 11px var(--mono);color:var(--mute);margin-left:8px}
+.dbox .line{font-size:16px;line-height:1.6;margin-top:6px}
+.dbox .res{font:500 11.5px var(--mono);color:var(--mid);margin-top:6px}
+.dlog{display:grid;gap:4px;margin-top:10px;max-height:150px;overflow:auto;font-size:12.5px;color:var(--sub);border-top:1px solid var(--line);padding-top:8px}
+.dlog .me{color:#8fbaf0}.dlog .gd{color:#9fe0c0}.dlog .bd{color:#f6b3a3}
+.opts{display:grid;gap:7px}
+.opt{display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:10px;align-items:center;background:#16233a;border:1px solid #2c3d58;border-radius:9px;padding:8px 11px;font-size:13px;text-align:left}
+.opt:hover:not(:disabled){border-color:var(--cobalt-2)}
+.opt:disabled{opacity:.4;cursor:not-allowed}
+.opt .tn{font:600 11px var(--mono);text-align:center;border-radius:5px;padding:2px 0;color:#fff}
+.opt .ef{font:600 10.5px var(--mono);color:#8fd6b3;white-space:nowrap}
+.opt.hurry{border-color:var(--coral);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 3px rgba(229,115,90,.35)}}
+.evcard{border:1px solid var(--coral);background:linear-gradient(135deg,#2c1d1d,#1a1f2c);border-radius:12px;padding:14px 16px;display:grid;gap:8px;animation:in .3s ease}
+.evcard .l{font:700 10.5px var(--mono);letter-spacing:.12em;color:var(--coral)}
+.evcard h3{margin:0;font-size:16px}
+.evcard .row{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:760px){.encui{grid-template-columns:1fr}.s-tell{left:auto;right:2%;top:auto;bottom:4%;max-width:60%}.s-ev{top:auto;bottom:4%;left:2%;right:auto;width:60%}.s-g{width:150px}}
+@media (max-width:1000px){.top{grid-template-columns:1fr 1fr}.top .date{grid-column:1/-1}.grid2{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.shell{grid-template-columns:1fr}nav{grid-template-columns:repeat(3,minmax(0,1fr))}nav button{justify-content:center;font-size:12.5px;padding:8px 4px}.attrs{grid-template-columns:1fr}.fact{grid-template-columns:1fr}.mail{grid-template-columns:1fr 1fr}.mail span:last-child{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+
+<div class="wrap" id="app"></div>
+
+<script>
+/* ===== seeded RNG (same seed + same choices = same result) ===== */
+let SEED = (Date.now() % 100000);
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let rng = mulberry(SEED);
+const roll = p => rng() < Math.max(0.02, Math.min(0.95, p));
+const ri = (a,b) => a + Math.floor(rng()*(b-a+1));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ===== data: everything below is prototype sample content ===== */
+const ME = {일본어:14, 취재력:12, 인맥:9, 분석:13, 문장력:12, 담력:10};
+// 지위 / 정보력 / 신중함(높을수록 입이 무거움) / 위험도  — all fictional people
+const SRC = {
+  K:{n:"가와구치",org:"외무성 아시아국 과장",job:"관료",지위:15,정보력:17,신중함:16,위험도:7,rel:4,knows:["f2","f4","f5"],note:"협상 실무 라인. 기자를 경계한다. 압박하면 상부에 항의할 수 있다."},
+  M:{n:"모리타",org:"자민당 의원 비서",job:"정치권",지위:9,정보력:12,신중함:7,위험도:5,rel:7,knows:["f3","f6"],note:"말이 많다. 술자리에 약하다. 들은 말을 부풀리는 버릇."},
+  L:{n:"이정훈",org:"주일 한국대표부 서기관",job:"한국 측",지위:11,정보력:14,신중함:12,위험도:6,rel:10,knows:["f4","f5","f7"],note:"같은 한국인이라 우호적. 다만 본국 입장과 다른 말은 하지 않는다."},
+  S:{n:"사사키",org:"일본 신문 정치부 기자",job:"언론",지위:8,정보력:11,신중함:9,위험도:3,rel:8,knows:["f1","f3","f6"],note:"정보 교환을 원한다. 주는 만큼 준다. 경쟁사와도 친하다."},
+  T:{n:"다나베",org:"대학 국제법 교수",job:"학계",지위:10,정보력:12,신중함:6,위험도:1,rel:7,knows:["f2","f5","f7"],note:"법리 해석에 밝다. 사실보다 해석을 준다."},
+  P:{n:"박영수",org:"재일 한국인 사업가",job:"민간",지위:7,정보력:10,신중함:8,위험도:4,rel:5,knows:["f7","f8"],note:"현장 분위기를 안다. 소문도 함께 전한다."},
+  H:{n:"하야시다",org:"사회당 의원 비서",job:"야당",지위:8,정보력:11,신중함:5,위험도:4,rel:6,knows:["f6","f8"],note:"반대 운동 측. 정부에 불리한 정보를 흘리고 싶어 한다."},
+  Y:{n:"야마모토",org:"국회도서관 사서",job:"기록",지위:5,정보력:9,신중함:10,위험도:1,rel:6,knows:["f1","f2"],note:"자료실 출입을 도와준다. 관계가 좋을수록 기록 접근이 쉽다."},
+};
+// how each (fictional) source looks and talks in an encounter scene
+const LOOK={
+  K:{skin:"#efc7a3",hair:"#20242c",style:0,gl:1,suit:"#2a2f3a",tie:"#7a2a2a",age:2,open:"\"기자분이 여기까지 무슨 일로…\""},
+  M:{skin:"#f0c9a5",hair:"#1b1b1b",style:2,gl:0,suit:"#3b3f52",tie:"#a3843a",age:0,open:"\"아, 서울일보! 오늘은 제가 한잔 사죠.\""},
+  L:{skin:"#ecc29d",hair:"#151515",style:0,gl:0,suit:"#26324a",tie:"#2A6FB0",age:1,open:"\"김 특파원, 고생이 많아요. 무슨 얘기부터 할까요.\""},
+  S:{skin:"#f2cfae",hair:"#2a2622",style:2,gl:1,suit:"#5a5348",tie:"#5b6b84",age:0,open:"\"정보는 서로 나누는 거죠. 그쪽은 뭘 들고 왔어요?\""},
+  T:{skin:"#e9c39f",hair:"#8b8b8b",style:1,gl:1,suit:"#4a4036",tie:"#6b4a2a",age:3,open:"\"법리 얘기라면 얼마든지. 사실관계는 장담 못 합니다.\""},
+  P:{skin:"#e2b48c",hair:"#222222",style:2,gl:0,suit:"#3a2e26",tie:"#8a3a2a",age:2,open:"\"동포 기자 양반이 왔네. 앉아요, 앉아.\""},
+  H:{skin:"#efc5a0",hair:"#1d1d1d",style:0,gl:0,suit:"#3d4a3a",tie:"#aa3333",age:1,open:"\"정부가 숨기는 게 많습니다. 제대로 써 주실 거죠?\""},
+};
+const SLIP={
+  f1:"\"22일 조인은 확정입니다. 협정들도 같이 서명하고요.\"",
+  f2:"\"'최종 해결'이라는 문구, 그건 끝까지 지킨 겁니다… 아, 이건 빼 주세요.\"",
+  f3:"\"당 안에서 '배상' 소리만 나와도 난리가 납니다. 그건 금기예요.\"",
+  f4:"\"금액이 아니라 명목이 문제였죠. 배상이라고는 절대 못 부릅니다.\"",
+  f5:"\"개인 피해 문제는… 솔직히 양쪽이 다르게 읽고 있어요.\"",
+  f6:"\"야당은 비준을 몸으로라도 막겠다는 분위기입니다.\"",
+  f7:"\"재일 동포 영주권 범위, 그게 막판까지 걸려 있었어요.\"",
+  f8:"\"비밀 추가 지불? 그런 얘기를 듣긴 했는데… 확인은 못 했어요.\"",
+};
+const DENY={calm:"\"그 부분은 말씀드릴 게 없습니다.\"",annoyed:"\"같은 질문을 몇 번째 하시는 겁니까?\"",angry:"\"이걸로 끝내죠.\"",nervous:"\"아니, 그게… 제 소관이 아니라서요.\"",warm:"\"그건 저도 정말 잘 모르겠네요.\""};
+// diff 1~5. cat = what the fact adds to the article. false=true means it is a planted rumor.
+const FACTS = {
+  f1:{t:"6월 22일 도쿄에서 기본조약과 청구권·법적지위 등 협정 일괄 조인",g:"A",diff:1,cat:"사실"},
+  f2:{t:"청구권협정 제2조: 청구권 문제가 '완전히 그리고 최종적으로 해결된 것이 된다'",g:"A",diff:2,cat:"법리"},
+  f3:{t:"자민당 내부에서 '배상'이라는 표현에 강한 거부감",g:"B",diff:3,cat:"일본 측 논리",sample:true},
+  f4:{t:"일본은 자금을 '배상'이 아닌 '경제협력'으로 규정하는 데 끝까지 집착",g:"B",diff:4,cat:"일본 측 논리"},
+  f5:{t:"개인이 입은 피해 보상까지 정리되는지를 두고 양측 해석이 엇갈림",g:"B",diff:5,cat:"한국 영향"},
+  f6:{t:"일본 사회당 등 야당이 국회 비준 저지 운동 예고",g:"B",diff:2,cat:"일본 국내"},
+  f7:{t:"재일 한국인 법적 지위 협정의 영주권 범위가 쟁점",g:"B",diff:3,cat:"한국 영향"},
+  f8:{t:"(소문) 협정 외 비밀 추가 지불이 있다",g:"D",diff:2,cat:"소문",false:true},
+};
+const HEAD=[{t:"5억 달러에 팔린 청구권",s:3},{t:"'최종 해결'의 그늘, 피해자 보상은 어디로",s:2},{t:"청구권 '경제협력'으로 매듭… 개인 보상 해석은 엇갈려",s:1},{t:"한일 국교 정상화 22일 조인",s:0}];
+const DATES=["6.16 (수)","6.17 (목)","6.18 (금)","6.19 (토)","6.20 (일)","6.21 (월)","6.22 (화)"];
+const DEADLINE=6;
+
+/* ===== state ===== */
+const S={screen:"intro",tab:"home",day:0,stamina:100,rival:18,desk:55,rep:30,
+  tactic:"network",target:"L",intensity:1,
+  fact:Object.fromEntries(Object.keys(FACTS).map(k=>[k,{st:0,from:[]}])), // st 0 unknown,1 unconfirmed,2 confirmed
+  ban:{},feed:[],queue:[],pending:null,running:false,doneToday:false,scooped:false,inbox:[],sel:"L",
+  art:{h:2,use:[],angle:0,anon:true},result:null,pressured:{},
+  enc:null,dayEv:null,usedEv:{},evDone:{}};
+function mail(k,t,hot){S.inbox.unshift({d:DATES[S.day],k,t,hot});}
+mail("데스크","청구권 협정, 22일 조간 1면으로 간다. 숫자보다 쟁점을 가져와. 경쟁사가 먼저 쓰면 의미 없다.",true);
+mail("지국","취재원 연락망을 정리해 뒀다. '취재원 DB'에서 확인할 것.");
+mail("속보","한일기본조약, 22일 도쿄에서 조인. 청구권·어업·법적지위·문화재 협정 함께 서명 예정.",true);
+
+const att=v=>`<span class="att ${v>=15?"a-hi":v>=10?"a-md":"a-lo"}">${v}</span>`;
+const relbar=v=>`<span class="rel"><i><b style="width:${v*5}%"></b></i><span class="num">${v}</span></span>`;
+const stTag=st=>st===2?'<span class="tag t-ok">교차 확인</span>':st===1?'<span class="tag t-ru">미확인</span>':'<span class="tag t-un">미확보</span>';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const known=()=>Object.values(S.fact).filter(f=>f.st>0).length;
+
+/* ===== engine ===== */
+function learn(fid,who,ev){
+  const f=S.fact[fid]; if(f.from.includes(who)) return false;
+  f.from.push(who);
+  const before=f.st;
+  f.st = FACTS[fid].false ? 1 // a planted rumor never becomes confirmed, however many people repeat it
+       : (who==="문서"&&FACTS[fid].g==="A") ? 2 : Math.min(2, f.from.length>=2?2:1);
+  if(f.st!==before){
+    ev.push({tm:"",tx:f.st===2?`교차 확인: ${FACTS[fid].t}`:`단서 확보(미확인): ${FACTS[fid].t}`,cls:"star"});
+    return true;
+  } return false;
+}
+function cost(){return [10,18,28][S.intensity]+(S.tactic==="stakeout"?10:0);}
+function eff(){return S.stamina<20?0.6:1;}
+
+function planEstimate(){
+  const t=S.tactic, src=SRC[S.target], i=S.intensity;
+  if(t==="rest") return "체력을 회복한다. 오늘은 아무것도 얻지 못하지만, 경쟁사는 쉬지 않는다.";
+  if(t==="archive"){const p=Math.round(clamp(((ME.분석+ME.일본어)/40)*0.55+SRC.Y.rel/20*0.25+i*0.06,0,0.95)*100);return `<b>자료 열람</b> · 문서 단서 발견 확률 약 ${p}%. 문서(A등급)는 그 자체로 교차 확인된다.`;}
+  if(t==="stakeout") return `<b>잠복</b> · 큰 단서를 얻을 확률은 낮지만(약 ${Math.round((0.18+i*0.1)*100)}%) 성공하면 핵심 사실에 접근한다. 소문을 줍거나 현장에서 제지당할 위험이 있다.`;
+  const meet=clamp(0.35+(src.rel+ME.인맥)/40*0.6-(t==="pressure"?0.12:0),0,0.95);
+  const risk=t==="pressure"?clamp(0.12+i*0.1+src.신중함/100-ME.담력/100,0.02,0.9):0;
+  return `<b>${src.n}</b> 접촉 성공 확률 약 ${Math.round(meet*100)}% · 입이 ${src.신중함>=13?"무겁다":src.신중함>=9?"보통":"가볍다"}${t==="pressure"?` · <span style="color:var(--coral)">항의·출입 정지 위험 약 ${Math.round(risk*100)}%, 관계 악화 확실</span>`:" · 관계가 조금 좋아진다"}`;
+}
+
+function simulateDay(){
+  const ev=[]; const t=S.tactic, i=S.intensity, e=eff();
+  ev.push({day:true,tx:`${DATES[S.day]} · 전술 ${({network:"인맥",pressure:"압박",archive:"자료",stakeout:"잠복",rest:"휴식"})[t]} · 강도 ${["낮음","보통","높음"][i]}`});
+  if(t==="rest"){S.stamina=clamp(S.stamina+40,0,100);ev.push({tm:"종일",tx:"숙소에서 기사 구상을 정리하며 쉬었다. 체력 +40",cls:"good"});}
+  else{
+    S.stamina=clamp(S.stamina-cost(),0,100);
+    if(t==="archive") doArchive(ev,i,e);
+    else if(t==="stakeout") doStakeout(ev,i,e);
+    else doContact(ev,t,i,e);
+  }
+  world(ev);
+  return ev;
+}
+function doContact(ev,t,i,e){
+  const id=S.target, s=SRC[id];
+  if(S.ban[id]>S.day){ev.push({tm:"09:10",tx:`${s.n} 측이 접촉을 거부했다. 지난번 일 때문이다.`,cls:"bad"});return;}
+  const meetP=(0.35+(s.rel+ME.인맥)/40*0.6-(t==="pressure"?0.12:0))*e;
+  ev.push({tm:`${ri(9,11)}:${ri(10,55)}`,tx:`${s.n}(${s.org})에게 연락했다.`});
+  if(!roll(meetP)){ev.push({tm:`${ri(11,13)}:${ri(10,55)}`,tx:`약속이 잡히지 않았다. "오늘은 어렵겠습니다."`,cls:"bad"});return;}
+  ev.push({tm:`${ri(12,15)}:${ri(10,55)}`,tx:t==="pressure"?`${s.n}을(를) 사무실 앞에서 붙잡았다. 표정이 굳는다.`:`${s.n}과(와) ${["점심","커피","저녁 술자리"][i]}. 분위기 ${s.rel>=10?"편안함":"조심스러움"}.`});
+  ev.push({encounter:true,src:id,mode:t}); // hand control to the player: the meeting is played as a scene
+  return;
+  let got=0;
+  for(const fid of s.knows){
+    const F=FACTS[fid]; if(S.fact[fid].from.includes(id)) continue;
+    let p=(s.정보력/20)*0.42+((20-s.신중함)/20)*0.3+(s.rel/20)*0.3+i*0.07-F.diff*0.06+(t==="pressure"?0.18:0);
+    p*=e;
+    if(F.diff>=4&&s.신중함>=12&&t!=="pressure"&&!S.pending){
+      S.pending={src:id,fid,base:p};
+      ev.push({tm:`${ri(15,17)}:${ri(10,55)}`,tx:`${s.n}이(가) 무언가 말하려다 멈춘다. "그 부분은… 제가 말씀드리기 어렵네요."`,cls:"bad"});
+      ev.push({decide:true});
+      return;
+    }
+    if(roll(p)){ if(learn(fid,id,ev)) got++; }
+  }
+  if(!got) ev.push({tm:`${ri(16,18)}:${ri(10,55)}`,tx:"새로운 이야기는 나오지 않았다.",cls:""});
+  if(t==="pressure"){
+    s.rel=clamp(s.rel-2-i,0,20); S.pressured[id]=1;
+    const risk=0.12+i*0.1+s.신중함/100-ME.담력/100;
+    if(roll(risk)){S.ban[id]=S.day+2;S.desk=clamp(S.desk-8,0,100);ev.push({tm:"19:40",tx:`${s.org} 쪽에서 신문사에 항의 전화. 데스크 신뢰 -8, ${s.n} 이틀간 접촉 불가.`,cls:"bad"});mail("데스크",`${s.org}에서 항의가 들어왔다. 선은 지켜.`,true);}
+    else ev.push({tm:"18:55",tx:`${s.n}과(와)의 관계가 나빠졌다 (관계 -${2+i}).`,cls:"bad"});
+  }
+}
+function decide(push){
+  const {src,fid,base}=S.pending, s=SRC[src], ev=[];
+  if(push){
+    s.rel=clamp(s.rel-3,0,20); ev.push({tm:"",tx:`한 번 더 밀어붙였다. "기사에 이름은 절대 안 나갑니다."`});
+    if(roll(base+0.3)) learn(fid,src,ev); else ev.push({tm:"",tx:`${s.n}이(가) 자리를 떴다. 관계 -3`,cls:"bad"});
+  } else { s.rel=clamp(s.rel+2,0,20); ev.push({tm:"",tx:`한발 물러섰다. "다음에 편하실 때 다시 뵙죠." 관계 +2`,cls:"good"}); }
+  S.pending=null; S.queue.unshift(...ev); play([]); // decision outcome plays before the rest of the day
+}
+function doArchive(ev,i,e){
+  ev.push({tm:"09:30",tx:"국회도서관 자료실. 사서 야마모토가 서고 목록을 꺼내 준다."});
+  SRC.Y.rel=clamp(SRC.Y.rel+1,0,20);
+  let got=0;
+  for(const fid of ["f1","f2","f4"]){
+    if(S.fact[fid].st===2) continue;
+    const p=(((ME.분석+ME.일본어)/40)*0.55+SRC.Y.rel/20*0.25+i*0.06-FACTS[fid].diff*0.05)*e;
+    if(roll(p)){ if(fid==="f4"){ if(learn(fid,"의사록",ev)) got++; } else if(learn(fid,"문서",ev)) got++; }
+  }
+  ev.push({tm:`${ri(15,17)}:${ri(10,55)}`,tx:got?"기록 대조를 마쳤다.":"오늘은 쓸 만한 기록을 찾지 못했다.",cls:got?"good":""});
+}
+function doStakeout(ev,i,e){
+  ev.push({tm:"20:10",tx:"외무성 뒷문 근처에서 잠복을 시작했다."});
+  if(roll((0.18+i*0.1)*e)){ const fid=S.fact.f4.st<2?"f4":"f5"; ev.push({tm:"23:40",tx:"늦게 나온 실무자 둘이 택시를 기다리며 나누는 말을 들었다."}); learn(fid,"잠복",ev);}
+  if(roll(0.4)){ ev.push({tm:"00:30",tx:"근처 술집에서 들은 이야기: '비밀 추가 지불이 있다더라'"}); learn("f8","술집",ev); }
+  if(roll(0.25+i*0.1-ME.담력/100)){ S.stamina=clamp(S.stamina-15,0,100); ev.push({tm:"01:05",tx:"경비원이 다가와 신분증을 요구했다. 실랑이 끝에 쫓겨났다. 체력 -15 (가상 인물)",cls:"bad"});}
+}
+function world(ev){
+  const before=S.rival;
+  S.rival=clamp(S.rival+ri(7,13)+(SRC.K.rel<6?3:0),0,100);
+  if(S.day===1){ev.push({tm:"21:00",tx:"뉴스: 일본 야당, 조약 비준 저지 투쟁 방침 발표."});learn("f6","보도",ev);}
+  if(S.day===2){mail("제보","한국대표부 이 서기관이 한번 보자고 한다.");SRC.L.rel=clamp(SRC.L.rel+2,0,20);ev.push({tm:"22:15",tx:"한국대표부 이정훈 서기관에게서 연락이 왔다. 관계 +2",cls:"good"});}
+  if(S.day===3){ev.push({tm:"22:40",tx:"경쟁사 도쿄 지국이 외무성 과장과 접촉했다는 소문.",cls:"bad"});S.rival=clamp(S.rival+8,0,100);}
+  if(before<100&&S.rival>=100&&!S.scooped){S.scooped=true;ev.push({tm:"23:59",tx:"경쟁사가 청구권 기사를 먼저 송고했다! 화제성이 크게 떨어진다.",cls:"bad"});mail("데스크","경쟁사에 먹혔다. 그래도 깊이로 이겨.",true);}
+  else if(S.rival>=75&&!S.scooped) ev.push({tm:"23:30",tx:`경쟁사 진척 ${S.rival}%. 서둘러야 한다.`,cls:"bad"});
+}
+function play(evs){
+  S.running=true; S.queue.push(...evs); render();
+  const step=()=>{
+    if(!S.queue.length){S.running=false;maybeDayEvent();render();return;}
+    const e=S.queue.shift();
+    if(e.decide){S.running=false;render();return;}
+    if(e.encounter){S.running=false;startEncounter(e.src,e.mode);return;}
+    S.feed.push(e); renderFeed();
+    setTimeout(step,260);
+  };
+  step();
+}
+/* ===== encounter: a meeting played as an illustrated scene ===== */
+const busy=()=>S.running||S.pending||S.enc||S.dayEv;
+function startEncounter(id,mode){
+  const s=SRC[id], I=S.intensity;
+  const loc=mode==="pressure"?(s.job==="관료"?"office":"hall"):(I===2?"izakaya":"cafe");
+  S.enc={id,mode,loc,round:0,max:5,pat:clamp(48+s.rel*2+(mode==="pressure"?-12:8)-s.신중함*0.8,15,90),ten:mode==="pressure"?38:14,
+    caution:s.신중함,gained:[],log:[],line:LOOK[id].open,res:"",ev:null,evCount:0,timer:0,over:false,relD:0,drunk:0};
+  S.tab="plan"; tell(); render();
+}
+function moodOf(e){const s=SRC[e.id]; if(e.pat<=15)return"angry"; if(e.pat<35)return"annoyed"; if(e.ten>62)return"nervous"; if(s.rel>=12&&e.ten<32)return"warm"; return"calm";}
+function nextFact(e){return SRC[e.id].knows.find(k=>!S.fact[k].from.includes(e.id));}
+function tell(){
+  const e=S.enc, s=SRC[e.id], out=[], more=nextFact(e);
+  const readable=roll(0.35+ME.취재력/25);
+  if(e.ten>60) out.push("이마에 땀이 맺힌다");
+  if(e.pat<32) out.push("자꾸 시계를 본다");
+  if(!readable) out.push("표정을 읽기 어렵다");
+  else if(more&&e.ten>28) out.push("시선을 피한다. 숨기는 게 있어 보인다");
+  else if(!more) out.push("표정이 담담하다. 더 나올 게 없어 보인다");
+  if(moodOf(e)==="warm") out.push("몸을 기울여 목소리를 낮춘다");
+  e.tell=out.slice(0,2);
+}
+function evidenceFor(e){
+  const s=SRC[e.id];
+  return Object.keys(S.fact).find(k=>S.fact[k].st>0&&s.knows.includes(k)&&!S.fact[k].from.includes(e.id))
+      || Object.keys(S.fact).find(k=>S.fact[k].st>0&&FACTS[k].g==="A");
+}
+function encOptions(){
+  const e=S.enc, ev=evidenceFor(e);
+  return [
+    {k:"press",l:"압박",c:"var(--coral)",t:"\"솔직하게 말씀해 주시죠. 기사에는 어차피 나갑니다.\"",ef:"긴장↑ 인내↓"},
+    {k:"evid",l:"근거",c:"var(--cobalt)",t:ev?`(수첩을 펼친다) "${FACTS[ev].t.slice(0,26)}… 맞습니까?"`:"내밀 근거가 없다",ef:ev?`${S.fact[ev].st===2?"확인됨":"미확인"} 근거`:"",dis:!ev,ev},
+    {k:"lead",l:"유도",c:"#7a5cc8",t:"\"다른 쪽에선 이미 다 인정하던데요?\"",ef:`분석 ${ME.분석}`},
+    {k:"warm",l:"공감",c:"var(--good)",t:e.mode==="pressure"?"\"오프더레코드로 하죠. 이름은 절대 안 나갑니다.\"":"\"요즘 많이 힘드시죠. 한잔 더 하시죠.\"",ef:"관계↑ 긴장↓"},
+    {k:"leave",l:"철수",c:"#5b6b84",t:"명함을 건네고 자리를 정리한다",ef:""},
+  ];
+}
+function say(who,txt,cls){S.enc.log.push({who,txt,cls});}
+function slip(e,bonus){
+  const fid=nextFact(e); const s=SRC[e.id];
+  if(!fid){e.line=DENY[moodOf(e)];e.res="더 얻을 것이 없었다.";return false;}
+  const p=(e.ten/100)*0.5+((20-e.caution)/20)*0.25+(s.정보력/20)*0.15+bonus+e.drunk*0.1-0.12;
+  if(roll(p)){e.line=SLIP[fid];const fev=[];learn(fid,e.id,fev);e.gained.push(fid);e.res=fev.length?fev[0].tx:"이미 아는 내용이다.";say("결과",e.res,"gd");return true;}
+  e.line=DENY[moodOf(e)]; e.res="원하는 답을 듣지 못했다."; return false;
+}
+function encAct(k){
+  const e=S.enc; if(!e||e.over) return;
+  const s=SRC[e.id], I=S.intensity, o=encOptions().find(x=>x.k===k);
+  clearTimer(); e.ev=null; // an event lasts one exchange
+  say("나",o.t,"me");
+  if(k==="leave"){ endEncounter("withdraw"); return; }
+  e.round++;
+  if(k==="press"){ e.ten=clamp(e.ten+14+I*4+ri(0,6),0,100); e.pat-=10+e.caution*0.6-ME.담력*0.3; e.relD-=1; slip(e,0.05); }
+  if(k==="evid"){ const f=o.ev; e.ten=clamp(e.ten+10,0,100); e.pat-=5;
+    if(s.knows.includes(f)&&roll(0.45+(FACTS[f].g==="A"?0.15:0)+e.ten/300)){ e.line=SLIP[f]; const fev=[]; learn(f,e.id,fev); e.gained.push(f); e.res=fev.length?fev[0].tx:"상대가 사실이라고 확인해 줬다."; say("결과",e.res,"gd"); }
+    else slip(e,0.12); }
+  if(k==="lead"){ if(roll(ME.분석/20*0.55-e.caution/20*0.25+e.ten/300+0.1)) slip(e,0.2); else { e.ten=clamp(e.ten+6,0,100); e.pat-=8; e.line="\"누가 그랬습니까? 그런 말은 들은 적 없습니다.\""; e.res="유도가 간파당했다."; say("결과",e.res,"bd"); } }
+  if(k==="warm"){ e.ten=clamp(e.ten-10,0,100); e.pat=Math.min(95,e.pat+8); e.relD+=2; if(roll((s.rel+2)/20*0.35+(20-e.caution)/20*0.2)) slip(e,0.1); else { e.line=moodOf(e)==="warm"?"\"고맙습니다. 그래도 그 얘기는 아직 이르네요.\"":"\"……\""; e.res="분위기는 풀렸다."; } }
+  say(s.n,e.line,"");
+  if(e.pat<=0){ endEncounter("walkout"); return; }
+  if(e.round>=e.max){ endEncounter("time"); return; }
+  if(e.round>=1&&e.evCount<2&&roll(0.3)) sceneEvent();
+  tell(); render();
+}
+const SCENE_EV=[
+  {type:"rival",w:3,txt:"경쟁사 기자가 끼어들어 같은 질문을 던지려 한다. 먼저 묻지 않으면 기회를 뺏긴다."},
+  {type:"phone",w:2,txt:"전화가 울린다. 상대가 수화기를 들고 등을 돌린다."},
+  {type:"secretary",w:2,txt:"비서관이 다가온다. \"과장님, 다음 일정이 있습니다.\"",locs:["office","hall"]},
+  {type:"boss",w:1,txt:"복도 끝에서 상관이 걸어온다. 상대의 말투가 갑자기 딱딱해진다.",locs:["office","hall"]},
+  {type:"flash",w:1,txt:"사진기자의 플래시가 터진다. 상대가 얼굴을 찡그린다.",locs:["office","hall"]},
+  {type:"drink",w:2,txt:"술잔이 돈다. 상대의 얼굴이 붉어진다.",locs:["izakaya"]},
+  {type:"reverse",w:2,txt:"상대가 되묻는다. \"그쪽은 어디까지 알고 있습니까?\""},
+];
+function sceneEvent(){
+  const e=S.enc, pool=SCENE_EV.filter(x=>!x.locs||x.locs.includes(e.loc)), tot=pool.reduce((a,x)=>a+x.w,0);
+  let r=rng()*tot, pick=pool[0]; for(const x of pool){ if((r-=x.w)<0){pick=x;break;} }
+  e.evCount++; e.ev={...pick};
+  if(pick.type==="rival"){ e.timer=8; startTimer(); }
+  if(pick.type==="phone"){ e.ten=Math.round(e.ten*0.5); if(roll(0.3)){ const f=nextFact(e); if(f){ const fev=[]; learn(f,"엿들음",fev); say("결과","통화 내용을 엿들었다: "+FACTS[f].t,"gd"); } } }
+  if(pick.type==="secretary"){ e.max=Math.max(e.round+1,e.max-1); e.pat-=8; }
+  if(pick.type==="boss"){ e.caution+=4; e.ten=clamp(e.ten+8,0,100); }
+  if(pick.type==="flash"){ e.pat-=10; }
+  if(pick.type==="drink"){ e.ten=clamp(e.ten-8,0,100); e.drunk++; S.stamina=clamp(S.stamina-5,0,100); }
+  say("돌발",pick.txt,"bd");
+}
+function reverseAnswer(honest){
+  const e=S.enc; e.ev=null;
+  if(honest){ e.relD+=2; e.ten=clamp(e.ten-10,0,100); S.rival=clamp(S.rival+4,0,100); say("나","아는 만큼 털어놓았다. (경쟁사에 흘러갈 수 있다)","me"); }
+  else { e.ten=clamp(e.ten+6,0,100); say("나","\"저도 아직 확인 중입니다.\" 얼버무렸다.","me"); }
+  tell(); render();
+}
+let TICK=null;
+function startTimer(){ clearTimer(); TICK=setInterval(()=>{ const e=S.enc; if(!e){clearTimer();return;} e.timer--; const el=document.getElementById("tmr"); if(el) el.textContent="0:0"+Math.max(0,e.timer);
+  if(e.timer<=0){ clearTimer(); e.ev=null; e.round++; S.rival=clamp(S.rival+6,0,100); say("돌발","경쟁사 기자가 먼저 물었다. 상대는 그쪽에 답했다. 경쟁사 진척 +6","bd"); if(e.round>=e.max) endEncounter("time"); else { tell(); render(); } } },1000); }
+function clearTimer(){ if(TICK){clearInterval(TICK);TICK=null;} }
+function endEncounter(reason){
+  clearTimer();
+  const e=S.enc, s=SRC[e.id], I=S.intensity, out=[];
+  let d=e.relD+(e.mode==="network"?1:-(2+I));
+  if(reason==="walkout"){
+    d-=2; out.push({tm:"",tx:`${s.n}이(가) 자리를 박차고 나갔다.`,cls:"bad"});
+    if(e.mode==="pressure"&&roll(0.25+I*0.1+e.caution/100-ME.담력/100)){ S.ban[e.id]=S.day+2; S.desk=clamp(S.desk-8,0,100); out.push({tm:"",tx:`${s.org} 쪽에서 신문사에 항의. 데스크 신뢰 -8, 이틀간 접촉 불가.`,cls:"bad"}); mail("데스크",`${s.org}에서 항의가 들어왔다. 선은 지켜.`,true); }
+    if(e.mode==="pressure"&&s.위험도>=6&&roll(0.5)){ S.stamina=clamp(S.stamina-10,0,100); out.push({tm:"",tx:"경비원이 팔을 잡아끌어 건물 밖으로 내보냈다. 체력 -10 (가상 인물)",cls:"bad"}); }
+  }
+  if(e.mode==="pressure") S.pressured[e.id]=1;
+  s.rel=clamp(s.rel+d,0,20);
+  out.unshift({tm:"",tx:`${s.n} 인터뷰 종료 · 확보 ${e.gained.length}건 · 관계 ${d>=0?"+":""}${d}`,cls:e.gained.length?"good":""});
+  S.enc=null; S.queue.unshift(...out); play([]);
+}
+/* ===== end-of-day events: decisions the newsroom throws at you ===== */
+const DAY_EV=[
+  {id:"desk",h:"서울 본사 데스크의 전화",d:"\"금액 중심으로 쉽게 써. 독자는 청구권 법리 몰라.\"",o:[["따른다",()=>{S.desk=clamp(S.desk+6,0,100);return"데스크 신뢰 +6. 데스크는 자극적인 제목을 기대한다.";}],["설득한다 (문장력)",()=>roll(ME.문장력/25)?(S.desk=clamp(S.desk+3,0,100),"설득 성공. 데스크 신뢰 +3"):(S.desk=clamp(S.desk-6,0,100),"설득 실패. 데스크 신뢰 -6")]]},
+  {id:"recep",h:"한국대표부 리셉션 초대",d:"오늘 저녁 대표부에서 리셉션이 열린다. 외무성 사람들도 온다고 한다.",o:[["참석한다 (체력 -10)",()=>{S.stamina=clamp(S.stamina-10,0,100);SRC.L.rel=clamp(SRC.L.rel+2,0,20);SRC.K.rel=clamp(SRC.K.rel+1,0,20);SRC.M.rel=clamp(SRC.M.rel+1,0,20);return"이정훈 +2, 가와구치 +1, 모리타 +1";}],["쉰다",()=>{S.stamina=clamp(S.stamina+8,0,100);return"체력 +8";}]]},
+  {id:"threat",h:"익명의 협박 전화",d:"\"조선 기자가 쓸데없는 걸 캐고 다니는군.\" 전화가 끊겼다. (가상 단체)",o:[["경찰에 신고한다",()=>{S.stamina=clamp(S.stamina-5,0,100);S.desk=clamp(S.desk+2,0,100);return"조서를 쓰느라 시간이 걸렸다. 체력 -5, 데스크 신뢰 +2";}],["무시한다 (담력)",()=>roll(ME.담력/18)?"신경 쓰지 않고 잤다.":(S.stamina=clamp(S.stamina-12,0,100),"밤새 잠을 설쳤다. 체력 -12")]]},
+  {id:"trade",h:"사사키의 정보 거래 제안",d:"일본 신문 사사키: \"그쪽이 아는 걸 하나 주면, 자민당 내부 분위기를 알려 주죠.\"",o:[["거래한다",()=>{const ev=[];learn("f3","S",ev);S.rival=clamp(S.rival+6,0,100);return(ev[0]?ev[0].tx+" · ":"")+"내 정보가 경쟁사로 샐 수 있다. 경쟁사 진척 +6";}],["거절한다",()=>{SRC.S.rel=clamp(SRC.S.rel-1,0,20);return"사사키 관계 -1";}]]},
+  {id:"interp",h:"통역 실수 발견",d:"어제 받아 적은 일본어 메모에 오역이 있는 것 같다.",o:[["밤새 다시 확인한다 (체력 -8)",()=>{S.stamina=clamp(S.stamina-8,0,100);return"메모를 바로잡았다.";}],["그냥 넘어간다",()=>{const k=Object.keys(S.fact).find(k=>S.fact[k].st===2&&FACTS[k].g==="B");if(k){S.fact[k].st=1;S.fact[k].from=S.fact[k].from.slice(0,1);return"교차 확인했던 사실 하나가 다시 '미확인'이 됐다.";}return"다행히 큰 문제는 없었다.";}]]},
+  {id:"brief",h:"외무성 공식 브리핑",d:"내일 아침 외무성이 조인식 일정을 공식 브리핑한다.",o:[["참석한다 (체력 -5)",()=>{S.stamina=clamp(S.stamina-5,0,100);const ev=[];learn("f1","문서",ev);return ev[0]?ev[0].tx:"이미 아는 내용이었다.";}],["건너뛴다",()=>"다른 취재에 집중하기로 했다."]]},
+  {id:"tail",h:"미행당하는 느낌",d:"숙소로 돌아오는 길, 같은 남자가 세 번째 보인다. (가상 인물)",o:[["골목에서 확인한다 (담력)",()=>roll(ME.담력/16)?"단순한 행인이었다.":(S.stamina=clamp(S.stamina-10,0,100),"골목에서 밀쳐졌다. 체력 -10")],["모른 척 지나간다",()=>"아무 일도 없었다. 아직은."]]},
+  {id:"rumor",h:"기자실에 도는 소문",d:"\"비밀 추가 지불이 있다더라.\" 기자들 사이에 소문이 퍼진다.",o:[["수첩에 적어 둔다",()=>{const ev=[];learn("f8","기자실",ev);return"소문을 단서로 적었다. 확인되지 않은 정보다.";}],["흘려듣는다",()=>"소문은 소문일 뿐."]]},
+];
+function maybeDayEvent(){
+  if(!S.doneToday||S.evDone[S.day]||S.enc) return;
+  S.evDone[S.day]=1;
+  const pool=DAY_EV.filter(x=>!S.usedEv[x.id]); if(!pool.length||!roll(0.65)) return;
+  const x=pool[Math.floor(rng()*pool.length)]; S.usedEv[x.id]=1; S.dayEv={...x,result:null};
+}
+function evCard(){
+  const x=S.dayEv; if(!x) return "";
+  return `<div class="evcard"><span class="l">돌발 상황 · ${DATES[S.day]} 밤</span><h3>${esc(x.h)}</h3><p style="margin:0;color:var(--sub)">${esc(x.d)}</p>
+   ${x.result?`<p style="margin:0">${esc(x.result)}</p><div class="row"><button class="btn" id="evok">확인</button></div>`:`<div class="row">${x.o.map((o,i)=>`<button class="btn ${i?"alt":""}" data-evo="${i}">${esc(o[0])}</button>`).join("")}</div>`}</div>`;
+}
+function bindEv(root){
+  root.querySelectorAll("[data-evo]").forEach(b=>b.onclick=()=>{const x=S.dayEv;x.result=x.o[+b.dataset.evo][1]();mail("메모",`${x.h}: ${x.result}`);render();});
+  const ok=root.querySelector("#evok"); if(ok) ok.onclick=()=>{S.dayEv=null;render();};
+}
+
+/* ===== scene drawing (SVG, all characters fictional) ===== */
+function bgSVG(loc){
+  if(loc==="izakaya") return `<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3a24"/><stop offset="1" stop-color="#3a2416"/></linearGradient></defs>
+   <rect width="1280" height="720" fill="url(#w)"/><g fill="#f3e3c3" opacity=".75">${[0,1,2,3].map(i=>`<rect x="${70+i*150}" y="60" width="130" height="300"/>`).join("")}</g><g stroke="#5a3a24" stroke-width="6">${[0,1,2,3].map(i=>`<path d="M${135+i*150} 60v300M${70+i*150} 160h130M${70+i*150} 260h130"/>`).join("")}</g>
+   <circle cx="1060" cy="140" r="46" fill="#e8553a" opacity=".9"/><text x="1060" y="152" text-anchor="middle" font-size="34" fill="#fff">酒</text>
+   <rect y="470" width="1280" height="250" fill="#2a1a10"/><rect x="330" y="440" width="640" height="40" rx="6" fill="#8a5a34"/>
+   <g fill="#e9e2d2"><rect x="520" y="400" width="22" height="46" rx="6"/><rect x="740" y="410" width="18" height="34" rx="5"/></g>`;
+  if(loc==="cafe") return `<rect width="1280" height="720" fill="#24342c"/><rect y="470" width="1280" height="250" fill="#2a2118"/>
+   <rect x="80" y="70" width="300" height="230" rx="6" fill="#9ab8a6" opacity=".35"/><path d="M230 70v230M80 185h300" stroke="#24342c" stroke-width="8"/>
+   <path d="M1040 0v90" stroke="#111" stroke-width="3"/><path d="M1000 90h80l-14 36h-52z" fill="#d6a23c"/><circle cx="1040" cy="150" r="70" fill="#ffd88a" opacity=".12"/>
+   <rect x="380" y="440" width="560" height="26" rx="13" fill="#6b4a30"/><g fill="#f5f2ea"><rect x="560" y="418" width="36" height="24" rx="4"/><rect x="720" y="418" width="36" height="24" rx="4"/></g>`;
+  const sign=loc==="office"?"外務省":"議員会館";
+  return `<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3a52"/><stop offset="1" stop-color="#1b2638"/></linearGradient></defs>
+   <rect width="1280" height="720" fill="url(#w)"/><rect y="460" width="1280" height="260" fill="#2c241e"/>
+   <rect x="80" y="80" width="260" height="250" rx="4" fill="#9fbfdf" opacity=".45"/><path d="M210 80v250M80 205h260" stroke="#1b2638" stroke-width="8"/>
+   <rect x="940" y="70" width="170" height="110" fill="#3b4a62"/><text x="1025" y="134" fill="#c7d3e3" font-size="22" text-anchor="middle">${sign}</text>
+   <rect x="380" y="430" width="560" height="26" rx="4" fill="#5a4636"/>`;
+}
+function faceSVG(L,mood,x,y,sc){
+  const brow={calm:"M-38 64 l22 2 M38 64 l-22 2",warm:"M-38 62 q11 -6 22 0 M38 62 q-11 -6 -22 0",annoyed:"M-38 60 l22 8 M38 60 l-22 8",angry:"M-40 56 l26 14 M40 56 l-26 14",nervous:"M-38 66 l22 -8 M38 66 l-22 -8"}[mood];
+  const mouth={calm:"M-14 120 h28",warm:"M-18 116 q18 14 36 0",annoyed:"M-16 122 q16 -8 32 0",angry:"M-18 124 q18 -14 36 0",nervous:"M-8 118 q8 10 16 0 q-8 6 -16 0"}[mood];
+  const eyes=mood==="angry"?`<path d="M-34 82h12M22 82h12" stroke="#222" stroke-width="4"/>`:`<circle cx="-28" cy="82" r="4.5" fill="#222"/><circle cx="28" cy="82" r="4.5" fill="#222"/>`;
+  const hair=[`<path d="M-64 60 q10 -70 66 -72 q58 2 64 62 q-10 -30 -64 -36 q-50 4 -66 46z" fill="${L.hair}"/>`,
+              `<path d="M-64 70 q-2 -40 18 -52 M64 70 q2 -40 -18 -52" stroke="${L.hair}" stroke-width="14" fill="none"/>`,
+              `<path d="M-62 54 q6 -66 64 -66 q60 0 62 60 q-30 -36 -96 -20 z" fill="${L.hair}"/>`][L.style];
+  const flush=mood==="angry"?`<ellipse cx="-34" cy="100" rx="14" ry="8" fill="#e05a4a" opacity=".45"/><ellipse cx="34" cy="100" rx="14" ry="8" fill="#e05a4a" opacity=".45"/>`:"";
+  const sweat=mood==="nervous"||mood==="angry"?`<path d="M54 42 q8 10 4 22" stroke="#9fd0ff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="58" cy="66" r="5" fill="#9fd0ff"/>`:"";
+  const lines=L.age>=2?`<path d="M-48 96 q6 4 10 0 M48 96 q-6 4 -10 0" stroke="#b08a6a" stroke-width="2" fill="none"/>`:"";
+  const glasses=L.gl?`<rect x="-46" y="70" width="36" height="22" rx="6" fill="none" stroke="#222" stroke-width="3"/><rect x="10" y="70" width="36" height="22" rx="6" fill="none" stroke="#222" stroke-width="3"/><path d="M-10 80h20" stroke="#222" stroke-width="3"/>`:"";
+  return `<g transform="translate(${x},${y}) scale(${sc})">
+    <rect x="-72" y="150" width="144" height="210" rx="40" fill="${L.suit}"/><path d="M-20 150 l20 60 l20-60z" fill="#ececec"/><path d="M-6 160 l6 72 l6-72z" fill="${L.tie}"/>
+    <rect x="-16" y="120" width="32" height="38" fill="${L.skin}" filter="brightness(.92)"/>
+    <ellipse cx="0" cy="80" rx="62" ry="72" fill="${L.skin}"/>${hair}${lines}
+    <path d="${brow}" stroke="#222" stroke-width="4" stroke-linecap="round" fill="none"/>${eyes}${glasses}${flush}
+    <path d="${mouth}" stroke="#7a3d2a" stroke-width="4" fill="none" stroke-linecap="round"/>${sweat}</g>`;
+}
+function sceneSVG(e){
+  const L=LOOK[e.id], mood=moodOf(e);
+  const extra=(e.loc==="office"||e.loc==="hall")?faceSVG({skin:"#e8bf9c",hair:"#15181e",style:2,gl:0,suit:"#1f2530",tie:"#333",age:0},e.ev&&e.ev.type==="secretary"?"annoyed":"calm",860,250,0.75):"";
+  const rivalR=e.ev&&e.ev.type==="rival"?`<g transform="translate(1000,420)"><ellipse cx="0" cy="0" rx="58" ry="66" fill="#141b28"/><rect x="-70" y="50" width="150" height="230" rx="40" fill="#1d2636"/><rect x="40" y="10" width="60" height="40" rx="5" fill="#d9d2c0" transform="rotate(14 40 10)"/></g>`:"";
+  const flash=e.ev&&e.ev.type==="flash"?`<circle cx="1180" cy="160" r="130" fill="#fff" opacity=".35"/>`:"";
+  return `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-label="취재 장면">${bgSVG(e.loc)}${extra}${faceSVG(L,mood,600,140,1.15)}
+   <g transform="translate(240,500)"><ellipse cx="0" cy="0" rx="70" ry="80" fill="#1c1c22"/><rect x="-110" y="60" width="220" height="200" rx="60" fill="#3a4a6a"/><rect x="90" y="90" width="70" height="44" rx="6" fill="#d9d2c0" transform="rotate(-12 90 90)"/><circle cx="125" cy="108" r="9" fill="#E5735A"/></g>
+   ${rivalR}${flash}</svg>`;
+}
+function vEncounter(m){
+  const e=S.enc, s=SRC[e.id], mood=moodOf(e), opts=encOptions();
+  const locName={office:"외무성 3층 복도",hall:"의원회관 복도",cafe:"긴자의 다방",izakaya:"신바시의 선술집"}[e.loc];
+  const moodName={calm:"침착",warm:"호의적",annoyed:"불쾌",angry:"분노",nervous:"동요"}[mood];
+  const g=(l,v,c)=>`<div>${l} <b style="float:right" class="num">${Math.round(v)}</b><div class="t"><i style="width:${clamp(v,0,100)}%;background:${c}"></i></div></div>`;
+  const rev=e.ev&&e.ev.type==="reverse";
+  m.innerHTML=`<div class="panel" style="padding:12px">
+   <div class="stage">${sceneSVG(e)}
+    <div class="s-hud"><div class="s-card s-loc">1965.${DATES[S.day]} · ${locName}<b>${e.mode==="pressure"?"압박 취재":"취재"} · ${s.n} <span class="fake">가상 인물</span></b></div>
+     <div class="s-card s-g">${g("인내",e.pat,e.pat<30?"var(--coral)":"var(--cobalt-2)")}${g("긴장 (말실수 확률)",e.ten,"var(--mid)")}${g("관계 "+s.rel+(e.relD?` (${e.relD>0?"+":""}${e.relD})`:""),s.rel*5,"var(--good)")}<div>감정 <b style="float:right">${moodName}</b></div><div>질문 <b style="float:right" class="num">${e.round}/${e.max}</b></div></div></div>
+    ${e.tell&&e.tell.length?`<div class="s-tell">${e.tell.map(t=>`<span>눈치 · ${esc(t)}</span>`).join("")}</div>`:""}
+    ${e.ev&&e.ev.type!=="reverse"?`<div class="s-ev"><b>돌발 상황</b>${esc(e.ev.txt)}${e.ev.type==="rival"?`<div class="tmr" id="tmr">0:0${e.timer}</div>`:""}</div>`:""}
+   </div>
+   <div class="encui">
+    <div class="dbox"><div class="who">${s.n}<span>${s.org}</span></div><div class="line">${esc(e.line)}</div>${e.res?`<div class="res">${esc(e.res)}</div>`:""}
+     <div class="dlog">${e.log.slice(-8).map(l=>`<div class="${l.cls}"><b>${esc(l.who)}</b> ${esc(l.txt)}</div>`).join("")||"<div>상대가 자리에 앉는다.</div>"}</div></div>
+    <div class="dbox"><div class="who" style="color:var(--sub)">${rev?"되묻는 질문에 답하기":"질문 선택"}</div>
+     ${rev?`<div class="opts" style="margin-top:8px"><button class="opt" data-rv="1"><span class="tn" style="background:var(--good)">솔직</span><span>아는 만큼 털어놓는다</span><span class="ef">관계↑ 정보 유출</span></button><button class="opt" data-rv="0"><span class="tn" style="background:#5b6b84">회피</span><span>"저도 아직 확인 중입니다."</span><span class="ef">긴장↑</span></button></div>`
+     :`<div class="opts" style="margin-top:8px">${opts.map(o=>`<button class="opt ${e.ev&&e.ev.type==="rival"&&!o.dis&&o.k!=="leave"?"hurry":""}" data-o="${o.k}" ${o.dis?"disabled":""}><span class="tn" style="background:${o.c}">${o.l}</span><span>${esc(o.t)}</span><span class="ef">${esc(o.ef)}</span></button>`).join("")}</div>`}
+    </div></div></div>`;
+  m.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>encAct(b.dataset.o));
+  m.querySelectorAll("[data-rv]").forEach(b=>b.onclick=()=>reverseAnswer(b.dataset.rv==="1"));
+}
+
+function runDay(){
+  if(busy()||S.doneToday) return;
+  S.doneToday=true; play(simulateDay());
+}
+function nextDay(){
+  if(busy()) return;
+  if(S.day>=DEADLINE){S.tab="write";render();return;}
+  S.day++; S.doneToday=false; S.stamina=clamp(S.stamina+12,0,100);
+  if(S.day===DEADLINE){mail("데스크","오늘이 마감이다. 송고해.",true);S.tab="write";}
+  render();
+}
+
+/* ===== article & ripple ===== */
+function publish(){
+  const use=S.art.use.map(k=>({k,...FACTS[k],st:S.fact[k].st}));
+  const h=HEAD[S.art.h];
+  const conf=use.filter(x=>x.st===2).length, unconf=use.filter(x=>x.st===1).length, rumor=use.some(x=>x.false);
+  const cats=new Set(use.map(x=>x.cat));
+  const hasKR=cats.has("한국 영향"), hasJP=cats.has("일본 측 논리");
+  const W={A:22,B:16,C:10,D:3};
+  const base=use.reduce((a,x)=>a+W[x.g]*(x.st===2?1:0.55),0);
+  let views=30+h.s*14+use.length*6+(S.scooped?-22:12)+(rumor?14:0)+(use.some(x=>x.k==="f5")?8:0);
+  let trust=20+base-unconf*8-(rumor?38:0)-Math.max(0,h.s*10-conf*6)+(S.art.anon?0:4);
+  const balance=(hasKR?40:0)+(hasJP?40:0)+20-Math.abs(S.art.angle)*12;
+  let gov=10+h.s*8+(use.some(x=>x.k==="f4"||x.k==="f5")?14:0)+(S.pressured.K?12:0)+(rumor?10:0);
+  const depth=cats.size*18+(use.some(x=>x.k==="f2")?10:0);
+  const burned=[];
+  if(!S.art.anon){ for(const x of use){ for(const w of S.fact[x.k].from){ if(SRC[w]&&SRC[w].신중함>=12&&!burned.includes(w)) burned.push(w);} } }
+  views=clamp(Math.round(views),0,100); trust=clamp(Math.round(trust),0,100); gov=clamp(Math.round(gov),0,100);
+  const circ=Math.round(4200+views*38+trust*12);
+  let end;
+  if(rumor&&trust<40) end={n:"정정보도",d:"비밀 추가 지불설은 사실이 아니었다. 1면 하단에 정정보도가 실렸고, 외무성은 공식 항의했다.",bad:true};
+  else if(S.scooped&&depth<50) end={n:"한발 늦은 기사",d:"경쟁사가 먼저 썼고, 새로운 내용도 없었다. 묻혔다.",bad:true};
+  else if(views>=65&&trust>=60) end={n:"특종",d:"국회 질의에서 당신의 기사가 인용됐다. 서울 본사 편집국장이 직접 전화를 걸어왔다."};
+  else if(trust>=60&&balance>=60) end={n:"정론",d:"조회는 평범했지만, 양국 학자들이 이 기사를 스크랩했다. 취재원들이 당신을 다시 보기 시작했다."};
+  else if(views>=65) end={n:"화제작",d:"많이 읽혔지만 '근거가 약하다'는 지적이 따라붙었다.",bad:trust<45};
+  else end={n:"평범한 기사",d:"하루 지나자 아무도 기억하지 않았다.",bad:true};
+  const relDelta=[];
+  for(const [id,s] of Object.entries(SRC)){
+    let d=0;
+    if(burned.includes(id)) d=-10;
+    else if(S.fact[Object.keys(S.fact).find(k=>S.fact[k].from.includes(id)&&S.art.use.includes(k))||"x"]) d=trust>=55?2:-2;
+    if(id==="K"&&gov>=55) d-=3;
+    if(d){s.rel=clamp(s.rel+d,0,20);relDelta.push([id,d]);}
+  }
+  const rep=clamp(Math.round(S.rep+(trust-50)/3+(views-50)/6),0,100);
+  S.result={h,use,views,trust,balance,gov,depth,circ,end,burned,relDelta,rep,conf,unconf,rumor,hasKR,hasJP};
+  S.screen="ripple"; render();
+}
+
+/* ===== views ===== */
+function render(){
+  if(S.screen==="intro") return renderIntro();
+  if(S.screen==="ripple") return renderRipple();
+  const tabs=[["home","받은편지함",S.inbox.filter(m=>m.hot).length],["plan","오늘의 취재"],["db","취재원 DB"],["facts","사건 보드",known()],["me","내 기자"],["write","기사 작성"]];
+  app.innerHTML=`
+  <div class="top">
+    <div class="date">1965.${DATES[S.day]}<small>조인식 기사 마감 D-${DEADLINE-S.day}</small></div>
+    <div class="meter ${S.stamina<30?"warn":""}">체력 <span class="num">${S.stamina}</span><div class="tr"><i style="width:${S.stamina}%"></i></div></div>
+    <div class="meter warn">경쟁사 진척 <span class="num">${S.scooped?"송고함":S.rival+"%"}</span><div class="tr"><i style="width:${S.rival}%"></i></div></div>
+    <div class="meter ${S.desk<40?"warn":""}">데스크 신뢰 <span class="num">${S.desk}</span><div class="tr"><i style="width:${S.desk}%"></i></div></div>
+    <div><span class="proto">PROTOTYPE · 인물·세부 정보는 가상</span></div>
+    <button class="go" id="cont" ${busy()?"disabled":""}>${!S.doneToday&&S.tab==="plan"?"취재 실행":S.day>=DEADLINE?"기사 작성으로":"다음 날 →"}</button>
+  </div>
+  <div class="shell">
+    <nav>${tabs.map(([k,l,b])=>`<button data-t="${k}" aria-current="${S.tab===k}">${l}${b?`<span class="b">${b}</span>`:""}</button>`).join("")}</nav>
+    <main id="main"></main>
+  </div>`;
+  app.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;render();});
+  document.getElementById("cont").onclick=()=>{ if(!S.doneToday&&S.tab==="plan") runDay(); else nextDay(); };
+  ({home:vHome,plan:vPlan,db:vDB,facts:vFacts,me:vMe,write:vWrite})[S.tab](document.getElementById("main"));
+}
+function renderIntro(){
+  app.innerHTML=`<section class="intro">
+  <span class="proto" style="justify-self:start">PROTOTYPE · 시즌 2 · 1965</span>
+  <h1>일본의 결정은 늘 바다를 건너 도착했다.</h1>
+  <p>1965년 6월, 당신은 서울의 한 일간지 도쿄 특파원이다. 엿새 뒤 한일기본조약이 조인된다. 무엇이 정리되고, 무엇이 남는지. 그 '왜'를 기사로 써야 한다.</p>
+  <div class="how"><b>진행 방식</b>
+    <span>1. 매일 아침 <b>오늘의 취재</b>에서 전술(인맥·압박·자료·잠복·휴식), 상대, 강도를 정한다.</span>
+    <span>2. <b>취재 실행</b>을 누르면 하루가 시뮬레이션된다. 사람을 만나면 장면이 열리고, 표정과 몸짓을 읽으며 직접 질문한다.</span>
+    <span>3. 사실은 한 명에게 들으면 '미확인', 두 곳에서 확인하면 '교차 확인'이 된다.</span>
+    <span>4. 경쟁사보다 먼저, 그러나 틀리지 않게. 마감 전에 기사를 송고하면 세상이 반응한다.</span></div>
+  <button class="go" id="start" style="justify-self:start">도쿄 지국 출근하기</button></section>`;
+  document.getElementById("start").onclick=()=>{S.screen="game";S.tab="home";render();};
+}
+function vHome(m){
+  if(S.enc){S.tab="plan";return vPlan(m);}
+  m.innerHTML=`${evCard()}<div class="grid2">
+   <div class="panel"><div class="ph"><h2>받은편지함</h2><span>${S.inbox.length}통</span></div>
+    <div class="inbox">${S.inbox.map(x=>`<div class="mail"><span class="d">${x.d}</span><span class="k ${x.hot?"h":""}">${x.k}</span><span>${esc(x.t)}</span></div>`).join("")}</div></div>
+   <div class="panel"><div class="ph"><h2>이번 기사</h2><span>마감 6.22 조간</span></div>
+    <div class="assist">데스크 기대: <b>청구권 문제의 쟁점</b>을 짚을 것. 일본 측 논리 포함. 경쟁사보다 먼저.</div>
+    <table class="tbl" style="margin-top:10px"><tbody>
+     <tr><td>확보한 사실</td><td class="num">${known()} / 8</td></tr>
+     <tr><td>교차 확인</td><td class="num">${Object.values(S.fact).filter(f=>f.st===2).length}</td></tr>
+     <tr><td>남은 날</td><td class="num">${DEADLINE-S.day}일</td></tr></tbody></table>
+    <div class="row" style="margin-top:10px;display:flex;gap:6px"><button class="btn" id="gp">오늘의 취재 계획</button></div></div></div>`;
+  document.getElementById("gp").onclick=()=>{S.tab="plan";render();};
+  bindEv(m);
+}
+function vPlan(m){
+  const T=[["network","인맥","식사·만남으로 관계를 쌓으며 듣는다"],["pressure","압박","강하게 묻는다. 관계 악화·항의 위험",1],["archive","자료","국회도서관 기록 열람"],["stakeout","잠복","밤새 지킨다. 운에 맡긴다",1],["rest","휴식","체력 회복"]];
+  if(S.enc){vEncounter(m);return;}
+  const needT=S.tactic==="network"||S.tactic==="pressure";
+  const lock=S.doneToday||S.running||S.pending;
+  m.innerHTML=`${evCard()}<div class="grid2">
+  <div class="panel"><div class="ph"><h2>오늘의 취재 계획</h2><span>${DATES[S.day]} · 예상 체력 소모 ${S.tactic==="rest"?0:cost()}</span></div>
+   <div class="field"><label>전술</label><div class="seg">${T.map(([k,l,d,r])=>`<button class="${r?"risk":""}" data-tac="${k}" aria-pressed="${S.tactic===k}" ${lock?"disabled":""}>${l}<small>${d}</small></button>`).join("")}</div></div>
+   ${needT?`<div class="field"><label for="tg">상대</label><select id="tg" ${lock?"disabled":""}>${Object.entries(SRC).filter(([k])=>k!=="Y").map(([k,s])=>`<option value="${k}" ${S.target===k?"selected":""}>${s.n} · ${s.org} (관계 ${s.rel})${S.ban[k]>S.day?" · 접촉 불가":""}</option>`).join("")}</select></div>`:""}
+   ${S.tactic!=="rest"?`<div class="field"><label>강도</label><div class="seg">${["낮음","보통","높음"].map((l,i)=>`<button data-int="${i}" aria-pressed="${S.intensity===i}" ${lock?"disabled":""}>${l}</button>`).join("")}</div></div>`:""}
+   <div class="assist">${planEstimate()}${S.stamina<20?'<br><span style="color:var(--coral)">체력이 바닥나 효율이 크게 떨어진다.</span>':""}</div>
+   <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="go" id="run" ${lock?"disabled":""}>${S.doneToday?"오늘 취재 완료":"취재 실행"}</button>${S.doneToday&&!S.running&&!S.pending?`<button class="btn alt" id="nd">다음 날 →</button>`:""}</div>
+  </div>
+  <div class="panel"><div class="ph"><h2>취재 중계</h2><span>시드 ${SEED}</span></div>
+   <div class="feed" id="feed"></div>
+   ${S.pending?`<div class="decide" style="margin-top:10px"><p><b>${SRC[S.pending.src].n}</b>이(가) 말을 아낀다. 어떻게 할까?</p><div class="row"><button class="btn hot" id="push">더 밀어붙인다 (관계 -3, 성공률 ↑)</button><button class="btn alt" id="back">한발 물러선다 (관계 +2)</button></div></div>`:""}
+  </div></div>`;
+  m.querySelectorAll("[data-tac]").forEach(b=>b.onclick=()=>{S.tactic=b.dataset.tac;render();});
+  m.querySelectorAll("[data-int]").forEach(b=>b.onclick=()=>{S.intensity=+b.dataset.int;render();});
+  const tg=document.getElementById("tg"); if(tg) tg.onchange=()=>{S.target=tg.value;render();};
+  document.getElementById("run").onclick=runDay;
+  const nd=document.getElementById("nd"); if(nd) nd.onclick=nextDay;
+  if(S.pending){document.getElementById("push").onclick=()=>decide(true);document.getElementById("back").onclick=()=>decide(false);}
+  bindEv(m); renderFeed();
+}
+function renderFeed(){
+  const f=document.getElementById("feed"); if(!f) return;
+  f.innerHTML=S.feed.length?S.feed.map(e=>e.day?`<div class="fl day">${esc(e.tx)}</div>`:`<div class="fl ${e.cls||""}"><span class="tm">${e.tm||""}</span><span class="tx">${esc(e.tx)}</span></div>`).join(""):'<div class="fl"><span class="tm"></span><span class="tx" style="color:var(--mute)">전술을 정하고 취재를 실행하면 하루의 결과가 여기에 흘러나온다.</span></div>';
+  f.scrollTop=f.scrollHeight;
+}
+function vDB(m){
+  const s=SRC[S.sel];
+  const knowsHint=id=>SRC[id].knows.filter(k=>S.fact[k].from.includes(id)).length+"/"+(SRC[id].rel>=10?SRC[id].knows.length:"?");
+  m.innerHTML=`<div class="panel"><div class="ph"><h2>취재원 DB</h2><span>${Object.keys(SRC).length}명 · 행을 누르면 상세 정보</span></div>
+  <div class="scroll"><table class="tbl"><thead><tr><th>이름</th><th>소속</th><th>분류</th><th>지위</th><th>정보력</th><th>신중함</th><th>위험도</th><th>관계</th><th>들은 것</th><th>상태</th></tr></thead>
+  <tbody>${Object.entries(SRC).map(([k,x])=>`<tr data-s="${k}" class="${S.sel===k?"sel":""}"><td><b>${x.n}</b></td><td>${x.org}</td><td>${x.job}</td><td>${att(x.지위)}</td><td>${att(x.정보력)}</td><td>${att(x.신중함)}</td><td>${att(x.위험도)}</td><td>${relbar(x.rel)}</td><td class="num">${knowsHint(k)}</td><td>${S.ban[k]>S.day?'<span class="tag t-ban">접촉 불가</span>':S.pressured[k]?'<span class="tag t-ru">압박함</span>':""}</td></tr>`).join("")}</tbody></table></div></div>
+  <div class="panel"><div class="ph"><h2>${s.n} <span style="font-weight:400;color:var(--mute)">· ${s.org}</span></h2><span class="fake">가상 인물</span></div>
+   <div class="attrs">${[["지위",s.지위],["정보력",s.정보력],["신중함",s.신중함],["위험도",s.위험도],["관계",s.rel]].map(([l,v])=>`<div class="attr"><span>${l}</span>${att(v)}</div>`).join("")}</div>
+   <div class="notes"><span>스카우팅 메모 · ${esc(s.note)}</span><span>아는 것으로 보이는 분야 · ${s.rel>=10?s.knows.map(k=>FACTS[k].cat).join(", "):"관계 10 이상이면 드러난다"}</span></div>
+   <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">${s.n!=="야마모토"?`<button class="btn" id="setT">오늘의 취재 상대로 지정</button>`:""}</div></div>`;
+  m.querySelectorAll("tbody tr").forEach(r=>r.onclick=()=>{S.sel=r.dataset.s;render();});
+  const st=document.getElementById("setT"); if(st) st.onclick=()=>{S.target=S.sel; if(S.tactic!=="pressure") S.tactic="network"; S.tab="plan"; render();};
+}
+function vFacts(m){
+  m.innerHTML=`<div class="panel"><div class="ph"><h2>사건 보드 · 청구권 협정</h2><span>두 곳 이상에서 들으면 교차 확인</span></div>
+  <div class="facts">${Object.entries(FACTS).map(([k,f])=>{const st=S.fact[k];return `<div class="fact"><span class="c">${f.cat}</span><span>${st.st?esc(f.t):"??? (아직 모르는 사실)"}${st.st?`<div class="src">출처: ${st.from.map(w=>SRC[w]?SRC[w].n:w).join(", ")} · <span class="g${f.g}">${f.g}등급</span>${f.sample?' · <span class="fake">예시 사실</span>':""}</div>`:""}</span>${stTag(st.st)}</div>`}).join("")}</div></div>`;
+}
+function vMe(m){
+  m.innerHTML=`<div class="grid2"><div class="panel"><div class="ph"><h2>내 기자 · 김서연</h2><span>서울일보 도쿄 특파원 · 2년 차</span></div>
+   <div class="attrs">${Object.entries(ME).map(([k,v])=>`<div class="attr"><span>${k}</span>${att(v)}</div>`).join("")}</div>
+   <div class="notes"><span>평판 <span class="num">${S.rep}</span> · 아직 이름이 알려지지 않은 기자</span><span>약점: 인맥이 얕다. 압박 취재에서 담력이 부족하다.</span></div></div>
+   <div class="panel"><div class="ph"><h2>능력치가 하는 일</h2></div><div class="notes">
+   <span>인맥 · 접촉 성공률</span><span>분석·일본어 · 자료실 발견 확률</span><span>담력 · 압박할 때 항의·제지 위험 감소</span><span>문장력 · (정식판) 기사 신뢰도 보정</span><span>체력 · 20 미만이면 모든 효율 40% 감소</span></div></div></div>`;
+}
+function vWrite(m){
+  const usable=Object.keys(FACTS).filter(k=>S.fact[k].st>0);
+  const h=HEAD[S.art.h];
+  m.innerHTML=`<div class="grid2"><div class="panel"><div class="ph"><h2>기사 작성</h2><span>${S.day>=DEADLINE?"마감일":"지금 송고하면 경쟁사보다 먼저일 수 있다"}</span></div>
+   <div class="field"><label>헤드라인</label><div class="hl">${HEAD.map((x,i)=>`<label><input type="radio" name="h" value="${i}" ${S.art.h===i?"checked":""}>${esc(x.t)}<span class="s">자극 ${"●".repeat(x.s)}${"○".repeat(3-x.s)}</span></label>`).join("")}</div></div>
+   <div class="field"><label>기사에 쓸 사실 (최대 4)</label><div class="ck">${usable.length?usable.map(k=>`<label><input type="checkbox" data-u="${k}" ${S.art.use.includes(k)?"checked":""}><span>${esc(FACTS[k].t)} ${stTag(S.fact[k].st)}</span></label>`).join(""):'<span style="color:var(--mute)">아직 확보한 사실이 없다.</span>'}</div></div>
+   <div class="field"><label>논조 · 한국 시각 ◀ ▶ 일본 시각</label><input type="range" min="-2" max="2" value="${S.art.angle}" id="ang" aria-label="논조"></div>
+   <div class="ck"><label><input type="checkbox" id="anon" ${S.art.anon?"checked":""}><span>취재원 익명 처리 (끄면 신뢰도 +4, 입이 무거운 취재원은 노출된다)</span></label></div>
+   <div style="margin-top:12px"><button class="go" id="pub" ${S.art.use.length?"":"disabled"}>송고하기</button></div></div>
+  <div class="paper"><div class="mast"><span>서울일보 · 도쿄=김서연 특파원</span><span>1965.6.22</span></div><h3>${esc(h.t)}</h3>${S.art.use.map(k=>`<p>${esc(FACTS[k].t)}${S.fact[k].st===1?" (확인되지 않음)":""}.</p>`).join("")||"<p>사실을 고르면 본문이 채워진다.</p>"}</div></div>`;
+  m.querySelectorAll("input[name=h]").forEach(r=>r.onchange=()=>{S.art.h=+r.value;render();});
+  m.querySelectorAll("[data-u]").forEach(c=>c.onchange=()=>{const k=c.dataset.u;S.art.use=c.checked?[...S.art.use,k].slice(-4):S.art.use.filter(x=>x!==k);render();});
+  document.getElementById("ang").oninput=e=>{S.art.angle=+e.target.value;};
+  document.getElementById("anon").onchange=e=>{S.art.anon=e.target.checked;};
+  document.getElementById("pub").onclick=publish;
+}
+function renderRipple(){
+  const r=S.result;
+  const pro=clamp(Math.round(55-S.art.angle*10+r.h.s*5),5,95);
+  const tl=[
+    ["송고 1시간",[`가판 판매 ${r.views>=60?"급증":"평소 수준"}`,`독자 전화 ${r.views>=60?"빗발침":"몇 통"} · 공감 ${pro}% / 반발 ${100-pro}%`]],
+    ["송고 1일",[r.trust>=55?"타 신문들이 기사를 인용하기 시작":"타 신문: '근거가 약하다'는 반론 기사",r.gov>=55?"외무성 대변인: '부정확한 보도에 유감'":"외무성은 공식 반응하지 않음",r.hasJP?"일본 측 논리를 함께 실어 '균형 잡혔다'는 평":"일본 측 입장이 빠졌다는 지적"]],
+    ["송고 7일",[r.end.n==="특종"?"국회 외무위원회 질의에서 기사 인용":r.rumor?"정정보도 게재":"화제가 잦아듦",...r.burned.map(id=>`취재원 노출: ${SRC[id].n}이(가) 연락을 끊었다`)]],
+  ];
+  app.innerHTML=`<div class="top" style="grid-template-columns:1fr auto"><div class="date">1965.6.22 · 송고 완료</div><span class="proto">파장은 게임 속 가상 시뮬레이션</span></div>
+  <div style="display:grid;gap:12px">
+   <div class="paper"><div class="mast"><span>서울일보 · 도쿄=김서연 특파원</span><span>1965.6.22 조간</span></div><h3>${esc(r.h.t)}</h3></div>
+   <div class="metrics">
+    <div class="metric"><span>판매부수</span><b>${r.circ.toLocaleString()}</b></div>
+    <div class="metric"><span>영향력</span><b>${r.views}</b></div>
+    <div class="metric"><span>신뢰도</span><b>${r.trust}</b></div>
+    <div class="metric"><span>균형</span><b>${r.balance}</b></div>
+    <div class="metric"><span>정부 압력</span><b class="${r.gov>=55?"dn":""}">${r.gov}</b></div></div>
+   <div class="grid2">
+    <div class="panel"><div class="ph"><h2>파장</h2></div><div class="feed" style="min-height:0;max-height:none">${tl.map(([d,xs])=>`<div class="fl day">${d}</div>${xs.map(x=>`<div class="fl"><span class="tm"></span><span class="tx">${esc(x)}</span></div>`).join("")}`).join("")}</div></div>
+    <div class="panel"><div class="ph"><h2>취재원 반응</h2><span>다음 시즌으로 이어짐</span></div>
+     <table class="tbl"><tbody>${r.relDelta.length?r.relDelta.map(([id,d])=>`<tr><td>${SRC[id].n}</td><td>${SRC[id].org}</td><td class="num ${d>0?"up":"dn"}">${d>0?"+":""}${d}</td></tr>`).join(""):'<tr><td style="color:var(--mute)">변화 없음</td></tr>'}</tbody></table>
+     <div class="carry" style="margin-top:10px"><span>평판 <span class="num">${S.rep} → ${r.rep}</span></span><span>교차 확인 ${r.conf}건 · 미확인 ${r.unconf}건${r.rumor?" · 소문 사용":""}</span></div></div></div>
+   <div class="end ${r.end.bad?"bad":""}"><div class="l">ENDING</div><h3>${r.end.n}</h3><p style="margin:0 0 10px">${r.end.d}</p>
+    <details><summary>왜 이런 결과가 나왔나</summary><div class="carry num" style="margin-top:8px">
+     <span>신뢰도 = 20 + 근거 점수 ${Math.round(r.use.reduce((a,x)=>a+({A:22,B:16,C:10,D:3})[x.g]*(x.st===2?1:.55),0))} − 미확인 ${r.unconf*8}${r.rumor?" − 소문 38":""} − 헤드라인 과장 ${Math.max(0,r.h.s*10-r.conf*6)}</span>
+     <span>영향력 = 30 + 자극 ${r.h.s}×14 + 사실 수×6 ${S.scooped?"− 경쟁사 선수 22":"+ 선수 12"}</span>
+     <span>균형 = 한국 영향 ${r.hasKR?40:0} + 일본 측 논리 ${r.hasJP?40:0} + 20 − 논조 치우침 ${Math.abs(S.art.angle)*12}</span></div></details>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="again">같은 시드로 다시</button><button class="btn alt" id="new">새 시드로 다시</button></div></div>
+  </div>`;
+  document.getElementById("again").onclick=()=>restart(SEED);
+  document.getElementById("new").onclick=()=>restart(Date.now()%100000);
+}
+const INIT=JSON.parse(JSON.stringify({SRC,S}));
+function restart(seed){
+  clearTimer(); SEED=seed; rng=mulberry(SEED);
+  const fresh=JSON.parse(JSON.stringify(INIT));
+  Object.keys(SRC).forEach(k=>Object.assign(SRC[k],fresh.SRC[k]));
+  Object.keys(S).forEach(k=>delete S[k]); Object.assign(S,fresh.S);
+  S.screen="game"; S.tab="home"; render();
+}
+render();
+</script>
+
+</body></html>
