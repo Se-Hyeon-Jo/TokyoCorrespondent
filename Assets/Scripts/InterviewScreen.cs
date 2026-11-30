@@ -31,8 +31,7 @@ public class InterviewScreen : MonoBehaviour
     {
         root = GetComponent<UIDocument>().rootVisualElement;
         root.styleSheets.Add(Resources.Load<StyleSheet>("UI/interview"));
-        var font = FontAsset.CreateFontAsset("Apple SD Gothic Neo", "Regular")
-                   ?? FontAsset.CreateFontAsset("Malgun Gothic", "Regular"); // ponytail: 시스템 글꼴. 웹 빌드 전에 글꼴 파일을 넣어야 함
+        var font = KoreanFont.Get();
         if (font != null) root.style.unityFontDefinition = FontDefinition.FromSDFFont(font);
 #if !UNITY_WEBGL
         var pre = Environment.GetCommandLineArgs(); if (Array.IndexOf(pre, "-street") >= 0) { UnityEngine.SceneManagement.SceneManager.LoadScene(1); return; }

@@ -35,7 +35,7 @@ public class Reporter : MonoBehaviour
     {
         pos = new Vector3(-9, 0, walkZ); Walker.MarchSpeed = 1.3f;
         root = GetComponent<UIDocument>().rootVisualElement; root.styleSheets.Add(Resources.Load<StyleSheet>("UI/interview"));
-        var font = FontAsset.CreateFontAsset("Apple SD Gothic Neo", "Regular") ?? FontAsset.CreateFontAsset("Malgun Gothic", "Regular");
+        var font = KoreanFont.Get();
         if (font != null) root.style.unityFontDefinition = FontDefinition.FromSDFFont(font);
         Build();
         Say("2013년 봄, 신오쿠보 오쿠보도리. 혐한 시위 행진이 이쪽으로 온다. 맞은편 인도에는 맞불 시위대가 모였다.", "마우스로 둘러보기 · A/D 인도 따라 이동 · 스페이스 또는 클릭으로 사진");

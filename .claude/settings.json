@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/Tools/autoship.sh\"",
+            "timeout": 600,
+            "statusMessage": "GitHub에 올리는 중"
+          }
+        ]
+      }
+    ]
+  }
+}

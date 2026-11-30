@@ -53,6 +53,22 @@ public static class ProjectSetup
     }
 
     [MenuItem("Tokyo/맥용으로 빌드")]
+    /// 웹(WebGL) 빌드: Build/Web. GitHub Pages는 .gz 파일에 압축 머리글을 안 붙여서, 브라우저가 직접 푸는 방식(decompressionFallback)으로 만든다.
+    /// PC 브라우저용(텍스처 DXT). 배치 모드에서는 -buildTarget WebGL 로 띄워야 다시 들여오기를 한 번만 한다
+    [MenuItem("Tokyo/웹으로 빌드")]
+    public static void BuildWeb()
+    {
+        if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.WebGL) EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.WebGL, BuildTarget.WebGL);
+        EditorUserBuildSettings.webGLBuildSubtarget = WebGLTextureSubtarget.DXT;   // PC 브라우저용
+        PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip; PlayerSettings.WebGL.decompressionFallback = true;
+        PlayerSettings.WebGL.dataCaching = true; PlayerSettings.WebGL.initialMemorySize = 512; PlayerSettings.WebGL.maximumMemorySize = 4096;
+        CreateInterviewScene();
+        LookMock.BuildStreetScene();
+        EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true), new EditorBuildSettingsScene("Assets/Scenes/Street.unity", true) };
+        var r = BuildPipeline.BuildPlayer(new[] { ScenePath, "Assets/Scenes/Street.unity" }, "Build/Web", BuildTarget.WebGL, BuildOptions.None);
+        Debug.Log("BUILD " + r.summary.result + " " + r.summary.totalErrors + " size " + r.summary.totalSize / 1000000 + "MB");
+        if (Application.isBatchMode) EditorApplication.Exit(r.summary.totalErrors == 0 ? 0 : 1);
+    }
     public static void BuildMac()
     {
         CreateInterviewScene();

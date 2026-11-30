@@ -55,3 +55,6 @@ __pycache__/
 /Assets/ThirdParty/Rocketbox/Avatars/Professions/Business_Male_07.meta
 /Assets/ThirdParty/Rocketbox/Avatars/Professions/Business_Male_02/Textures/
 /Assets/ThirdParty/Rocketbox/Avatars/Professions/Business_Male_02/Textures.meta
+
+# Claude Code 개인 설정
+.claude/settings.local.json
