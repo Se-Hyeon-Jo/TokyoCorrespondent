@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>도쿄 특파원 책상 일</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500&display=swap">
+<style>
+/* 지국 책상의 업무 프로그램: 윗줄(탭) + 창 한두 개 + 아랫줄. 좁은 화면에서는 창이 한 줄로 쌓인다. 게임 시안(Figma)의 색과 글꼴을 그대로 쓴 한 가지 모습. */
+:root{
+  --desk:#c5d3dc; --bar:#f2f5f7; --win:#f7f9fa; --head:#edf1f4; --card:#ffffff; --sel:#e6edf2;
+  --line:#d3dbe1; --wline:#c3cdd4; --ink:#1c262e; --mid:#3e4c57; --sub:#5e6c77; --acc:#2c5e86; --warn:#a33a2b;
+  --ui:Inter,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --jp:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--desk);color:var(--ink);font:400 15px/1.55 var(--ui);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bar)}
+button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bar);border-bottom:1px solid var(--line)}
+.top .in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap}
+.brand{font-weight:500;font-size:16px;padding:14px 0}
+.tabs{display:flex;gap:0 22px;flex-wrap:wrap;flex:1;min-width:0}
+.tab{background:none;border:0;border-bottom:2px solid transparent;padding:15px 0 13px;color:var(--sub)}
+.tab[aria-current="true"]{color:var(--ink);font-weight:500;border-bottom-color:var(--acc)}
+.when{color:var(--ink);font-weight:500;padding:6px 0}
+main{max-width:1280px;margin:0 auto;padding-block:24px 28px}
+.cols{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:20px;align-items:start}
+.win{background:var(--win);border:1px solid var(--wline);border-radius:4px;box-shadow:0 1px 3px rgba(20,31,41,.08);min-width:0}
+.wh{margin:0;background:var(--head);border-bottom:1px solid var(--line);border-radius:4px 4px 0 0;padding:10px 24px;font-size:14px;font-weight:500}
+.wb{padding:26px 28px 28px;display:flex;flex-direction:column;gap:18px}
+h1{font-size:24px;line-height:1.35;font-weight:700;margin:0;text-wrap:balance}
+h3{font-size:15px;font-weight:500;margin:10px 0 0}
+p{margin:0}
+.sub{color:var(--sub)}
+.small{font-size:13px;line-height:1.5;color:var(--sub)}
+.rows{display:flex;flex-direction:column}
+.row{display:flex;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.row>.k{flex:0 0 96px;color:var(--sub)}
+.row>.v{flex:1;min-width:0}
+.row>.r{flex:0 0 auto;text-align:right;color:var(--mid);font-weight:500}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.kv>span:first-child{color:var(--sub)}
+.kv>span:last-child{text-align:right}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{text-align:left;background:var(--card);border:1px solid var(--wline);border-radius:4px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}
+.opt:hover{background:var(--sel)}
+.opt[aria-pressed="true"]{border-color:var(--acc);background:var(--sel)}
+.opt:disabled{cursor:default;color:var(--sub);background:var(--win)}
+.opt b{font-weight:500}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:4px;padding:9px 20px;font-weight:500;align-self:flex-start}
+.btn:disabled{background:var(--wline);cursor:default}
+.link{background:none;border:0;padding:0;color:var(--acc);align-self:flex-start;text-align:left}
+.acts{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--wline);border-radius:4px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.jp{font-family:var(--jp);letter-spacing:0}
+.term{background:none;border:0;padding:0;border-bottom:1px dashed var(--acc);cursor:help}
+.pop{position:absolute;z-index:20;width:min(320px,calc(100vw - 32px));background:var(--card);border:1px solid var(--wline);border-radius:4px;box-shadow:0 6px 18px rgba(20,31,41,.18);padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.pop b{font-weight:500}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.search{display:flex;gap:10px}
+.search input{flex:1;min-width:0;font:inherit;letter-spacing:inherit;padding:9px 12px;border:1px solid var(--wline);border-radius:4px;background:var(--card);color:var(--ink)}
+.chips{display:flex;gap:6px 14px;flex-wrap:wrap}
+.seat{position:relative;height:30px;background:#dfe6ea;border-radius:3px;margin-top:26px}
+.seat i{position:absolute;top:0;bottom:0;display:block;font-style:normal}
+.seat .gov{left:0;background:var(--acc);border-radius:3px 0 0 3px}
+.seat .opp{right:0;background:#8a97a1;border-radius:0 3px 3px 0}
+.seat .mk{width:1px;background:var(--ink);top:-8px;bottom:-4px}
+.seat .mk span{position:absolute;top:-20px;left:-14px;font-size:12px;color:var(--mid);white-space:nowrap}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:11px 10px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:400;font-size:13px;color:var(--sub)}
+td.n,th.n{text-align:right;white-space:nowrap}
+.warn{color:var(--warn)}
+.acc{color:var(--acc);font-weight:500}
+.dots{letter-spacing:2px;color:var(--acc)}
+.status{border-top:1px solid var(--line);background:var(--bar);color:var(--sub);font-size:13px}
+.status .in{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;padding-block:9px}
+@media (max-width:860px){.cols,.two{grid-template-columns:minmax(0,1fr)}.wb{padding:20px 16px 22px}.wh{padding:10px 16px}.row>.k{flex-basis:72px}}
+</style>
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head>
+<body>
+
+<header class="top"><div class="in gut"><div class="brand">도쿄지국</div><nav class="tabs" id="tabs" aria-label="책상 일"></nav><div class="when" id="when"></div></div></header>
+<main class="gut" id="app"></main>
+<footer class="status"><div class="in gut"><span><a href="./">← 화면 프로토타입으로</a> · 가상 인물, 가상 반응, 연출한 숫자는 그 자리에 표시해요</span><span id="seen">풀이를 본 낱말 0개</span></div></footer>
+<div class="pop" id="pop" role="dialog" aria-label="낱말 풀이" hidden></div>
+
+<script>
+(() => {
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const TERMS = {
+  '각의 결정': ['내각 전원이 동의해 정하는 일본 정부의 공식 입장.', '국무회의 의결에 가깝다.'],
+  '관방장관': ['내각관방을 이끄는 장관. 평일 오전과 오후, 하루 두 번 회견하는 정부 대변인.', '대통령 비서실장과 정부 대변인을 겸하는 자리에 가깝다.'],
+  '기자클럽': ['記者クラブ. 관청과 정당마다 있는 일본 언론사 기자단. 회견을 주관하기도 한다.', '출입기자단과 비슷하지만, 더 닫혀 있다는 비판을 받아 왔다.'],
+  '참의원': ['일본 국회의 상원. 임기 6년, 3년마다 절반을 새로 뽑고 해산이 없다.', '한국 국회는 단원제라 맞는 자리가 없다.'],
+  '중의원': ['일본 국회의 하원. 465석. 총리 지명과 예산에서 참의원보다 앞서고, 총리가 해산할 수 있다.', '한국 국회는 단원제이고 대통령에게 해산권이 없다.'],
+  '안보법제': ['집단적 자위권 행사를 법으로 만든 11개 법(평화안전법제). 2015년 9월 19일 성립.', null],
+  '과반': ['465석 가운데 233석. 법안과 예산을 통과시키는 데 필요한 선.', null],
+  '절대안정다수': ['261석. 모든 상임위원장을 차지하고 모든 위원회에서 과반을 갖는 의석.', null],
+  '3분의 2': ['310석. 참의원이 부결한 법안을 다시 통과시킬 수 있고, 개헌안 발의에 필요한 선.', null],
+  '당선 확실': ['当確. 개표가 끝나기 전에 언론사가 스스로 판단해 내는 당선 예측. 공식 결과가 아니다.', null],
+  '파벌': ['자민당 안의 의원 모임. 총재 선거의 표와 자리, 자금을 나눠 왔다.', '당내 계파에 가깝지만, 사무소와 회계를 따로 둔 조직이었다.'],
+  '정치자금 파티': ['참가권을 팔아 정치자금을 모으는 행사.', null],
+  '수지보고서': ['정치단체가 해마다 수입과 지출을 적어 내는 보고서. 이듬해 11월 말까지 공개되고 누구나 볼 수 있다.', null],
+  '요우치': ['夜討ち朝駆け(요우치·아사가케). 밤과 새벽에 정치인의 집이나 숙소를 찾아가 묻는 일본 정치부 기자의 관행.', '한국 기자들의 ‘뻗치기’와 닮았다.'],
+  '간담': ['懇談. 기자 여럿이 정치인을 둘러싸고 비보도로 듣는 자리. 기사에는 ‘정부 고관’ ‘총리 주변’ 같은 이름으로 나온다.', '‘백브리핑’에 가깝다.'],
+  '외신기자클럽': ['FCCJ. 1945년에 생긴 도쿄의 외국 특파원 클럽. 자체 회견을 열고 누구나 질문할 수 있다.', null],
+  'ALPS 처리수': ['일본 정부의 용어. 2021년 4월부터 ‘트리튬 말고는 규제 기준을 밑도는 물’만 이렇게 부른다. 한국 정부는 ‘오염수’라고 부른다.', null],
+  '조간': ['아침 신문. 일본 조간의 단독 보도는 서울의 하루가 시작될 때 도착한다.', null],
+  '발제': ['기자가 데스크에 “오늘 이 기사를 쓰겠다”고 올리는 제안.', null],
+};
+const seen = new Set();
+const t = (k, label) => `<button type="button" class="term" data-term="${esc(k)}">${esc(label || k)}</button>`;
+const a = (label, url) => `<a href="${url}" target="_blank" rel="noopener">${esc(label)}</a>`;
+const win = (title, body) => `<section class="win"><h2 class="wh">${esc(title)}</h2><div class="wb">${body}</div></section>`;
+const cols = (l, r) => `<div class="cols">${l}${r}</div>`;
+const S = {};
+const reset = () => {
+  S.papers = { pitch: null, scoop: null };
+  S.day = { noon: null, night: null, done: false };
+  S.arc = { q: '', done: [], read: [], open: null, min: 180 };
+  S.fri = { asked: null };
+  S.el = { step: 0, filed: null, at: null };
+  S.led = { marks: [], tries: 0, ok: false };
+};
+reset();
+
+/* ---------- 처음 ---------- */
+function vStart() {
+  const list = [
+    ['papers', '조간 읽기와 발제', '같은 사건을 일본 신문 여섯 곳이 어떻게 다뤘는지 보고, 서울에 보낼 각도를 골라요.'],
+    ['day', '하루 두 칸', '낮과 밤, 두 칸을 어디에 쓸지 정해요. 주사위는 없고 쓴 만큼 쌓여요.'],
+    ['archive', '자료실 검색', '낱말로 원문을 찾아요. 어떤 말로 찾느냐에 따라 나오는 문서가 달라요.'],
+    ['friday', '금요일의 질문 하나', '외국 기자가 들어갈 수 있는 금요일 회견에서 질문을 하나만 해요.'],
+    ['election', '선거의 밤', '개표가 들어오는 동안, 언제 무엇을 확정으로 쓸지 정해요.'],
+    ['ledger', '문서 대조', '정치자금 보고서에서 산 쪽과 받은 쪽을 맞춰 봐요.'],
+  ];
+  const plan = [['2013.2', '신오쿠보 혐한 시위', '현장, 하루 두 칸'], ['2013.12', '야스쿠니 참배', '조간 읽기와 발제'], ['2014.12', '중의원 총선', '선거의 밤'], ['2015.8', '전후 70년 담화', '자료실 검색'], ['2015.9', '안보법제 성립', '금요일의 질문 하나'], ['2015.12', '위안부 합의', '새 일 없이, 배운 일을 모두']];
+  const left = win('책상 일 여섯 가지', `
+    <h1>인터뷰와 현장 말고, 기자가 책상에서 하는 일</h1>
+    <p>지금 프로토타입에서는 인터뷰 말고는 전술을 고르면 확률로 결과가 나와요. 그 자리를 실제 자료를 만지는 일로 채워 보는 시험판이에요. 장면마다 날짜가 달라요.</p>
+    <div class="rows">${list.map(x => `<div class="row"><div class="v"><button type="button" class="link" data-go="${x[0]}"><b>${x[1]}</b></button><div class="small">${x[2]}</div></div></div>`).join('')}</div>
+    <p class="small">일곱째는 화면 어디에나 있어요. 밑줄 친 말을 누르면 풀이가 떠요. 예: 이 담화는 ${t('각의 결정')}으로 나왔고, ${t('관방장관')}이 설명했다.</p>`);
+  const right = win('만든 원칙', `
+    <div class="rows">
+      <div class="row"><div class="v">플레이어는 결과를 바꾸지 못해요. 바뀌는 건 내 기사예요.</div></div>
+      <div class="row"><div class="v">점수는 고르기 전에 보여 주지 않아요. 기준만 먼저, 결과는 송고 뒤에.</div></div>
+      <div class="row"><div class="v">실존 인물의 말은 실제 기록만 써요. 이 시험판에서 요지로 적은 곳은 표시했어요.</div></div>
+      <div class="row"><div class="v">새 일은 큰 사건마다 하나씩 처음 나와요.</div></div>
+    </div>
+    <h3>에피소드 1에서 처음 나오는 순서 (제안)</h3>
+    <div class="rows">${plan.map(p => `<div class="row"><div class="k">${p[0]}</div><div class="v">${p[1]}<div class="small">${p[2]}</div></div></div>`).join('')}</div>
+    <p class="small">문서 대조는 에피소드 3의 파벌 비자금 사건에서 나와요.</p>`);
+  return cols(left, right);
+}
+
+/* ---------- 조간 ---------- */
+const PAPERS = [['아사히신문', '강행 처리를 비판'], ['마이니치신문', '강행 처리를 비판'], ['도쿄신문', '강행 처리를 비판'], ['요미우리신문', '억지력을 높이는 법이라며 지지'], ['산케이신문', '억지력을 높이는 법이라며 지지'], ['니혼게이자이신문', '중립적인 사실 보도']];
+const PITCH = {
+  war: ['일본, ‘전쟁할 수 있는 나라’로', '“좋다. 1면으로 받는다.”', '눈에 띄는 제목이에요. 다만 일본 신문 여섯 곳 가운데 세 곳이 비판했다는 사실은 기사에서 빠져요. 실제로는 화면에서 ‘일본 안의 반대를 놓친 기사’로 남아요.'],
+  split: ['안보법 성립… 일본 신문 논평은 둘로 갈렸다', '“밋밋하지만 정확하다. 사설 인용을 붙여라.”', '자료실에서 각 신문 사설을 찾는 일이 열려요. 일본 안의 찬반을 함께 실으니 균형이 올라가요.'],
+  korea: ['한반도 유사시, 자위대는 어디까지 오나', '“한국 독자가 가장 궁금해할 대목이다. 우리 정부 입장을 받아라.”', '대사관 브리핑과 국방부 확인이 열려요. 한국에 닿는 쟁점을 잡았지만, 일본 안의 논쟁은 한 줄로 줄어요.'],
+};
+const SCOOP = {
+  relay: ['받아쓴다', '‘산케이신문에 따르면’으로 30분 만에 보냈어요. 다음 날 경제산업성이 공식 발표해서 내용은 맞았어요. 다만 첫 기사의 근거는 일본 신문 한 곳뿐이었어요.'],
+  check: ['확인하고 쓴다', '일요일이라 경제산업성의 답을 받지 못했어요(가상 진행). 다음 날 발표문을 원문으로 확인해 썼어요. 정확하지만 경쟁사보다 하루 늦었어요.'],
+  skip: ['넘긴다', '한국 신문들이 모두 썼어요. 월요일 아침에 데스크 전화가 왔어요(가상).'],
+};
+function vPapers() {
+  const s = S.papers;
+  const left = win('조간 · 9월 19일', `
+    <p>오늘 새벽 ${t('안보법제')}가 ${t('참의원')} 본회의를 통과했다. 이 법을 다룬 여섯 신문의 1면 논평을 ${t('조간')}에서 나란히 본다.</p>
+    <div class="rows">${PAPERS.map(p => `<div class="row"><div class="v">${p[0]}</div><div class="r">${p[1]}</div></div>`).join('')}</div>
+    <p class="small">자료: 사토 다쿠미(교토대)의 분류, ${a('nippon.com 2015.12.7', 'https://www.nippon.com/ja/articles/-/551?pnum=2')}. 게임에서는 여기에 각 신문의 실제 제목과 링크가 들어가요.</p>
+    <h3>서울에 보낼 ${t('발제')}</h3>
+    <div class="opts">${Object.keys(PITCH).map(k => `<button type="button" class="opt" data-act="pitch" data-v="${k}" aria-pressed="${s.pitch === k}"><b>${PITCH[k][0]}</b></button>`).join('')}</div>
+    <h3>다른 아침 · 2019년 6월 30일 일요일</h3>
+    <p>산케이신문 1면: 일본 정부가 반도체 소재 세 품목의 한국 수출을 까다롭게 할 방침이다. 다른 신문에는 없다.</p>
+    <div class="acts">${Object.keys(SCOOP).map(k => `<button type="button" class="opt" data-act="scoop" data-v="${k}" aria-pressed="${s.scoop === k}"><b>${SCOOP[k][0]}</b></button>`).join('')}</div>`);
+  const p = s.pitch ? PITCH[s.pitch] : null, c = s.scoop ? SCOOP[s.scoop] : null;
+  const right = win('데스크와 결과', `
+    ${p ? `<div class="card"><span class="small">서울 본사 데스크 · 가상</span><p>${p[1]}</p></div><p>${p[2]}</p>` : `<p class="sub">발제를 고르면 데스크의 답이 와요.</p>`}
+    ${c ? `<h3>산케이 단독: ${c[0]}</h3><p>${c[1]}</p>
+      <div class="card"><span class="small">실제로는</span><p>산케이 보도는 2019년 6월 30일, 경제산업성 발표는 7월 1일이었어요. 당시 한국 특파원도 이 결정을 일본 신문 1면으로 처음 알았다고 적었어요.</p><span class="small">자료: ${a('관훈저널 2019 가을호, 윤설영', 'http://www.kwanhun.com/page/brd3_view.php?idx=3068&table=kwan_tong&tb=book4')}</span></div>` : ''}
+    <button type="button" class="link" data-act="again" data-v="papers">처음부터</button>`);
+  return cols(left, right);
+}
+
+/* ---------- 오늘의 취재 ---------- */
+const NOON = {
+  arch: ['자료실에서 옛 담화 읽기', '무라야마 담화(1995)와 고이즈미 담화(2005) 원문', '체력 −10'],
+  fccj: ['외신기자클럽 회견', '누구나 질문할 수 있는 자리', '체력 −10'],
+  emb: ['대사관 브리핑', '주일 한국대사관이 보는 내일 담화', '체력 −5'],
+  lunch: ['다카세 과장(가상)과 점심', '외무성 아시아대양주국 · 관계가 한 단계 오른다', '체력 −10'],
+};
+const NIGHT = {
+  dinner: ['사에키 기자(가상)와 저녁', '일본 전국지 정치부 · 관계가 한 단계 오른다', '체력 −10'],
+  call: ['다카세 과장(가상)에게 전화', '관계 2단계부터 전화로 물을 수 있다', '체력 −5'],
+  youchi: ['밤 방문 따라가기', '사에키 기자와 3단계가 되면 같이 갈 수 있다', '잠김'],
+  rest: ['쉬기', '', '체력 +20'],
+};
+function vDay() {
+  const s = S.day;
+  const callOk = s.noon === 'lunch';
+  const opt = (slot, k, o, dis) => `<button type="button" class="opt" data-act="slot" data-slot="${slot}" data-v="${k}" aria-pressed="${s[slot] === k}" ${dis || s.done ? 'disabled' : ''}><b>${k === 'fccj' ? '외신기자클럽 회견' : o[0]}</b><span class="small">${o[1]}${o[1] ? ' · ' : ''}${o[2]}</span></button>`;
+  const left = win('오늘의 취재 · 8월 13일 (담화 전날)', `
+    <p>내일 저녁 전후 70년 담화가 나온다. 오늘은 두 칸이다. ${t('외신기자클럽')}, ${t('요우치', '밤 방문')}, ${t('간담')} 같은 말은 눌러 볼 수 있다.</p>
+    <div class="two">
+      <div class="opts"><h3>낮</h3>${Object.keys(NOON).map(k => opt('noon', k, NOON[k])).join('')}</div>
+      <div class="opts"><h3>밤</h3>${Object.keys(NIGHT).map(k => opt('night', k, NIGHT[k], k === 'youchi' || (k === 'call' && !callOk))).join('')}</div>
+    </div>
+    <div class="acts"><button type="button" class="btn" data-act="runday" ${s.noon && s.night && !s.done ? '' : 'disabled'}>하루 실행</button><button type="button" class="link" data-act="again" data-v="day">처음부터</button></div>`);
+  let sta = 70, docs = 0, tak = 1, sae = 1; const got = [];
+  if (s.done) {
+    if (s.noon === 'arch') { sta -= 10; docs = 2; got.push('옛 담화 원문 2건을 읽어 뒀다. 내일 담화가 나오면 바로 맞춰 볼 수 있다.'); }
+    if (s.noon === 'fccj') { sta -= 10; got.push('외신기자클럽 회견에서 공개 발언 1건을 들었다. 공개된 자리의 말이라 그대로 인용할 수 있다.'); }
+    if (s.noon === 'emb') { sta -= 5; got.push('대사관은 ‘사죄’ 표현이 들어가는지를 가장 눈여겨본다고 했다. 한국 정부 쪽 시각 1건.'); }
+    if (s.noon === 'lunch') { sta -= 10; tak = 2; got.push('다카세 과장(가상)과 2단계가 됐다. 이제 전화로 물을 수 있다.'); }
+    if (s.night === 'dinner') { sta -= 10; sae = 2; got.push('사에키 기자(가상)와 2단계가 됐다. 간담 자리의 분위기를 전해 듣는다.'); }
+    if (s.night === 'call') { sta -= 5; got.push('다카세 과장(가상): “‘사죄’는 들어가되, 역대 내각의 입장을 잇는 식.” 들은 말 1건, 아직 미확인.'); }
+    if (s.night === 'rest') { sta += 20; got.push('쉬었다. 내일 밤 마감까지 버틸 체력이 생겼다.'); }
+    if (!docs) got.push('옛 담화 원문은 아직 없다. 내일 자료실에서 찾으려면 40분이 든다.');
+  }
+  const dots = n => '●'.repeat(n) + '○'.repeat(3 - n);
+  const right = win('하루 끝', s.done ? `
+    <div><div class="kv"><span>체력</span><span>70 → ${sta}</span></div><div class="kv"><span>확보한 원문</span><span>${docs}건</span></div><div class="kv"><span>다카세 과장(가상)</span><span class="dots">${dots(tak)}</span></div><div class="kv"><span>사에키 기자(가상)</span><span class="dots">${dots(sae)}</span></div></div>
+    <h3>내일을 위해 쌓인 것</h3>
+    <div class="rows">${got.map(g => `<div class="row"><div class="v">${g}</div></div>`).join('')}</div>` : `
+    <p class="sub">낮과 밤을 하나씩 고르고 하루를 실행해요. 확률은 없고, 고른 만큼 쌓여요.</p>
+    <div><div class="kv"><span>체력</span><span>70</span></div><div class="kv"><span>다카세 과장(가상)</span><span class="dots">${dots(1)}</span></div><div class="kv"><span>사에키 기자(가상)</span><span class="dots">${dots(1)}</span></div></div>
+    <p class="small">점심을 고르면 밤의 전화가 열려요. 관계 단계가 오르면 할 수 있는 일이 늘어나는 방식이에요.</p>`);
+  return cols(left, right);
+}
+
+/* ---------- 자료실 ---------- */
+const DOCS = [
+  { id: 'meti0701', g: '원문 A', org: '경제산업성', d: '2019.7.1', ti: '大韓民国向け輸出管理の運用の見直しについて', ko: '대한민국에 대한 수출관리 운용의 재검토에 대하여', gist: '불화폴리이미드, 레지스트, 불화수소 세 품목을 포괄 허가에서 건별 허가로 바꾼다. 신뢰 관계가 손상됐고 부적절한 사안이 있었다는 것을 이유로 들었다.', kw: '수출관리 輸出管理 재검토 見直し 반도체 소재', url: 'https://www.meti.go.jp/policy/anpo/law_document/tutatu/190701_gaiyo.pdf' },
+  { id: 'meti0802', g: '원문 A', org: '경제산업성 · 각의 결정', d: '2019.8.2', ti: '輸出貿易管理令の一部を改正する政令', ko: '수출무역관리령 일부 개정 정령', gist: '한국을 수출 절차 우대 대상 나라 목록(별표 제3)에서 뺀다. 한국 언론은 이를 ‘화이트리스트 제외’라고 불렀다.', kw: '수출관리 輸出管理 화이트리스트 별표', url: 'https://www.meti.go.jp/policy/anpo/law_document/news_release/20190802001_newsrelease.pdf' },
+  { id: 'diet1101', g: '원문 A', org: '중의원 예산위원회 회의록', d: '2018.11.1', ti: '安倍内閣総理大臣 答弁', ko: '아베 총리 답변', gist: '정부는 ‘징용공’이 아니라 ‘옛 한반도 출신 노동자’ 문제라고 부른다고 답했다.', q: '政府としては、徴用工という表現ではなくて、旧朝鮮半島出身労働者の問題というふうに申し上げているわけでございます', kw: '옛 한반도 출신 노동자 旧朝鮮半島出身労働者 징용공 徴用工 청구권 협정', url: 'https://kokkai.ndl.go.jp/txt/119705261X00220181101/25' },
+  { id: 'court1030', g: '원문 A', org: '대한민국 대법원', d: '2018.10.30', ti: '전원합의체 판결', ko: '강제징용 피해자 배상 판결', gist: '일본 기업이 강제징용 피해자에게 배상해야 한다고 확정했다.', kw: '강제징용 징용 판결 대법원 배상', url: '' },
+  { id: 'jetro', g: '정리 B', org: '일본무역진흥기구(JETRO)', d: '2019.7', ti: '한국 정부의 반응 정리', ko: '', gist: '한국 정부는 이 조치를 WTO 규범에 어긋나는 경제 보복이라고 했다. 한국 정부와 언론은 ‘수출규제’라고 부른다.', kw: '수출규제 경제 보복 WTO 한국 정부', url: 'https://www.jetro.go.jp/biznews/2019/07/129214968482911f.html' },
+  { id: 'sankei', g: '언론 D', org: '산케이신문 1면', d: '2019.6.30', ti: '반도체 소재 세 품목 보도', ko: '', gist: '정부 발표 하루 전에 나온 단독 보도. 한국 특파원은 이를 ‘반도체 재료, 한국 수출규제’로 옮겼다.', kw: '수출규제 산케이 반도체 단독', url: 'http://www.kwanhun.com/page/brd3_view.php?idx=3068&table=kwan_tong&tb=book4' },
+  { id: 'treaty', g: '원문 A', org: '한일 청구권 협정', d: '1965.6.22', ti: '財産及び請求権に関する問題の解決並びに経済協力に関する日本国と大韓民国との間の協定', ko: '대한민국과 일본국 간의 재산 및 청구권에 관한 문제의 해결과 경제협력에 관한 협정', gist: '일본 정부는 이 협정으로 청구권 문제가 완전히, 최종적으로 해결됐다고 본다.', kw: '청구권 협정 請求権協定 1965', url: '' },
+];
+const hits = q => { const k = q.trim().toLowerCase(); return k.length < 2 ? [] : DOCS.filter(d => (d.ti + ' ' + d.ko + ' ' + d.kw + ' ' + d.org).toLowerCase().includes(k)); };
+function vArchive() {
+  const s = S.arc, res = hits(s.q), shown = res.slice(0, 5), open = DOCS.find(d => d.id === s.open);
+  const did = k => s.done.includes(k);
+  const both = did('수출규제') && (did('수출관리') || did('輸出管理'));
+  const h = Math.floor(s.min / 60), m = String(s.min % 60).padStart(2, '0');
+  const left = win('자료실 · 8월 2일', `
+    <p>오늘 일본 정부가 ${t('각의 결정')}으로 한국을 수출 절차 우대 대상에서 뺐다. 기사에 쓸 원문을 찾는다. 자료 하나를 읽는 데 20분이 든다.</p>
+    <form class="search" data-form="search"><input id="q" type="search" value="${esc(s.q)}" placeholder="찾을 말" aria-label="찾을 말" autocomplete="off"><button type="submit" class="btn">찾기</button></form>
+    <div class="chips">${['수출규제', '수출관리', '징용공', '옛 한반도 출신 노동자', '청구권 협정'].map(c => `<button type="button" class="link" data-act="chip" data-v="${c}">${c}</button>`).join('')}</div>
+    <div class="kv"><span>${s.q ? `‘${esc(s.q)}’ · 찾은 자료 ${res.length}건${res.length > 5 ? ' (5건까지만 보여요)' : ''}` : '찾을 말을 넣어 보세요'}</span><span>마감까지 ${h}시간 ${m}분</span></div>
+    <div class="rows">${shown.map(d => `<div class="row"><div class="k">${d.g}</div><div class="v"><span class="${/[ぁ-んァ-ン一-龥]/.test(d.ti) ? 'jp' : ''}">${esc(d.ti)}</span><div class="small">${d.org} · ${d.d}${s.read.includes(d.id) ? ' · 읽음' : ''}</div></div><div class="r"><button type="button" class="link" data-act="read" data-v="${d.id}" ${s.min < 20 && !s.read.includes(d.id) ? 'disabled' : ''}>${s.read.includes(d.id) ? '다시 보기' : '읽기 20분'}</button></div></div>`).join('')}</div>
+    <button type="button" class="link" data-act="again" data-v="archive">처음부터</button>`);
+  const right = win('읽은 자료', `
+    ${open ? `<div class="small">${open.g} · ${open.org} · ${open.d}</div><p class="${/[ぁ-んァ-ン一-龥]/.test(open.ti) ? 'jp' : ''}"><b>${esc(open.ti)}</b></p>${open.ko ? `<p class="sub">${open.ko}</p>` : ''}<p>${open.gist}</p>${open.q ? `<div class="card"><span class="small">원문</span><p class="jp">${esc(open.q)}</p></div>` : ''}${open.url ? `<p class="small">${a('출처 열기', open.url)}</p>` : `<p class="small">출처 링크는 팀이 출처 DB에서 붙일 자리예요.</p>`}` : `<p class="sub">자료를 읽으면 여기에 떠요.</p>`}
+    ${both ? `<div class="card"><span class="small">알게 된 것</span><p><b>같은 조치, 다른 이름</b></p><p>‘수출규제’로 찾으면 한국 정부의 반응과 한국식으로 옮긴 보도만 나오고, 일본 정부 문서는 ‘수출관리’로 찾아야 나와요. 실제 한국 기사들은 일본 정부의 말을 옮길 때 따옴표 안에 ‘수출관리’를, 기자의 문장에는 ‘수출규제’를 썼어요.</p></div>` : `<p class="small">‘수출규제’와 ‘수출관리’를 둘 다 찾아보세요.</p>`}
+    ${s.min < 20 ? `<p class="warn">마감이에요. 지금까지 읽은 자료로 써야 해요.</p>` : ''}`);
+  return cols(left, right);
+}
+
+/* ---------- 금요일 회견 ---------- */
+const QS = {
+  china: ['중국이 일본산 수산물 수입을 모두 멈췄습니다. 어떻게 대응합니까?', '과학적 근거에 바탕을 두지 않은 조치이며, 즉시 철폐를 요구했다.'],
+  word: ['한국 정부는 이 물을 ‘오염수’라고 부릅니다. 용어를 어떻게 봅니까?', 'ALPS 처리수는 트리튬 말고는 규제 기준을 밑돌 때까지 정화한 물이다. 과학적 근거로 설명해 가겠다.'],
+  stop: ['모니터링에서 이상이 나오면 방류를 멈춥니까?', '이상이 확인되면 방류를 멈추는 절차가 정해져 있다.'],
+};
+function vFriday() {
+  const s = S.fri, q = s.asked ? QS[s.asked] : null;
+  const left = win('관방장관 정례 회견 · 금요일 16:00', `
+    <p>어제 후쿠시마 제1원전의 ${t('ALPS 처리수')} 방류가 시작됐고, 중국은 일본산 수산물 수입을 모두 멈췄다. ${t('관방장관')} 회견은 평일 하루 두 번 열리지만, ${t('기자클럽')} 회원이 아닌 기자가 들어갈 수 있는 건 금요일 오후뿐이다.</p>
+    <h3>질문은 하나</h3>
+    <div class="opts">${Object.keys(QS).map(k => `<button type="button" class="opt" data-act="ask" data-v="${k}" aria-pressed="${s.asked === k}" ${s.asked && s.asked !== k ? 'disabled' : ''}><b>${QS[k][0]}</b></button>`).join('')}</div>
+    <div><div class="kv"><span>들어갈 수 있는 회견</span><span>원칙적으로 매주 금요일 오후 (16시)</span></div><div class="kv"><span>신청</span><span>전날 10시–18시, 회견마다</span></div><div class="kv"><span>자격</span><span>외무성 외국기자등록증</span></div><div class="kv"><span>질문</span><span>지명되지 않을 수도 있음</span></div></div>
+    <p class="small">자료: ${a('총리관저 보도실 안내(2020.9.16)', 'https://www.kantei.go.jp/jp/notice/20121227/index.html')}, ${a('외국 기자 참석 안내', 'https://japan.kantei.go.jp/tyoukanpress/conference.html')}</p>`);
+  const right = win('답변', q ? `
+    <div class="small">일본 정부 입장 요지 · 실제 회견 기록과 대조 전</div>
+    <p>${q[1]}</p>
+    <p class="small">게임에서는 이 자리에 그날 회견의 실제 답변 원문과 출처가 들어가요. 근거 없이 떠보는 질문에는 실제로 있었던 원론적인 답이 나와요.</p>
+    <div><div class="kv"><span>얻은 것</span><span>공개 발언 1건 · 기사 근거로 쓸 수 있음</span></div><div class="kv"><span>다음 질문 기회</span><span>9월 1일 금요일</span></div></div>
+    <p class="small">나머지 날의 회견은 관저 누리집에 올라오는 영상으로 확인해요.</p>
+    <button type="button" class="link" data-act="again" data-v="friday">처음부터</button>` : `<p class="sub">질문 하나를 고르면 답이 여기에 떠요. 고르고 나면 나머지 질문은 닫혀요.</p>`);
+  return cols(left, right);
+}
+
+/* ---------- 선거의 밤 ---------- */
+const STEPS = [['20:00', 0, 0, '투표가 끝났다. 방송사 출구조사는 여당 과반이 불확실하다고 전한다.'], ['21:30', 96, 104, '도시 선거구에서 야당이 앞선다.'], ['23:00', 162, 188, '여당 중진 몇 명이 지역구에서 졌다.'], ['00:30', 196, 228, '남은 곳은 접전 지역과 비례대표다.'], ['01:30', 209, 240, '남은 의석이 16석으로 줄었다.'], ['새벽', 215, 250, '모든 의석이 확정됐다.']];
+function vElection() {
+  const s = S.el, st = STEPS[s.step], gov = st[1], opp = st[2], rest = 465 - gov - opp, max = gov + rest;
+  const pc = n => (n / 465 * 100).toFixed(2) + '%';
+  const mk = (n, label) => `<i class="mk" style="left:${pc(n)}"><span>${label}</span></i>`;
+  let out = '';
+  if (s.filed) {
+    const f = STEPS[s.at], fmax = f[1] + (465 - f[1] - f[2]);
+    if (s.filed === 'keep') out = `<p class="warn"><b>정정보도</b></p><p>‘여당 과반 유지’로 썼지만 최종 결과는 215석이었어요. 틀린 기사가 나갔어요.</p>`;
+    else if (s.at === 0) out = `<p><b>맞았지만 위험한 송고</b></p><p>출구조사만 보고 단정했어요. 이번에는 맞았지만, 그 시각에는 여당이 최대 465석까지 가능했어요.</p>`;
+    else if (s.at === 5) out = `<p><b>한발 늦은 기사</b></p><p>모든 의석이 확정된 뒤에 썼어요. 틀릴 일은 없지만 경쟁사보다 늦었어요.</p>`;
+    else if (fmax < 233) out = `<p><b>정확하고 빠른 기사</b></p><p>남은 ${465 - f[1] - f[2]}석을 다 얻어도 ${fmax}석이라 233석에 못 미치는 때에 썼어요. 산수로 확정된 순간이에요.</p>`;
+    else out = `<p><b>맞았지만 이른 송고</b></p><p>결과는 맞았어요. 다만 ${f[0]}에는 여당이 남은 의석을 다 얻으면 ${fmax}석이라, 과반이 아직 가능했어요.</p>`;
+  }
+  const left = win('개표 · ' + st[0], `
+    <p>${t('중의원')} 465석. 여당은 자민당과 공명당이다. ${st[3]}</p>
+    <div class="seat" role="img" aria-label="여당 ${gov}석, 야당과 그 밖 ${opp}석, 미정 ${rest}석"><i class="gov" style="width:${pc(gov)}"></i><i class="opp" style="width:${pc(opp)}"></i>${mk(233, '233')}${mk(261, '261')}${mk(310, '310')}</div>
+    <div><div class="kv"><span>여당 확정</span><span>${gov}석</span></div><div class="kv"><span>야당과 그 밖 확정</span><span>${opp}석</span></div><div class="kv"><span>아직 미정</span><span>${rest}석</span></div><div class="kv"><span>여당이 남은 의석을 다 얻으면</span><span><b>${max}석</b></span></div></div>
+    <p class="small">233은 ${t('과반')}, 261은 ${t('절대안정다수')}, 310은 ${t('3분의 2')}. 언론사의 ${t('당선 확실')} 판정이 쌓이면서 숫자가 움직여요. 중간 숫자는 연출이고 마지막 결과만 실제예요.</p>
+    ${s.filed ? '' : `<div class="acts"><button type="button" class="opt" data-act="file" data-v="lose"><b>‘여당 과반 미달’로 송고</b></button><button type="button" class="opt" data-act="file" data-v="keep"><b>‘여당 과반 유지’로 송고</b></button>${s.step < 5 ? `<button type="button" class="link" data-act="next">다음 집계까지 기다린다</button>` : ''}</div>`}
+    <button type="button" class="link" data-act="again" data-v="election">처음부터</button>`);
+  const right = win('내 기사와 실제', s.filed ? `${out}
+    <div class="card"><span class="small">실제로는 · 2024년 10월 27일 총선</span>
+      <div><div class="kv"><span>자민당</span><span>191석</span></div><div class="kv"><span>공명당</span><span>24석</span></div><div class="kv"><span>여당 합계</span><span>215석 (과반 233석에 미달)</span></div><div class="kv"><span>입헌민주당</span><span>148석</span></div><div class="kv"><span>일본유신회</span><span>38석</span></div><div class="kv"><span>국민민주당</span><span>28석</span></div></div>
+      <p class="small">여당이 과반을 잃으면서 예산위원장 자리가 30년 만에 야당으로 넘어갔어요. 자료: ${a('교도통신의 의석선 정리', 'https://kumanichi.com/articles/1974594')}, 관훈저널의 특파원 글.</p></div>` : `
+    <p class="sub">송고하면 결과가 여기에 떠요.</p>
+    <p class="small">결과는 바꿀 수 없어요. 정하는 건 언제, 무엇을 확정으로 쓰느냐예요. 틀리면 정정보도, 너무 늦으면 한발 늦은 기사가 돼요.</p>`);
+  return cols(left, right);
+}
+
+/* ---------- 문서 대조 ---------- */
+const LED = [
+  ['r1', '전기공사 업계의 정치단체', '기시다파', '30만 엔', '기재 없음', '실제 보도 사례', true],
+  ['r2', '전기공사 업계의 정치단체', '아베파', '90만 엔 (나눠 냄)', '기재 없음', '실제 보도 사례', true],
+  ['r3', '건강보험 관련 정치단체', '이시바파', '276만 엔', '136만 엔', '실제 보도 사례', true],
+  ['r4', '연습용 가상 단체 가', '가상 파벌', '20만 엔', '기재 없음', '연습용', false],
+  ['r5', '연습용 가상 단체 나', '가상 파벌', '50만 엔', '50만 엔', '연습용', false],
+];
+function vLedger() {
+  const s = S.led, wrong = LED.filter(r => r[6] !== s.marks.includes(r[0])).length;
+  const left = win('문서 대조 · 정치자금 수지보고서', `
+    <p>${t('파벌')}의 ${t('정치자금 파티')} 참가권을 산 단체의 ${t('수지보고서')}와, 판 파벌의 보고서를 나란히 놓았다. 한 파티에 20만 엔을 넘게 낸 곳은 파벌 보고서에 이름이 있어야 한다. 맞지 않는 줄을 고른다.</p>
+    <div class="tblwrap"><table><thead><tr><th>산 쪽 보고서</th><th>파벌</th><th class="n">냈다고 적은 돈</th><th class="n">파벌 보고서</th><th>맞지 않음</th></tr></thead><tbody>
+    ${LED.map(r => `<tr><td>${r[1]}<div class="small">${r[5]}</div></td><td>${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td><td><input type="checkbox" id="c-${r[0]}" data-mark="${r[0]}" ${s.marks.includes(r[0]) ? 'checked' : ''} ${s.ok ? 'disabled' : ''} aria-label="${r[1]} ${r[2]} 맞지 않음"></td></tr>`).join('')}
+    </tbody></table></div>
+    <div class="acts"><button type="button" class="btn" data-act="check" ${s.ok ? 'disabled' : ''}>대조 끝</button>${s.tries && !s.ok ? `<span class="warn">${wrong}줄이 아직 맞지 않아요.</span>` : ''}${s.ok ? `<span class="acc">세 건을 찾았어요.</span>` : ''}<button type="button" class="link" data-act="again" data-v="ledger">처음부터</button></div>`);
+  const right = win('규칙과 실제', `
+    <div><div class="kv"><span>이름을 적어야 하는 선</span><span>한 파티에 20만 엔 초과</span></div><div class="kv"><span>적지 않으면</span><span>5년 이하 금고 또는 100만 엔 이하 벌금</span></div></div>
+    ${s.ok ? `<div class="card"><span class="small">실제로는</span><div class="rows">
+      <div class="row"><div class="k">2022.11.6</div><div class="v">아카하타 일요판이 다섯 파벌에서 2018–2020년 치 최소 59건, 2422만 엔의 누락을 보도했다. 공개된 보고서를 한 장씩 맞춰 본 결과였다.</div></div>
+      <div class="row"><div class="k">2022.11</div><div class="v">가미와키 히로시 교수가 이를 직접 확인해 검찰에 고발했다.</div></div>
+      <div class="row"><div class="k">2023.12.19</div><div class="v">검찰이 아베파와 니카이파 사무소를 압수수색했다.</div></div>
+      <div class="row"><div class="k">2024.1.19</div><div class="v">두 파벌의 회계책임자가 기소됐다.</div></div></div>
+      <p class="small">아카하타 편집부는 주요 언론이 검찰이 움직인 뒤에야 보도했다고 말했어요. 첫 보도에서 1년이 넘게 걸렸어요. 자료: ${a('아카하타 2024.9.10', 'https://www.jcp.or.jp/akahata/aik24/2024-09-10/2024091003_01_0.html')}, ${a('2023.12.28', 'https://www.jcp.or.jp/akahata/aik23/2023-12-28/2023122802_03_0.html')}</p></div>` : `<p class="small">20만 엔 ‘초과’라서 딱 20만 엔은 적지 않아도 돼요. 찾고 나면 이 방식이 실제로 무엇을 드러냈는지 보여 줘요.</p>`}`);
+  return cols(left, right);
+}
+
+/* ---------- 틀 ---------- */
+const SCENES = [
+  { id: 'start', tab: '처음', when: '시험판 · 2026.12', view: vStart },
+  { id: 'papers', tab: '조간', when: '2015년 9월 19일 토요일  07:10', view: vPapers },
+  { id: 'day', tab: '오늘의 취재', when: '2015년 8월 13일 목요일  09:00', view: vDay },
+  { id: 'archive', tab: '자료실', when: '2019년 8월 2일 금요일  10:30', view: vArchive },
+  { id: 'friday', tab: '금요일 회견', when: '2023년 8월 25일 금요일  15:40', view: vFriday },
+  { id: 'election', tab: '선거의 밤', when: '2024년 10월 27일 일요일', view: vElection },
+  { id: 'ledger', tab: '문서 대조', when: '2022년 11월', view: vLedger },
+];
+const cur = () => SCENES.find(x => x.id === location.hash.slice(1)) || SCENES[0];
+function draw(focusId) {
+  const sc = cur();
+  $('#tabs').innerHTML = SCENES.map(x => `<button type="button" class="tab" data-go="${x.id}" aria-current="${x.id === sc.id}">${x.tab}</button>`).join('');
+  $('#when').textContent = sc.when;
+  $('#app').innerHTML = sc.view();
+  $('#pop').hidden = true;
+  if (focusId) { const el = document.getElementById(focusId); if (el) el.focus(); }
+}
+const ACT = {
+  pitch: d => { S.papers.pitch = d.v; }, scoop: d => { S.papers.scoop = d.v; },
+  slot: d => { S.day[d.slot] = d.v; if (d.slot === 'noon' && d.v !== 'lunch' && S.day.night === 'call') S.day.night = null; },
+  runday: () => { S.day.done = true; },
+  chip: d => { search(d.v); },
+  read: d => { const s = S.arc; if (!s.read.includes(d.v)) { if (s.min < 20) return; s.read.push(d.v); s.min -= 20; } s.open = d.v; },
+  ask: d => { if (!S.fri.asked) S.fri.asked = d.v; },
+  next: () => { if (S.el.step < 5) S.el.step++; },
+  file: d => { S.el.filed = d.v; S.el.at = S.el.step; S.el.step = 5; },
+  check: () => { const s = S.led; s.tries++; s.ok = LED.every(r => r[6] === s.marks.includes(r[0])); },
+  again: d => { const keep = JSON.parse(JSON.stringify(S)); reset(); const map = { papers: 'papers', day: 'day', archive: 'arc', friday: 'fri', election: 'el', ledger: 'led' }; for (const k of Object.keys(map)) if (k !== d.v) S[map[k]] = keep[map[k]]; },
+};
+function search(q) { const s = S.arc; s.q = q; const k = q.trim(); if (k.length >= 2 && !s.done.includes(k)) s.done.push(k); }
+document.addEventListener('click', e => {
+  const term = e.target.closest('.term');
+  const pop = $('#pop');
+  if (term) {
+    const k = term.dataset.term, d = TERMS[k];
+    if (!d) return;
+    seen.add(k); $('#seen').textContent = '풀이를 본 낱말 ' + seen.size + '개';
+    pop.innerHTML = `<b>${esc(k)}</b><span>${esc(d[0])}</span>${d[1] ? `<span class="small">한국으로 치면 · ${esc(d[1])}</span>` : ''}`;
+    pop.hidden = false;
+    const r = term.getBoundingClientRect(), w = pop.offsetWidth;
+    pop.style.left = Math.max(16, Math.min(r.left + window.scrollX, window.scrollX + document.documentElement.clientWidth - w - 16)) + 'px';
+    pop.style.top = (r.bottom + window.scrollY + 8) + 'px';
+    return;
+  }
+  if (!e.target.closest('#pop')) pop.hidden = true;
+  const go = e.target.closest('[data-go]');
+  if (go) { location.hash = go.dataset.go; window.scrollTo(0, 0); return; }
+  const b = e.target.closest('[data-act]');
+  if (b && !b.disabled && ACT[b.dataset.act]) { ACT[b.dataset.act](b.dataset); draw(b.dataset.act === 'chip' ? 'q' : null); }
+});
+document.addEventListener('change', e => {
+  const c = e.target.closest('[data-mark]');
+  if (!c) return;
+  const s = S.led, id = c.dataset.mark;
+  s.marks = c.checked ? s.marks.concat(id) : s.marks.filter(x => x !== id);
+});
+document.addEventListener('submit', e => {
+  if (!e.target.matches('[data-form="search"]')) return;
+  e.preventDefault(); search($('#q').value); draw('q');
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#pop').hidden = true; });
+window.addEventListener('hashchange', () => draw());
+draw();
+})();
+</script>
+</body></html>

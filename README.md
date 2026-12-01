@@ -67,6 +67,15 @@
 
 영상: [`Docs/videos/`](Docs/videos/) (사사키 흡연 장면, 신오쿠보 '계속 찍는다' 장면)
 
+### 화면 프로토타입 — 시즌 5 (눌러 보는 판)
+
+**▶ https://se-hyeon-jo.github.io/TokyoCorrespondent/prototype/** · 원본 [`Docs/prototype/`](Docs/prototype/)
+
+Figma로 그린 시즌 5 화면 25장을 순서대로 눌러 본다. 화면은 시안 그림 그대로이고, 메뉴·탭·버튼 자리를 누르면 다음 화면으로 넘어간다. 아래 줄의 '화면 목록'으로 아무 화면이나 바로 열고, 좌우 화살표 키로 앞뒤로 넘긴다.
+- 조간, 오늘의 취재, 자료실, 금요일 회견, 선거의 밤, 문서 대조는 '직접 해 보기'를 누르면 실제로 고르고 찾아볼 수 있다: [책상 일 시험판](https://se-hyeon-jo.github.io/TokyoCorrespondent/prototype/desk-work.html)
+- 가상 인물, 가상 반응, 연출한 숫자는 화면에 표시했다. 금요일 회견의 답변은 일본 정부 입장의 요지라서 실제 회견 기록으로 바꿔야 한다
+- 시안을 고치면 그림을 다시 내보내 `python3 Tools/build-s5-prototype.py <그림 폴더>`로 다시 만든다. 그림은 HTML 안에 들어간다(png·jpg는 Git LFS라서 배포 때 따로 받지 않는다)
+
 ### 이전 프로토타입 — 도쿄 특파원 1965 (HTML)
 
 **▶ https://se-hyeon-jo.github.io/TokyoCorrespondent/prototype/tokyo-1965.html** · 원본 [`Docs/prototype/tokyo-1965.html`](Docs/prototype/tokyo-1965.html)
