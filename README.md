@@ -3,8 +3,9 @@
 도쿄 특파원이 되어 일본의 결정을 취재하고 "그때 왜 그랬어요?"를 묻는 일본 정치 취재 시뮬레이션.
 팀 **유메와 민승이** · 일미기 프로젝트 · Unity 6000.6.10f1
 
-**▶ 웹에서 바로 하기: https://se-hyeon-jo.github.io/TokyoCorrespondent/**
-(PC 브라우저. 처음 열 때 게임 데이터 약 290MB를 받아 1분 남짓 걸린다. 두 번째부터는 브라우저에 저장된 것을 쓴다)
+**▶ 웹에서 바로 보기: https://se-hyeon-jo.github.io/TokyoCorrespondent/** (시즌 5 화면 프로토타입이 열린다)
+**▶ 3D 판: https://se-hyeon-jo.github.io/TokyoCorrespondent/3d/**
+(3D 판은 PC 브라우저. 처음 열 때 게임 데이터 약 290MB를 받아 1분 남짓 걸린다. 두 번째부터는 브라우저에 저장된 것을 쓴다)
 
 ---
 
@@ -69,7 +70,7 @@
 
 ### 화면 프로토타입 — 시즌 5 (눌러 보는 판)
 
-**▶ https://se-hyeon-jo.github.io/TokyoCorrespondent/prototype/** · 원본 [`Docs/prototype/`](Docs/prototype/)
+**▶ https://se-hyeon-jo.github.io/TokyoCorrespondent/prototype/** (사이트 첫 주소도 여기로 온다) · 원본 [`Docs/prototype/`](Docs/prototype/)
 
 Figma로 그린 시즌 5 화면 25장을 순서대로 눌러 본다. 화면은 시안 그림 그대로이고, 메뉴·탭·버튼 자리를 누르면 다음 화면으로 넘어간다. 아래 줄의 '화면 목록'으로 아무 화면이나 바로 열고, 좌우 화살표 키로 앞뒤로 넘긴다.
 - 조간, 오늘의 취재, 자료실, 금요일 회견, 선거의 밤, 문서 대조는 '직접 해 보기'를 누르면 실제로 고르고 찾아볼 수 있다: [책상 일 시험판](https://se-hyeon-jo.github.io/TokyoCorrespondent/prototype/desk-work.html)
@@ -133,7 +134,9 @@ Unity로 옮기기 전에 게임 규칙을 시험한 웹 프로토타입(시즌 
 이 맥의 Claude Code 세션(폴더 `TokyoCorrespondent`, worktree 끔)에서 작업이 끝날 때마다:
 1. `Tools/autoship.sh`가 바뀐 것을 커밋해 `main`에 올린다 (`.claude/settings.json`의 Stop 훅)
 2. 게임 내용(`Assets`·`ProjectSettings`·`Packages`)이 바뀌었으면 `Tools/deploy-web.sh`가 웹 빌드를 만들어 릴리스 `web-latest`에 올린다
-3. GitHub Actions(`웹 배포`)가 그 빌드를 GitHub Pages에 배포한다
+3. GitHub Actions(`웹 배포`)가 그 빌드를 GitHub Pages에 배포한다. 3D 판은 `/3d/`, 화면 프로토타입은 `/prototype/`에 놓이고 첫 주소는 프로토타입으로 간다
+
+`Docs/prototype/`만 바꿨을 때는 `main`에 올린 뒤 `gh workflow run deploy-web.yml --ref main`으로 배포를 부른다(올리기만으로는 배포되지 않는다).
 
 웹판 화질은 맥용 빌드와 같다(최종 제출을 웹으로 한다). 수동 배포: `bash Tools/deploy-web.sh`
 

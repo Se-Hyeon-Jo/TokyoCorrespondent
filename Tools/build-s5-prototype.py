@@ -160,7 +160,10 @@ def page(key, img_dir):
     last = i + 1 == len(KEYS)
     next_a = '<a class="b" rel="next" href="%s"%s>다음 →</a>' % ("#" if last else fname(KEYS[i + 1]), ' aria-disabled="true"' if last else "")
     menu = "".join('<a href="%s"%s>%d. %s</a>' % (fname(k), ' aria-current="page"' if k == key else "", n + 1, html.escape(nm)) for n, (k, nm, _, _) in enumerate(SCREENS))
+    menu += '<a href="../3d/">3D 판 열기 (Unity)</a>'
     live_a = '<a class="b" href="desk-work.html#%s">직접 해 보기</a>' % live if live else ""
+    if key == "transition":
+        live_a = '<a class="b" href="../3d/">3D 판 열기</a>'
     prefetch = "" if last else '<link rel="prefetch" href="%s">' % fname(KEYS[i + 1])
     return """<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
