@@ -68,14 +68,17 @@
 
 영상: [`Docs/videos/`](Docs/videos/) (사사키 흡연 장면, 신오쿠보 '계속 찍는다' 장면)
 
-### 화면 프로토타입 — 시즌 5 (눌러 보는 판)
+### 플레이 프로토타입 — 시즌 5 에피소드 1
 
-**▶ https://se-hyeon-jo.github.io/TokyoCorrespondent/prototype/** (사이트 첫 주소도 여기로 온다) · 원본 [`Docs/prototype/`](Docs/prototype/)
+**▶ https://se-hyeon-jo.github.io/TokyoCorrespondent/prototype/** (사이트 첫 주소도 여기로 온다) · 원본 [`Docs/prototype/index.html`](Docs/prototype/index.html)
 
-Figma로 그린 시즌 5 화면 25장을 순서대로 눌러 본다. 화면은 시안 그림 그대로이고, 메뉴·탭·버튼 자리를 누르면 다음 화면으로 넘어간다. 아래 줄의 '화면 목록'으로 아무 화면이나 바로 열고, 좌우 화살표 키로 앞뒤로 넘긴다.
-- 조간, 오늘의 취재, 자료실, 금요일 회견, 선거의 밤, 문서 대조는 '직접 해 보기'를 누르면 실제로 고르고 찾아볼 수 있다: [책상 일 시험판](https://se-hyeon-jo.github.io/TokyoCorrespondent/prototype/desk-work.html)
+에피소드 1의 큰 사건 하나(2015년 전후 70년 담화)를 처음부터 끝까지 플레이한다. 화면은 Figma 시안의 레이어(위치·글꼴·자간·색·그림)를 그대로 웹으로 옮긴 것이다.
+- 8월 6일 짧은 기사 → 8월 13일 하루 두 칸(만남·저녁·자료실 등) → 돌발 상황 → 8월 14일 담화 날(메일, 자료실 검색, 18시 발표, 21시 통화) → 기사 작성 → 파장 → 실제로는 → 9월 19일 조간 발제 → 에피소드 결산 → 엔딩 미리 보기 → 기자 결산
+- 들은 말은 설계서 규칙대로 확인된다(원문 A 하나, 또는 최초 출처가 다른 두 곳). 고른 헤드라인·근거·용어·익명 처리에 따라 결과(특종·정론·화제작·정정보도·한발 늦은 기사·평범한 기사)와 파장이 달라진다
+- 에피소드 고르기에서 EP3 카드는 문서 대조와 금요일 회견, EP4 카드는 선거의 밤을 미리 해 본다
+- 오른쪽 아래 '화면 ▾'는 팀 확인용 바로 가기다
 - 가상 인물, 가상 반응, 연출한 숫자는 화면에 표시했다. 금요일 회견의 답변은 일본 정부 입장의 요지라서 실제 회견 기록으로 바꿔야 한다
-- 시안을 고치면 그림을 다시 내보내 `python3 Tools/build-s5-prototype.py <그림 폴더>`로 다시 만든다. 그림은 HTML 안에 들어간다(png·jpg는 Git LFS라서 배포 때 따로 받지 않는다)
+- 만드는 법: Figma 레이어를 `Tools/s5/figma-extract.js`로 뽑아(Figma MCP) `Tools/s5/build.py`가 HTML로 옮기고, 게임 진행은 `Tools/s5/game.js`·`game-ep1.js`가 맡는다. 그림은 HTML 안에 들어간다(png·jpg는 Git LFS라서 배포 때 따로 받지 않는다)
 
 ### 이전 프로토타입 — 도쿄 특파원 1965 (HTML)
 
