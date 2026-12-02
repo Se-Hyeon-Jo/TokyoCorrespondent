@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>도쿄 특파원 전체 기획서</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#1c2530;--sub:#5b6875;--line:#dfe4ea;--bg:#f6f7f9;--card:#fff;--accent:#2c5e86;--soft:#eaf1f6;--warn:#a23b2e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+main{max-width:920px;margin:0 auto;padding:0 20px 120px}
+header{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--accent);font-weight:600;font-size:15px;letter-spacing:.02em}
+h1{font-size:44px;line-height:1.2;margin:10px 0 18px;letter-spacing:-.02em}
+.lede{font-size:22px;line-height:1.6;color:var(--ink);margin:0 0 22px;font-weight:500}
+.meta{color:var(--sub);font-size:15px}
+.meta a{color:var(--accent)}
+nav{position:sticky;top:0;background:rgba(246,247,249,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:5;margin:0 -20px;padding:10px 20px;overflow-x:auto;white-space:nowrap;font-size:15px}
+nav a{color:var(--sub);text-decoration:none;margin-right:18px}
+nav a:hover{color:var(--accent)}
+section{padding:64px 0 8px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+h2{font-size:30px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em}
+h2 .no{color:var(--accent);font-weight:600;margin-right:10px}
+.say{color:var(--sub);margin:0 0 28px;font-size:18px}
+h3{font-size:21px;margin:40px 0 10px;letter-spacing:-.01em}
+p{margin:0 0 16px}
+ul,ol{margin:0 0 18px;padding-left:22px}
+li{margin:6px 0}
+b{font-weight:650}
+a{color:var(--accent)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;line-height:1;padding:4px 7px;border:1px solid var(--line);border-radius:4px;color:var(--sub);background:#fff;vertical-align:2px;margin-left:6px;white-space:nowrap}
+.tag.n{color:var(--accent);border-color:var(--accent)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px 26px;margin:0 0 20px}
+.box h4{margin:0 0 8px;font-size:18px}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.key{background:var(--soft);border:0;border-left:4px solid var(--accent);border-radius:0 10px 10px 0}
+.key p{font-size:19px;font-weight:500}
+.grid{display:grid;gap:16px;margin:0 0 20px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.grid .box{margin:0}
+.small{font-size:15px;color:var(--sub)}
+.num{font-size:15px;font-weight:650;color:var(--accent);display:block;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;margin:0 0 22px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:13px 16px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-size:14px;color:var(--sub);font-weight:600;background:#fafbfc}
+td.t{font-weight:650;white-space:nowrap}
+.ep{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:0}
+.ep .when{font-size:14px;color:var(--sub)}
+.ep .door{font-size:20px;font-weight:700;margin:2px 0 8px}
+.ep .q{font-weight:600;color:var(--accent);margin:0 0 10px;line-height:1.5}
+.ep ul{padding-left:18px;font-size:15px;margin:0 0 10px}
+.ep .get{font-size:15px;border-top:1px solid var(--line);padding-top:10px;margin:0}
+.flow{counter-reset:s;list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 22px}
+.flow li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0;font-size:15.5px;line-height:1.6}
+.flow li::before{content:counter(s);display:block;color:var(--accent);font-weight:700;font-size:14px}
+.flow li b{display:block;font-size:17px;margin-bottom:2px}
+.nest{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:18px 20px;margin:0 0 20px}
+.nest .nest{margin:14px 0 0;background:#fafbfc}
+.nest .nest .nest{background:var(--soft);border-color:#cfdde8}
+.nest b{font-size:18px}
+.nest span{color:var(--sub);font-size:15px;margin-left:8px}
+.bar{display:grid;grid-template-columns:1fr 1.6fr 6fr 1.4fr 1fr;gap:4px;margin:0 0 8px;font-size:14px;text-align:center}
+.bar div{background:var(--soft);padding:12px 4px;border-radius:6px;line-height:1.4}
+.bar div.main{background:var(--accent);color:#fff}
+.arrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 20px}
+.arrow .box{margin:0;flex:1;min-width:240px}
+.arrow .to{font-size:24px;color:var(--accent)}
+.todo li{margin:10px 0}
+footer{color:var(--sub);font-size:14px;padding-top:40px}
+@media(max-width:760px){body{font-size:16px}h1{font-size:32px}.lede{font-size:19px}.g3,.g2,.g4,.flow{grid-template-columns:1fr}table{font-size:15px;display:block;overflow-x:auto}.bar{grid-template-columns:1fr;text-align:left}}
+@media print{nav{display:none}body{background:#fff;font-size:12pt}section{break-inside:avoid-page;padding-top:28px}.box,.ep,.flow li,table{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="eyebrow">도쿄 특파원 · 전체 기획서</div>
+  <h1>역사는 바꿀 수 없다.<br>바뀌는 것은 내가 쓴 기사다.</h1>
+  <p class="lede">2012년 겨울 도쿄에 부임한 한국 신문사 특파원이 되어, 13년 동안 일본의 결정을 취재한다. 묻는 것은 하나다. “그때 왜 그랬어요?”</p>
+  <p class="meta">2026.12.2 · 팀 유메와 민승이 · 바탕 문서: 노션 「게임 설계서 (시즌 5)」 v1.12 · <a href="https://se-hyeon-jo.github.io/TokyoCorrespondent/">게임 사이트</a><br>
+  이 문서는 이미 정한 것을 바꾸지 않는다. 비어 있던 <b>이야기, 재미, 수업 활용</b>을 채우고 전체를 한 번에 볼 수 있게 묶었다.</p>
+  <p class="meta">표시 읽는 법 — <span class="tag">결정</span> 팀이 이미 정한 것 &nbsp; <span class="tag">제안</span> 설계서에 있고 팀 확인을 기다리는 것 &nbsp; <span class="tag n">새 제안</span> 이 문서에서 처음 내놓는 것</p>
+</header>
+
+<nav>
+  <a href="#s1">1 한눈에</a><a href="#s2">2 왜</a><a href="#s3">3 이야기</a><a href="#s4">4 진행</a><a href="#s5">5 기능</a><a href="#s6">6 재미</a><a href="#s7">7 배움</a><a href="#s8">8 사실 규칙</a><a href="#s9">9 수업에서</a><a href="#s10">10 만들기</a><a href="#s11">11 정할 것</a>
+</nav>
+
+<section id="s1">
+  <h2><span class="no">1</span>한눈에 보기</h2>
+  <p class="say">바쁘면 이 장만 읽어도 된다.</p>
+  <div class="grid g3">
+    <div class="box"><span class="num">무엇을</span><h4>일본 정치 취재 시뮬레이션</h4><p>서울의 한 일간지 도쿄 특파원이 된다. 자료를 찾고, 사람을 만나 묻고, 기사를 써 보낸다. 웹에서 바로 한다.</p></div>
+    <div class="box"><span class="num">왜</span><h4>결과는 뉴스로 봤다. 이유는 모른다.</h4><p>일본의 결정은 한국의 안보와 경제에 닿는다. 기자가 되면 그 이유를 직접 찾아야 한다.</p></div>
+    <div class="box"><span class="num">얼마나</span><h4>한 판 1시간, 에피소드 하나 15분</h4><p>2012년부터 지금까지를 네 에피소드로 나눴다. 하나만 골라서 해도 된다.</p></div>
+  </div>
+  <div class="box key"><p>끝까지 하면 두 가지가 남는다. 하나는 <b>일본의 결정이 나오는 네 자리</b>(총리 관저, 관청, 자민당, 국회)에 대한 감각이다. 다른 하나는 <b>확인된 사실과 소문을 가르는 습관</b>이다.</p></div>
+  <p class="small">친구에게 권한다면: “2019년에 반도체 소재가 왜 막혔는지, 네가 도쿄 특파원이 돼서 직접 캐 보는 게임이야.”</p>
+  <table>
+    <tr><th style="width:22%">구분</th><th>내용</th></tr>
+    <tr><td class="t">주인공</td><td>2012년 12월 도쿄 지국에 부임한 신참 특파원 <span class="tag">제안</span></td></tr>
+    <tr><td class="t">시대</td><td>2012년 12월(아베 재집권)부터 지금까지. 일본 총리가 바뀐 때를 경계로 네 에피소드 <span class="tag">결정</span></td></tr>
+    <tr><td class="t">하는 일</td><td>큰 사건 대여섯 개를 골라 며칠씩 취재한다. 고르지 않은 사건은 경쟁사가 쓴다 <span class="tag">결정</span></td></tr>
+    <tr><td class="t">끝</td><td>내가 쓴 기사들을 되짚는 엔딩 장면, 그리고 기자 결산 <span class="tag">결정</span></td></tr>
+    <tr><td class="t">지키는 선</td><td>대체 역사 없음. 실존 인물이 하지 않은 말 없음. 게임 안에 AI 없음. 정당·정치인 추천 없음 <span class="tag">결정</span></td></tr>
+  </table>
+</section>
+
+<section id="s2">
+  <h2><span class="no">2</span>왜 한국인이 일본 정치를 알아야 하나</h2>
+  <p class="say">이 게임이 있는 이유다. 모든 기능은 이 질문에 답해야 한다.</p>
+  <table>
+    <tr><th style="width:18%">닿는 곳</th><th style="width:40%">일본의 결정</th><th>게임에서 묻는 것</th></tr>
+    <tr><td class="t">안보</td><td>2022년 안보 3문서 개정, 반격 능력 보유</td><td>왜 반격 능력을 갖기로 했나</td></tr>
+    <tr><td class="t">경제·생활</td><td>2019년 반도체 소재 수출규제</td><td>왜 그 시점에 그 품목이었나</td></tr>
+    <tr><td class="t">역사 갈등</td><td>총리 담화, 야스쿠니 참배와 참배 보류</td><td>왜 사과했고, 왜 되풀이되나</td></tr>
+    <tr><td class="t">비슷한 고민</td><td>세습 정치, 한 정당의 장기 집권</td><td>왜 같은 집안과 같은 당이 계속 뽑히나</td></tr>
+  </table>
+  <p>이 표는 기획서에 있는 것이다 <span class="tag">결정</span>. 네 줄이 그대로 네 에피소드의 중심 질문이 된다.</p>
+  <div class="arrow">
+    <div class="box"><h4>지금 한국 독자</h4><p>“일본은 왜 저러나.” 일본을 하나의 덩어리로 본다. 결과만 안다.</p></div>
+    <div class="to">→</div>
+    <div class="box"><h4>게임을 끝낸 플레이어</h4><p>“일본 안의 누가, 어디서, 왜 그렇게 정했나.” 여러 목소리를 구분한다. 이유를 찾는 법을 안다.</p></div>
+  </div>
+  <p class="small">이 변화가 게임의 목표이고, 3장에서 주인공이 걷는 길과 같다.</p>
+  <h3>오프닝에 담을 내용 <span class="tag n">새 제안</span></h3>
+  <p>오프닝 화면은 이미 있다. 그 안에 담을 내용의 순서만 제안한다. 처음 30초 안에 질문이 나와야 건너뛰지 않는다.</p>
+  <ol>
+    <li>2019년 7월의 속보. 일본이 반도체 소재 세 품목의 수출 심사를 강화한다.</li>
+    <li>질문 한 줄. “이 결정은 누가, 어디서, 왜 내렸나.” 한국 뉴스에는 결과만 있었다.</li>
+    <li>뒤로 감는다. 2018년 한국 대법원 판결, 2015년 합의와 담화, 2013년 참배, 2012년 아베 재집권.</li>
+    <li>앞으로 감는다. 2022년 반격 능력, 2023년 관계 복원과 오염수 방류. 미국과 중국이 곁에 있다.</li>
+    <li>2012년 이후 총리 다섯 명. 한국인은 그 선거에 투표할 수 없다. 읽을 수만 있다.</li>
+    <li>“2012년 12월, 당신은 도쿄에 도착한다.”</li>
+  </ol>
+  <p class="small">일본이 정하고 한국이 당하기만 하는 이야기로 만들지 않는다. 한국의 결정이 일본에 닿은 장면과 국제 정세를 함께 넣는다.</p>
+</section>
+
+<section id="s3">
+  <h2><span class="no">3</span>이야기</h2>
+  <p class="say">지금까지 비어 있던 부분이다. 사건은 실제 그대로 두고, 그 사이를 걷는 기자의 13년을 이야기로 만든다. <span class="tag n">새 제안</span></p>
+
+  <h3>줄거리</h3>
+  <div class="box" id="synopsis">
+    <p>2012년 12월. 신참 특파원인 내가 도쿄 지국에 도착한다. 서울의 데스크가 보낸 첫 지시는 한 줄이다. “아베가 돌아왔다. 일본이 왜 다시 그를 골랐는지 써 보내.”</p>
+    <p>그 뒤 13년 동안 총리는 다섯 번 바뀐다. 나는 담화가 나오는 날, 판결이 보복으로 번지는 여름, 전직 총리가 쓰러진 날, 여당이 과반을 잃는 밤을 그 자리에서 쓴다. 처음 만난 비서는 정책비서가 되고, 과장은 국장이 된다. 내가 지킨 약속과 어긴 약속은 다음 사건에서 돌아온다.</p>
+    <p>마지막 새벽, 지국 창밖으로 국회의사당이 보인다. 13년 동안 내가 쓴 헤드라인이 날짜와 함께 지나간다.</p>
+  </div>
+
+  <h3>13년을 꿰는 물음 하나</h3>
+  <div class="box key"><p>“그래서, 누가 정한 거야?”<br>서울의 데스크가 13년 내내 묻는 말이다. 에피소드마다 결정이 나오는 자리의 문을 하나씩 연다.</p></div>
+  <div class="box"><h4>헤드라인의 주어가 늘어난다 <span class="tag n">새 제안</span></h4><p>기사 작성 화면에서 헤드라인의 주어를 고른다. 처음에는 ‘일본’ 하나만 쓸 수 있다. 취재해서 확인한 만큼 ‘총리 관저’, ‘경제산업성’, ‘자민당 파벌’, ‘유권자’ 같은 주어가 열린다. “일본은”이라고 쓰던 신참이 13년 뒤 “누가”라고 쓰게 된다. 플레이어가 배운 것이 화면에 그대로 보인다.</p></div>
+  <div class="grid g4" id="doors">
+    <div class="ep"><div class="when">EP1 · 2012.12–2015.12</div><div class="door">총리 관저</div><p class="q">총리의 말 한 줄은 어떻게 정해지나</p><ul><li>2013 신오쿠보 혐한 시위</li><li>2013 야스쿠니 참배</li><li>2015 안보법제</li><li>2015 전후 70년 담화</li><li>2015 위안부 합의</li></ul><p class="get">알게 되는 것: 총리와 관저의 힘, 각의 결정, 담화의 낱말이 갖는 무게</p></div>
+    <div class="ep"><div class="when">EP2 · 2016.1–2020.9</div><div class="door">관청과 법정</div><p class="q">판결은 어떻게 무역 조치로 번졌나</p><ul><li>2016 헤이트스피치 해소법</li><li>2018 징용 판결</li><li>2019 수출규제와 지소미아</li><li>2020 아베 사임</li></ul><p class="get">알게 되는 것: 관료 조직과 제도, 같은 일을 두 나라가 다르게 부르는 말</p></div>
+    <div class="ep"><div class="when">EP3 · 2020.9–2024.10</div><div class="door">자민당</div><p class="q">총리가 바뀌어도 왜 같은 당인가</p><ul><li>2022 아베 피격</li><li>2022 안보 3문서</li><li>2023 징용 해법, 수출규제 해제</li><li>2023 오염수 방류</li><li>2023–24 파벌 비자금, 세습</li></ul><p class="get">알게 되는 것: 총재 선거, 파벌, 정치자금, 세습</p></div>
+    <div class="ep"><div class="when">EP4 · 2024.10–지금</div><div class="door">국회와 유권자</div><p class="q">과반을 잃으면 무엇이 달라지나</p><ul><li>2024 총선, 여당 과반 실패</li><li>2025 다카이치 내각</li><li>야스쿠니 참배 보류</li><li>세습 정치</li></ul><p class="get">알게 되는 것: 의석선, 연립, 해산, 유권자가 정치를 바꾸는 방식</p></div>
+  </div>
+  <p class="small">에피소드의 기간과 사건은 설계서 4.2 그대로다 <span class="tag">결정</span>. ‘여는 문’과 중심 질문을 붙인 것이 새 제안이다. 네 문을 다 열면 일본 정치가 움직이는 전체 그림이 맞춰진다.</p>
+  <p class="small">EP4 사건 후보로 하나를 더 제안한다. 2026년 2월 총선이다. 2024년에 과반을 잃은 자민당이 1년 3개월 뒤 단독으로 3분의 2를 넘겼다(출처 DB 검수 전). 의석수가 정치를 어떻게 바꾸는지 두 번의 선거로 견줄 수 있다 <span class="tag n">새 제안</span></p>
+
+  <h3>사람들</h3>
+  <p>취재원은 모두 가상 인물이고 화면에 그렇게 표시한다 <span class="tag">결정</span>. 13년 동안 다시 나오고 자리가 바뀐다 <span class="tag">제안</span>. 지금 있는 3D 인물 네 명(비서, 교수, 과장, 기자)을 2012년 이후에 맞게 바꿔 그대로 쓴다.</p>
+  <table id="cast">
+    <tr><th style="width:17%">사람</th><th style="width:33%">13년 동안</th><th>이 사람을 통해 배우는 것</th></tr>
+    <tr><td class="t">의원 비서</td><td>자민당 의원 사무실의 비서. 말이 많고 들은 말을 부풀린다. 뒤로 가면 정책비서가 되어 말을 아낀다</td><td>지역구와 후원회가 대를 이어 넘어가는 방식, 파벌, 총재 선거의 표 계산</td></tr>
+    <tr><td class="t">관청 과장</td><td>입이 무겁다. 과장에서 국장으로 오른다. 약속을 지키면 결정적인 한마디를 준다</td><td>관료가 문서의 낱말을 고르는 방식. 관저와 관청의 관계</td></tr>
+    <tr><td class="t">헌법학 교수</td><td>사실이 아니라 해석을 준다. 안보법제와 안보 3문서 때마다 찾게 된다</td><td>헌법 9조와 그 해석. 해석은 확인된 사실이 아니라는 것</td></tr>
+    <tr><td class="t">일본 신문 기자</td><td>주는 만큼 준다. 내가 준 말을 먼저 쓸 수 있다. 현장 기자에서 데스크가 된다</td><td>기자클럽, 조간, 일본 언론이 정치를 다루는 방식</td></tr>
+    <tr><td class="t">서울의 데스크</td><td>전화와 메일로만 나온다. 늘 같은 것을 묻는다. “그래서, 누가 정한 거야?” 센 제목을 원할 때가 많고, 그 말이 맞을 때도 있다</td><td>결정한 곳을 매번 짚게 된다. 한국 언론이 일본을 다루는 틀</td></tr>
+    <tr><td class="t">경쟁사 특파원</td><td>내가 고르지 않은 사건을 쓴다. 때로는 먼저 쓴다</td><td>받아쓰기와 확인 취재의 차이</td></tr>
+    <tr><td class="t">신오쿠보의 시민</td><td>혐한 시위를 막아선 일본 시민. 2016년 해소법이 생길 때 다시 만난다</td><td>일본 안에 여러 목소리가 있다는 것. 시민 사회와 법의 한계</td></tr>
+    <tr><td class="t">후배 특파원</td><td>EP4에 온다. 이제 내가 그의 기사를 내보낼지 붙잡을지 정한다</td><td>13년 전 내가 받던 압박을 이제 내가 준다</td></tr>
+  </table>
+  <p class="small">이름, 소속, 세부 경력은 가상 인물 DB에서 정하고, 실존 인물과 겹치지 않는지 확인한다. 얼굴은 모티프 인물을 닮게 만들지 않는다 <span class="tag">제안</span>. 가상 인물에게 실제 선거의 당선이나 지어낸 비위를 붙이지 않는다. 선거구와 파벌 이름도 붙이지 않는다. 직함은 ‘경제산업성 통상 분야 관료’처럼 넓게 쓴다.</p>
+
+  <h3>기자가 흔들리는 네 갈림길</h3>
+  <p>정답이 있는 선택이 아니다. 어느 쪽을 골라도 얻는 것과 잃는 것이 있다.</p>
+  <div class="grid g2" id="forks">
+    <div class="box"><h4>빨리 쓸까, 확실히 쓸까</h4><p>경쟁사보다 먼저 쓰면 특종이다. 확인이 덜 됐으면 정정보도가 따라온다.</p></div>
+    <div class="box"><h4>세게 쓸까, 정확히 쓸까</h4><p>자극적인 제목은 많이 읽힌다. 근거가 받쳐 주지 못하면 신뢰가 깎인다.</p></div>
+    <div class="box"><h4>가까이 갈까, 거리를 둘까</h4><p>취재원과 가까워지면 더 듣는다. 약속과 거래가 쌓이고, 쓰지 못하는 말이 생긴다.</p></div>
+    <div class="box"><h4>누구의 말로 부를까</h4><p>수출규제인가 수출관리인가. 고른 낱말이 기사의 시각이 된다.</p></div>
+  </div>
+
+  <p class="small">데스크가 원하는 센 제목이 늘 틀린 것은 아니다. 어느 한 가지 답이 매번 이기지 않게 만든다.</p>
+
+  <h3>기자 유형 여섯 가지 <span class="tag n">새 제안</span></h3>
+  <p>결산에 나오는 “당신은 ○○형 기자”의 안이다. 순위가 아니라 방식이고, 유형마다 그림자가 있다.</p>
+  <table>
+    <tr><th style="width:17%">유형</th><th style="width:45%">쌓이는 선택</th><th>그림자</th></tr>
+    <tr><td class="t">현장형</td><td>현장 취재, 시민 취재원</td><td>관저 안을 모른다</td></tr>
+    <tr><td class="t">원문형</td><td>자료실, 문서 대조, 원문 근거</td><td>늘 한발 늦다</td></tr>
+    <tr><td class="t">안쪽형</td><td>약속을 지킴, 익명 인용</td><td>취재원의 말투를 닮는다</td></tr>
+    <tr><td class="t">속보형</td><td>마감보다 먼저 송고</td><td>특종도 정정도 많다</td></tr>
+    <tr><td class="t">해설형</td><td>후속 기사, 국제 정세 근거</td><td>1면에 못 간다</td></tr>
+    <tr><td class="t">독자형</td><td>데스크의 제목, 한국에서 쓰는 낱말</td><td>일본 쪽 문이 닫힌다</td></tr>
+  </table>
+
+  <h3>끝</h3>
+  <ul>
+    <li>엔딩 장면: 새벽 지국 창밖의 국회의사당. 내가 쓴 큰 기사의 헤드라인이 날짜와 함께 지나간다. 마지막에 바이라인 ‘도쿄=본지 특파원’ <span class="tag">결정</span></li>
+    <li>기자 결산: 기자 유형, 큰 기사의 결과, 기사 속 시각 네 축, 일본 정치인들과의 거리. 추천이 아니라 비교다 <span class="tag">결정</span></li>
+    <li>엔딩은 하나지만 지나가는 헤드라인과 결산은 사람마다 다르다. 같은 13년을 다르게 쓴 기록이 남는다.</li>
+    <li>결산의 ‘남은 취재원 관계’에 두 가지를 함께 적는다. 13년 뒤에도 연락이 닿는 사람, 그리고 가까워서 쓰지 못한 기사. 끝에는 가지 않은 길 세 개를 흐리게 보여 준다 <span class="tag n">새 제안</span></li>
+  </ul>
+</section>
+
+<section id="s4">
+  <h2><span class="no">4</span>진행 방식</h2>
+  <p class="say">세 겹으로 되어 있다. 한 판 안에 에피소드가, 에피소드 안에 큰 사건이 있다.</p>
+  <div class="nest"><b>한 판</b><span>1시간 안팎 · 네 에피소드를 이어서 · 끝에 엔딩과 기자 결산</span>
+    <div class="nest"><b>에피소드</b><span>15분 안팎 · 하나만 골라서도 한다 · 끝에 에피소드 결산</span>
+      <div class="nest"><b>큰 사건</b><span>10분 안팎 · 게임 속 날짜로 사나흘 · 끝에 파장과 ‘실제로는’</span></div>
+    </div>
+  </div>
+
+  <h3>에피소드 하나, 15분</h3>
+  <div class="bar"><div>브리핑<br>1분</div><div>책상 일<br>2분</div><div class="main">큰 사건 하나를 직접 취재<br>9–10분</div><div>특별한 날<br>2분</div><div>결산<br>1분</div></div>
+  <ul>
+    <li><b>브리핑</b>: 그 시기의 세계, 일본 안, 한국을 세 칸으로 짧게 본다 <span class="tag">제안</span></li>
+    <li><b>책상 일</b>: 조간을 읽고, 작은 사건을 짧은 기사로 쓰거나 넘긴다</li>
+    <li><b>큰 사건</b>: 아래 여덟 단계</li>
+    <li><b>특별한 날</b>: 선거의 밤이나 총재 선거처럼 그 에피소드에 한 번 오는 날 <span class="tag">제안</span></li>
+    <li><b>결산</b>: 그 시기에 지나간 일과 내가 한 일을 나란히 본다</li>
+  </ul>
+  <p>시간은 달력으로 흐른다. ‘계속’을 누르면 일이 생기는 날에 멈춘다 <span class="tag">결정</span>. 큰 사건 사이의 몇 주, 몇 달은 뉴스로 지나간다. 에피소드가 끝날 때마다 저장되어, 1시간을 한 번에 앉아 있지 않아도 이어서 할 수 있다 <span class="tag">제안</span>.</p>
+  <div class="box"><h4>시간 계산에서 고칠 곳 <span class="tag n">새 제안</span></h4><p>10분짜리 큰 사건을 여섯 개 하면 그것만 60분이다. 브리핑과 결산이 들어갈 자리가 없다. 그래서 10분짜리 정식 취재는 에피소드마다 하나로 하고, 두 번째 사건은 6분짜리 단축형(인터뷰 한 번, 사건 보드, 기사)으로 한다.</p></div>
+
+  <h3>첫 5분 <span class="tag n">새 제안</span></h3>
+  <p>설명 화면 없이 하면서 배운다. 안내는 데스크의 메일 한 줄이 전부다.</p>
+  <ol>
+    <li>지국 책상. 받은편지함에 메일 한 통. “부임 첫날. 2012년 12월 총선 결과를 짧게. 오늘 마감.”</li>
+    <li>자료실에서 원문 하나를 찾는다. 처음으로 ‘확인’이 찍힌다.</li>
+    <li>헤드라인과 근거 둘을 골라 송고한다. 여기까지 90초다.</li>
+    <li>경쟁사의 헤드라인이 내 것 옆에 뜬다. 먼저 썼는지 늦었는지 바로 안다.</li>
+    <li>‘계속’을 누른다. 달력이 멈추고 첫 큰 사건을 고른다.</li>
+  </ol>
+
+  <h3>큰 사건 하나, 여덟 단계</h3>
+  <ol class="flow">
+    <li><b>지시</b>받은편지함에 데스크의 지시가 온다. 마감일이 있다.</li>
+    <li><b>취재 계획</b>누구를 만나고 무엇을 찾을지 날마다 정한다.</li>
+    <li><b>만남</b>3D 인터뷰. 공감, 떠보기, 압박, 근거 제시로 묻는다. 몰아붙이면 자리를 뜬다.</li>
+    <li><b>현장</b>일부 사건은 1인칭으로 현장에 나간다. 예: 2013년 신오쿠보.</li>
+    <li><b>사건 보드</b>들은 말과 자료를 맞춘다. 사실, 입장, 해석, 소문을 가른다.</li>
+    <li><b>기사 작성</b>헤드라인, 근거 네 개, 논조, 익명 처리, 낱말을 고른다.</li>
+    <li><b>파장</b>1시간, 1일, 7일 뒤의 반응을 본다. 왜 그런 결과인지 공개한다.</li>
+    <li><b>실제로는</b>당시 실제 보도 세 건과 출처, 나중에 알려진 사실을 본다.</li>
+  </ol>
+  <p class="small">이 흐름은 1965년 프로토타입을 따른 것이다 <span class="tag">결정</span>. 파장은 게임 속 가상이고 화면에 그렇게 표시한다.</p>
+
+  <h3>사건마다 새 일이 하나씩 열린다</h3>
+  <p>같은 일을 여섯 번 되풀이하면 지루하다. 큰 사건마다 처음 해 보는 일이 하나씩 나오게 한다 <span class="tag">제안</span>. 아래 순서는 새로 짠 것이다 <span class="tag n">새 제안</span></p>
+  <table id="unlock">
+    <tr><th style="width:9%">순서</th><th style="width:30%">큰 사건</th><th style="width:25%">처음 열리는 일</th><th>거기서 배우는 것</th></tr>
+    <tr><td class="t">EP1 ①</td><td>2013 신오쿠보 혐한 시위</td><td>현장 취재와 사진</td><td>본 것과 들은 것을 가르기. 헤이트스피치라는 문제</td></tr>
+    <tr><td class="t">EP1 ②</td><td>2015 전후 70년 담화</td><td>3D 인터뷰, 원문 대조</td><td>담화의 낱말. 각의 결정. 총리 관저</td></tr>
+    <tr><td class="t">EP2 ①</td><td>2018 징용 판결 → 2019 수출규제</td><td>자료실 낱말 검색, 조간 읽기</td><td>수출규제와 수출관리. 일본 신문마다 다른 1면</td></tr>
+    <tr><td class="t">EP2 ②</td><td>2019 지소미아, 2020 아베 사임</td><td>금요일 회견에서 질문 하나</td><td>관방장관, 기자클럽. 공식 답변의 모양</td></tr>
+    <tr><td class="t">EP3</td><td>2023–24 파벌 비자금</td><td>문서 대조, 총재 선거</td><td>정치자금 수지보고서, 파벌, 결선 투표</td></tr>
+    <tr><td class="t">EP4</td><td>2024 총선, 여당 과반 실패</td><td>선거의 밤</td><td>의석선 233, 261, 310. 연립과 소수 여당</td></tr>
+  </table>
+
+  <h3>고르지 않은 사건</h3>
+  <p>한 판에서 직접 취재하는 큰 사건은 대여섯 개다. 나머지는 그대로 일어나 뉴스로 지나가고, 경쟁사가 기사를 쓴다 <span class="tag">결정</span>. 다음 판에는 다른 사건을 고를 수 있다. 다시 할 이유가 여기서 나온다.</p>
+</section>
+
+<section id="s5">
+  <h2><span class="no">5</span>게임 안의 기능</h2>
+  <p class="say">기능마다 두 가지를 적었다. 플레이어가 하는 일, 그리고 거기서 배우는 일본 정치.</p>
+
+  <h3>책상에서 <span class="small">— 지국 컴퓨터의 업무 프로그램처럼 생긴 창 화면</span></h3>
+  <table>
+    <tr><th style="width:20%">기능</th><th style="width:40%">하는 일</th><th>배우는 것</th></tr>
+    <tr><td class="t">받은편지함 <span class="tag">결정</span></td><td>데스크의 지시, 취재원의 메일, 뉴스가 들어온다. 무엇을 쫓을지 고른다</td><td>그 시기에 무슨 일이 어떤 순서로 있었나</td></tr>
+    <tr><td class="t">조간 <span class="tag">제안</span></td><td>일본 신문들의 1면을 나란히 보고 서울에 보낼 각도를 고른다</td><td>같은 사건을 일본 신문들이 다르게 다룬다</td></tr>
+    <tr><td class="t">오늘의 취재 <span class="tag">결정</span></td><td>누구를 만나고 무엇을 찾을지 정한다. 낮과 밤 두 칸 <span class="tag">제안</span></td><td>어느 일을 어느 기관이 맡나(관저, 외무성, 경제산업성, 당)</td></tr>
+    <tr><td class="t">취재원 <span class="tag">결정</span></td><td>사람마다 관계와 약속이 남는다. 덜 아는 사람은 정보가 흐릿하다</td><td>관료, 비서, 의원, 기자가 각각 어떤 자리인가</td></tr>
+    <tr><td class="t">자료실 <span class="tag">결정</span></td><td>낱말로 원문을 찾는다. 결과는 다섯 건까지 <span class="tag">제안</span></td><td>‘수출규제’로는 한국 자료만 나온다. 일본 정부 문서는 ‘수출관리’로 찾아야 한다</td></tr>
+    <tr><td class="t">사건 보드 <span class="tag">결정</span></td><td>들은 말과 자료를 원문과 맞춰 본다. 확인한 것을 결정 경로 한 줄(꺼낸 곳, 조율한 곳, 확정한 형식, 뒤따른 반응)에 놓는다 <span class="tag n">새 제안</span></td><td>사실, 입장, 해석, 소문의 차이. 결정이 법률, 각의 결정, 총재의 판단 가운데 어떤 모양으로 나왔나</td></tr>
+    <tr><td class="t">달력 <span class="tag">결정</span></td><td>‘계속’으로 시간을 흘린다. 지나간 일과 놓친 일이 표시된다</td><td>총리 교체와 선거가 이어지는 순서</td></tr>
+    <tr><td class="t">기사 작성 <span class="tag">결정</span></td><td>헤드라인과 그 주어, 근거, 논조, 익명 처리, 낱말을 고른다</td><td>결정한 곳이 ‘일본’이 아니라 관저, 관청, 당, 유권자 가운데 어디인가. 낱말 하나가 입장이 된다</td></tr>
+    <tr><td class="t">낱말 옆 풀이 <span class="tag">제안</span></td><td>처음 나오는 말 옆에 한두 문장과 ‘한국으로 치면’ 한 줄이 뜬다</td><td>관방장관, 각의 결정, 파벌 같은 말의 뜻. 따로 떨어진 사전 화면은 없다</td></tr>
+  </table>
+
+  <h3>밖에서 <span class="small">— 사람을 만나러 나가면 3D 장면이 된다</span></h3>
+  <table>
+    <tr><th style="width:20%">기능</th><th style="width:40%">하는 일</th><th>배우는 것</th></tr>
+    <tr><td class="t">인터뷰 <span class="tag">결정</span></td><td>태도를 골라 묻는다. 상대의 인내, 긴장, 신뢰가 움직인다. 누구에게 들었는지 캐묻는다</td><td>결정의 안쪽 사정. 말한 사람과 최초 출처를 가르는 법</td></tr>
+    <tr><td class="t">현장 <span class="tag">결정</span></td><td>1인칭으로 둘러보고 사진을 찍는다. 돌발 상황에 대응한다</td><td>뉴스의 한 줄이 실제로는 어떤 장면이었나</td></tr>
+    <tr><td class="t">전화와 메시지 <span class="tag">제안</span></td><td>글로만 하는 짧은 접촉. 두 번째 출처를 확인한다</td><td>확인에는 서로 다른 출처가 둘 필요하다</td></tr>
+    <tr><td class="t">돌발 상황 <span class="tag">결정</span></td><td>경쟁사 기자가 끼어든다. 데스크가 전화한다. 정보 거래를 제안받는다</td><td>취재가 계획대로 가지 않는다는 것</td></tr>
+  </table>
+
+  <h3>특별한 날 <span class="small">— 에피소드마다 한 번</span></h3>
+  <table>
+    <tr><th style="width:20%">기능</th><th style="width:40%">하는 일</th><th>배우는 것</th></tr>
+    <tr><td class="t">금요일 회견 <span class="tag">제안</span></td><td>그날 회견에서 실제로 나온 질문 가운데 하나를 고른다. 답도 실제 기록만 나온다</td><td>기자클럽 밖의 기자가 설 수 있는 자리. 공식 답변이 생긴 모양</td></tr>
+    <tr><td class="t">선거의 밤 <span class="tag">제안</span></td><td>개표가 들어오는 동안 언제 무엇을 확정으로 쓸지 정한다. 결과는 바꿀 수 없다</td><td>과반 233, 절대안정다수 261, 3분의 2인 310석이 각각 뜻하는 것</td></tr>
+    <tr><td class="t">총재 선거 <span class="tag">제안</span></td><td>1차 투표와 결선을 지켜보며 쓴다</td><td>총리가 국민 투표가 아니라 당 안에서 정해진다는 것</td></tr>
+    <tr><td class="t">문서 대조 <span class="tag">제안</span></td><td>공개된 실제 정치자금 수지보고서에서 준 쪽과 받은 쪽을 맞춘다</td><td>정치자금이 공개되는 방식과 빠지는 틈</td></tr>
+  </table>
+
+  <h3>되짚기 <span class="small">— 배움이 굳는 곳</span></h3>
+  <table>
+    <tr><th style="width:20%">기능</th><th style="width:40%">하는 일</th><th>배우는 것</th></tr>
+    <tr><td class="t">파장 <span class="tag">결정</span></td><td>기사가 나간 뒤의 반응과 결과 유형을 본다. 이유가 공개된다</td><td>근거와 낱말이 결과를 어떻게 바꿨나</td></tr>
+    <tr><td class="t">실제로는 <span class="tag">결정</span></td><td>당시 실제 한국 보도를 보수 하나, 진보 하나, 중립 하나로 함께 본다. 출처 링크가 붙는다</td><td>실제로 무슨 일이 있었고, 한국 언론이 어떻게 갈려서 썼나</td></tr>
+    <tr><td class="t">에피소드 결산 <span class="tag">제안</span></td><td>그 시기의 일 전체와 내 취재를 나란히 본다</td><td>내가 놓친 사건까지 포함한 그 시기의 흐름</td></tr>
+    <tr><td class="t">기자 결산 <span class="tag">결정</span></td><td>기자 유형, 기사 속 시각 네 축, 정치인들과의 거리를 본다</td><td>안보, 헌법, 사회 제도, 역사 문제에서 일본 정치인들이 서 있는 자리</td></tr>
+  </table>
+
+  <h3>수치는 네 가지만 기억하면 된다</h3>
+  <ul>
+    <li><b>체력</b>: 하루에 할 수 있는 일의 양. 무리하면 다음 날이 줄어든다.</li>
+    <li><b>데스크 신뢰</b>: 마감을 지키고 좋은 기사를 내면 오른다. 낮으면 사건을 고를 자유가 줄어든다.</li>
+    <li><b>취재원 관계</b>: 사람마다 따로 쌓인다. 단계가 오르면 할 수 있는 일이 열린다. 약속을 어기면 내려간다.</li>
+    <li><b>경쟁사 진척</b>: 내가 늦으면 경쟁사가 먼저 쓴다.</li>
+  </ul>
+  <p class="small">점수가 어떻게 바뀔지는 고르기 전에 보여 주지 않는다. 결과가 나온 뒤에 이유를 공개한다 <span class="tag">제안</span></p>
+  <p class="small">취재원 관계는 약속을 지켰는지와 정확히 인용했는지로만 움직인다. 취재원이 좋아하는 낱말을 썼다고 오르지 않는다. 그렇게 하면 받아쓰기를 가르치게 된다 <span class="tag n">새 제안</span></p>
+</section>
+
+<section id="s6">
+  <h2><span class="no">6</span>왜 재미있나</h2>
+  <p class="say">공부라서 하는 게임이 아니라, 하다 보니 알게 되는 게임이어야 한다.</p>
+  <div class="grid g2" id="fun">
+    <div class="box"><span class="num">1</span><h4>마감이 있다</h4><p>날짜가 줄어든다. 한 번 더 캐물을지, 지금 쓸지 정해야 한다.</p></div>
+    <div class="box"><span class="num">2</span><h4>경쟁자가 있다</h4><p>내가 쓰지 않으면 경쟁사가 쓴다. 먼저 쓰이면 내 기사는 한발 늦은 기사가 된다.</p></div>
+    <div class="box"><span class="num">3</span><h4>사람이 숨긴다</h4><p>취재원은 누구에게 들었는지를 숨기거나 둘러댄다. 몸짓으로 눈치채고 캐물어야 한다.</p></div>
+    <div class="box"><span class="num">4</span><h4>틀려도 이야기가 된다</h4><p>오보를 내면 정정보도가 나가고 그 기록이 끝까지 남는다. 벌점이 아니라 내 기자 인생의 한 줄이 된다.</p></div>
+    <div class="box"><span class="num">5</span><h4>진짜와 견준다</h4><p>기사를 낸 뒤 그날의 실제 신문을 본다. 내가 쓴 것과 진짜 기자들이 쓴 것을 나란히 놓는다.</p></div>
+    <div class="box"><span class="num">6</span><h4>13년이 이어진다</h4><p>3년 전에 지킨 약속이 오늘 전화 한 통으로 돌아온다. 말 많던 비서가 자리가 오르자 말을 아낀다.</p></div>
+    <div class="box"><span class="num">7</span><h4>매번 새 일이 나온다</h4><p>사건마다 처음 해 보는 일이 하나씩 열린다. 끝까지 같은 반복이 없다.</p></div>
+    <div class="box"><span class="num">8</span><h4>내 결과를 보여 주고 싶다</h4><p>기자 유형과 내가 쓴 헤드라인은 사람마다 다르다. 친구와 비교할 거리가 된다.</p></div>
+  </div>
+  <h3>꺼 버릴 만한 곳과 막는 법</h3>
+  <p>일본 정치에 관심이 없는 20대의 눈으로 다시 봤다.</p>
+  <table>
+    <tr><th style="width:22%">어디서</th><th>막는 법</th></tr>
+    <tr><td class="t">오프닝</td><td>처음 30초 안에 질문을 던진다. 건너뛰어도 데스크의 첫 메일이 같은 질문을 한다</td></tr>
+    <tr><td class="t">첫 3분</td><td>90초 만에 첫 기사를 보낸다. 바로 경쟁사 헤드라인과 나란히 놓인다</td></tr>
+    <tr><td class="t">첫 인터뷰</td><td>EP1에는 얼굴을 셋만 낸다. 수치는 인내 하나만 보이고 나머지는 두 번째 사건부터 보인다</td></tr>
+    <tr><td class="t">첫 ‘실제로는’</td><td>실제 헤드라인 세 줄만 먼저 보여 준다. 내 헤드라인과 다른 낱말에 밑줄을 친다. 본문은 눌러야 열린다</td></tr>
+    <tr><td class="t">세 번째 사건</td><td>사건마다 손이 하는 일이 다르다. 문장 대조, 낱말 검색, 문서 대조, 선거의 밤</td></tr>
+    <tr><td class="t">결산</td><td>가지 않은 길 세 개를 남긴다. 에피소드마다 저장되어 이어서 한다</td></tr>
+  </table>
+
+  <h3>이 게임만 가진 자리</h3>
+  <p>기자가 나오는 게임은 거의 모두 편집자 자리에 앉힌다. 조사한 범위에서는 외국 특파원이 되어 실제 최근 정치를 취재하는 게임, 살아 있는 정치인의 기록된 발언만 쓰는 게임, 선거의 밤을 기자 쪽에서 겪는 게임을 찾지 못했다. 이 자리가 비어 있다.</p>
+  <h3>재미를 죽여서 하지 않는 것</h3>
+  <ul>
+    <li>퀴즈와 따로 떨어진 백과사전. 흐름을 끊는다 <span class="tag">결정</span></li>
+    <li>고르기 전에 점수를 보여 주는 것. 점수에 맞춰 쓰게 된다</li>
+    <li>한 종류의 기사가 늘 이기는 점수. 기자 유형은 우열이 아니라 방식이다</li>
+    <li>양쪽을 다 실으면 무조건 올라가는 균형 점수. 가짜 균형을 가르친다</li>
+    <li>신문 편집, 방송, 사진 미니게임. 일본 정치와 상관이 없다</li>
+  </ul>
+</section>
+
+<section id="s7">
+  <h2><span class="no">7</span>무엇을 배우나</h2>
+  <p class="say">플레이어는 게임이 직접 쓰게 만든 것만 배운다. 그래서 배울 것마다 그것을 쓰는 일을 붙였다.</p>
+  <table id="learn">
+    <tr><th style="width:28%">배울 것</th><th style="width:38%">게임에서 그것을 쓰는 일</th><th>기록으로 남는 것</th></tr>
+    <tr><td class="t">총리는 어떻게 바뀌나</td><td>총재 선거의 날. 1차 투표와 결선을 보며 쓴다</td><td>무엇을 언제 확정으로 썼나</td></tr>
+    <tr><td class="t">의석수는 왜 중요한가</td><td>선거의 밤. 233, 261, 310석 선을 넘는지 본다</td><td>확정 기사를 낸 시점과 정확도</td></tr>
+    <tr><td class="t">결정은 어디서 나오나</td><td>헤드라인의 주어 고르기, 사건 보드의 결정 경로</td><td>내 헤드라인의 주어. ‘일본’이 줄고 다른 이름이 늘어난다</td></tr>
+    <tr><td class="t">헌법 9조와 안보 전환</td><td>2015 안보법제와 2022 안보 3문서의 원문을 찾아 근거로 쓴다</td><td>기사에 인용한 원문</td></tr>
+    <tr><td class="t">역사 인식과 담화</td><td>담화 문장을 앞선 담화들과 맞춰 본다</td><td>사건 보드에서 맞춘 문장</td></tr>
+    <tr><td class="t">같은 일, 다른 이름</td><td>자료실 검색과 기사의 낱말 고르기. 수출규제와 수출관리, 오염수와 처리수</td><td>고른 낱말과 그 낱말을 쓰는 쪽</td></tr>
+    <tr><td class="t">돈과 세습</td><td>공개된 정치자금 보고서 대조. 비서에게 듣는 지역구 승계</td><td>맞춰 낸 항목</td></tr>
+    <tr><td class="t">사실과 소문</td><td>모든 사건의 사건 보드와 교차 확인</td><td>확인하고 쓴 근거의 비율, 정정보도 횟수</td></tr>
+  </table>
+  <h3>한 번이 아니라 여러 번</h3>
+  <p>조사한 연구에서는 한 번 하고 끝나는 게임은 보통 수업보다 나을 것이 거의 없었고, 여러 번 할 때 차이가 났다. 플레이 뒤에 되짚는 시간도 게임만큼 중요했다. 그래서 두 가지를 설계에 넣었다.</p>
+  <ul>
+    <li>에피소드를 15분 단위로 끊어 여러 번 하기 쉽게 했다. 고르지 않은 사건이 다음 판의 이유가 된다.</li>
+    <li>사건이 끝날 때마다 ‘실제로는’, 에피소드가 끝날 때마다 결산으로 되짚는다. 퀴즈는 없다.</li>
+  </ul>
+</section>
+
+<section id="s8">
+  <h2><span class="no">8</span>사실을 다루는 규칙</h2>
+  <p class="say">교수님이 가장 먼저 짚은 것이 객관성이다. 규칙은 이미 정해져 있고, 게임 규칙 자체가 그것을 가르친다.</p>
+  <div class="grid g4">
+    <div class="box"><h4>사실</h4><p class="small">언제, 누가, 무엇을 했나</p></div>
+    <div class="box"><h4>입장</h4><p class="small">누가 그것을 어떻게 설명하나</p></div>
+    <div class="box"><h4>해석</h4><p class="small">왜 그랬고 어떻게 평가하나. 누구의 해석인지 붙인다</p></div>
+    <div class="box"><h4>소문</h4><p class="small">최초 출처를 모르는 말. 실제로 돌았던 것만 쓴다</p></div>
+  </div>
+  <ul>
+    <li><b>확인</b>: 원문은 찾으면 바로 확인된다. 사람에게 들은 말은 최초 출처가 서로 다른 두 곳에서 들어야 확인된다. 소문은 몇 번을 들어도 확인되지 않는다.</li>
+    <li><b>균형</b>: 입장과 해석에만 적용한다. 원문으로 확인된 사실을 ‘양측 주장’으로 반반 다루면 오히려 신뢰가 깎인다.</li>
+    <li><b>실존 인물</b>: 실제로 한 말만 인용한다. 닮은 3D 얼굴을 만들지 않는다.</li>
+    <li><b>가상 인물</b>: 화면에 가상이라고 표시한다. 전하는 내용은 실제 사실, 입장, 소문, 해석이어야 한다.</li>
+    <li><b>자료</b>: 노션 출처 DB에 연결되고 작성자가 아닌 팀원이 검수한 것만 쓴다. 등급은 A 원문부터 F 참고까지, 자료의 종류로만 매긴다.</li>
+    <li><b>한국 언론</b>: ‘실제로는’ 화면에 보수 하나, 진보 하나, 중립 하나를 늘 함께 보여 준다.</li>
+    <li><b>혐오 표현</b>: 화면에 그대로 옮기지 않는다. 누가 무엇을 외쳤는지만 적는다.</li>
+  </ul>
+  <p class="small">이 장은 모두 <span class="tag">결정</span> 또는 설계서 6장의 내용이다.</p>
+</section>
+
+<section id="s9">
+  <h2><span class="no">9</span>수업에서 쓰는 사이트</h2>
+  <p class="say">교수님 피드백의 네 번째가 “실질적인 이용으로 이어질 수 있는가”였다. 로그인과 퀴즈 없이 수업에 바로 쓸 수 있게 한다. <span class="tag n">새 제안</span></p>
+  <table id="class">
+    <tr><th style="width:26%">기능</th><th style="width:40%">어떻게</th><th>수업에서의 쓸모</th></tr>
+    <tr><td class="t">15분 에피소드</td><td>에피소드 하나가 15분에 끝난다 <span class="tag">결정</span></td><td>플레이 15분, 되짚기 10분, 토론 20분. 50분 수업 한 번에 들어간다</td></tr>
+    <tr><td class="t">사건 바로가기 주소</td><td>주소 하나로 특정 에피소드나 사건에서 바로 시작한다</td><td>그 주 강의 주제에 맞는 사건만 과제로 낼 수 있다</td></tr>
+    <tr><td class="t">출처 따라가기</td><td>‘실제로는’의 모든 사실에 출처 링크와 등급이 붙는다 <span class="tag">결정</span></td><td>학생이 리포트 참고문헌을 여기서부터 찾기 시작한다</td></tr>
+    <tr><td class="t">결산 인쇄</td><td>에피소드 결산과 기자 결산을 한 장으로 인쇄하거나 PDF로 저장한다</td><td>과제 제출물이 된다. 학생마다 기록이 다르다</td></tr>
+    <tr><td class="t">토론 질문 하나</td><td>에피소드 결산 끝에 정답이 없는 질문을 하나 둔다</td><td>플레이 직후 토론의 출발점이 된다</td></tr>
+    <tr><td class="t">자료 기준 공개</td><td>시대 구분, 사건 선정, 자료 등급의 기준을 사이트에서 볼 수 있다</td><td>자료를 믿고 쓸 수 있는지 교수가 직접 확인한다</td></tr>
+    <tr><td class="t">수업 안내 한 장</td><td>사이트 맨 아래의 링크. 에피소드별로 배우는 것, 걸리는 시간, 사건을 고른 기준, 출처 목록</td><td>강의 계획에 그대로 옮겨 쓴다</td></tr>
+  </table>
+  <p class="small">게임 흐름 안에 새 화면을 늘리지 않는다. 바로가기는 주소 규칙, 인쇄는 인쇄용 스타일, 토론 질문은 에피소드 결산 안의 한 줄이다. 결산을 남에게 보여 줄 때 정치인과의 거리는 뺀다. 추천으로 읽힐 수 있다.</p>
+
+  <h3>교수님께 보여 드릴 15분</h3>
+  <table>
+    <tr><th style="width:12%">시각</th><th style="width:40%">누르는 것</th><th>보여 드리는 것</th></tr>
+    <tr><td class="t">0분</td><td>오프닝 30초, EP1 고르기, 브리핑 세 칸</td><td>왜 필요한가. 국제 정세 속의 일본</td></tr>
+    <tr><td class="t">2분</td><td>데스크 메일, ‘계속’, 신오쿠보 고르기</td><td>사건을 고른 기준</td></tr>
+    <tr><td class="t">3분</td><td>1인칭 현장, 이어서 3D 인터뷰</td><td>“누구에게 들었습니까”를 캐묻는 취재</td></tr>
+    <tr><td class="t">7분</td><td>사건 보드</td><td>뿌리가 같은 두 말은 확인되지 않고, 원문은 바로 확인된다</td></tr>
+    <tr><td class="t">9분</td><td>기사 작성, 파장</td><td>헤드라인을 교수님이 직접 고른다. 결과와 그 이유</td></tr>
+    <tr><td class="t">12분</td><td>실제로는, 결산</td><td>실제 보도 세 건의 링크를 직접 눌러 본다. 총점이 없다</td></tr>
+    <tr><td class="t">14분</td><td>사건 바로가기 주소, 수업 안내 한 장</td><td>수업에 바로 쓸 수 있다</td></tr>
+  </table>
+</section>
+
+<section id="s10">
+  <h2><span class="no">10</span>만드는 순서와 평가</h2>
+  <p class="say">에피소드 1 하나를 처음부터 끝까지 되게 만드는 것이 먼저다.</p>
+  <h3>지금 있는 것</h3>
+  <ul>
+    <li>Unity: 3D 인터뷰(취재원 네 명, 질문 태도와 확인 규칙, 시험 코드 포함), 2013년 신오쿠보 1인칭 현장</li>
+    <li>웹: 1965년 프로토타입(받은편지함, 취재 계획, 취재원, 사실 보드, 기사, 파장)</li>
+    <li>화면 시안: 오프닝부터 기자 결산까지 스무 장 남짓 (Figma)</li>
+    <li>자료: 노션 출처, 인물, 사건, 국제정세 DB와 편찬 기준</li>
+  </ul>
+  <h3>순서</h3>
+  <ol class="flow" id="road">
+    <li><b>자료 내보내기</b>노션 DB에서 검수 끝난 것만 게임 데이터로 뽑는 도구</li>
+    <li><b>웹 책상</b>받은편지함, 달력과 ‘계속’, 오늘의 취재, 사건 보드</li>
+    <li><b>첫 인터뷰</b>2015년 전후 70년 담화. 웹과 Unity를 잇는다</li>
+    <li><b>기사에서 실제로는까지</b>기사 작성, 파장, 실제로는</li>
+    <li><b>EP1 완주</b>신오쿠보 현장을 넣고 에피소드 결산까지</li>
+    <li><b>밖의 다섯 명</b>팀 밖 5명이 끝까지 해 보고 고친다</li>
+    <li><b>EP2부터</b>같은 틀에 자료를 넣어 늘린다</li>
+    <li><b>엔딩과 기자 결산</b>네 에피소드를 잇는다</li>
+  </ol>
+  <ul>
+    <li>둘째 단계가 끝나면 3D 없이 글만으로 처음부터 끝까지 돈다. 그날부터 언제든 시연할 수 있다.</li>
+    <li>3D가 열리지 않을 때는 사진과 글로 대신하는 길을 남겨 둔다. 시연용 녹화본도 준비한다.</li>
+    <li>자료 검수는 EP1의 사건부터 끝낸다. 나머지 사건은 한 줄 뉴스와 출처 링크로 먼저 둔다.</li>
+    <li>기능을 더 넣지 않는 날을 정한다. 그 뒤에는 자료만 늘린다.</li>
+  </ul>
+  <h3>평가 계획</h3>
+  <table id="eval">
+    <tr><th style="width:26%">무엇을</th><th>어떻게</th></tr>
+    <tr><td class="t">끝까지 하는가</td><td>팀 밖 5명이 설명 없이 끝까지 한다 <span class="tag">결정</span>. 일본 관련 수업을 듣지 않은 20대 셋과 듣는 학생 둘로 한다. 막힌 곳과 걸린 시간을 적는다</td></tr>
+    <tr><td class="t">배웠는가</td><td>플레이 전과 후에 같은 질문 두 개에 글로 답하게 한다. “일본 총리는 어떻게 정해지나”, “2019년 수출규제는 왜 일어났나”. 팀원 두 명이 따로 채점한다. 1주 뒤 한 번 더 하게 하고 다시 묻는다. 게임 밖에서 묻고, 게임 안에는 퀴즈가 없다. 5명은 통계가 아니라 사례라는 점도 함께 적는다 <span class="tag n">새 제안</span></td></tr>
+    <tr><td class="t">관심이 생겼는가</td><td>“일본 정치가 내 생활과 상관있다”를 전후로 1–5점으로 묻는다. 끝난 뒤 출처 링크를 눌러 본 횟수도 본다 <span class="tag n">새 제안</span></td></tr>
+    <tr><td class="t">사실이 맞는가</td><td>게임에 나오는 사실 전부가 출처에 연결되고 검수를 마쳤는지 센다 <span class="tag">결정</span></td></tr>
+  </table>
+</section>
+
+<section id="s11">
+  <h2><span class="no">11</span>팀이 정할 것</h2>
+  <p class="say">이 문서의 새 제안들이다. 번호로 “3번 빼고 좋다”처럼 답하면 된다.</p>
+  <ol class="todo" id="ask">
+    <li><b>한 줄 문구</b> “역사는 바꿀 수 없다. 바뀌는 것은 내가 쓴 기사다.”</li>
+    <li><b>네 개의 문</b> 에피소드마다 결정이 나오는 자리 하나(관저, 관청과 법정, 자민당, 국회와 유권자)를 중심 질문으로 삼는다.</li>
+    <li><b>헤드라인의 주어와 결정 경로</b> 확인한 만큼 주어가 열리고, 사건 보드에 결정 경로 한 줄을 둔다.</li>
+    <li><b>사람들</b> 지금 있는 3D 인물 네 명을 13년 동안 이어지는 취재원으로 쓴다. 가상 인물에게 실제 선거의 당선이나 지어낸 비위를 붙이지 않는다.</li>
+    <li><b>서울의 데스크</b> “그래서, 누가 정한 거야?”를 13년 내내 묻는 사람으로 둔다.</li>
+    <li><b>새 일이 열리는 순서와 첫 5분</b> 4장.</li>
+    <li><b>시간 계산</b> 10분짜리 정식 취재는 에피소드마다 하나, 두 번째 사건은 6분 단축형.</li>
+    <li><b>기자 유형 여섯 가지</b> 3장의 표.</li>
+    <li><b>금요일 회견의 질문</b> 지어낸 질문이 아니라 그날 실제로 나온 질문 가운데서 고른다.</li>
+    <li><b>수업에서 쓰는 기능</b> 사건 바로가기 주소, 결산 인쇄, 토론 질문 하나, 자료 기준 공개, 수업 안내 한 장.</li>
+    <li><b>평가 계획</b> 플레이 전후 질문 두 개, 관심도 점수, 1주 뒤 한 번 더.</li>
+    <li><b>EP4 사건 추가</b> 2026년 2월 총선.</li>
+  </ol>
+  <p class="small">설계서 5.6의 책상 일 일곱 가지(조간, 자료실 검색, 낱말 옆 풀이, 금요일 회견, 선거의 밤과 총재 선거, 문서 대조, 하루 두 칸)는 아직 <span class="tag">제안</span> 상태다. 이 문서는 그것들이 승인된다고 보고 짰다. 빠지는 것이 있으면 4장의 순서표를 고친다.</p>
+  <p class="small">검토에서 나온 의견도 적어 둔다. 하루 두 칸을 받아들이면 체력 수치는 없어도 된다. 경쟁사는 얼굴 없이 헤드라인만 나와도 된다. 3D 인물은 지금 있는 네 명으로 충분하고, 나머지 사람은 메일과 전화의 글로만 나온다.</p>
+</section>
+
+<footer>
+  <p>바탕 자료: 노션 게임 설계서 (시즌 5) v1.12, 프로젝트 기획서, 교수님 피드백(기획 단계), 저장소 README. 사건의 날짜와 내용은 노션 출처 DB에서 검수한 것만 게임에 들어간다. 이 문서에 적힌 사건 이름은 설계서의 후보 목록이다.</p>
+  <p>만든 방법: 스토리 세 안, 진행과 재미, 학습과 수업 활용, 기능을 따로 설계했다. 그 뒤 재미, 규칙과 균형, 분량의 세 관점에서 반대 검증해 하나로 합쳤다. 의석선(233, 261, 310), 금요일 회견 규칙, 2024년과 2026년 총선 결과는 웹에서 대조했다. 날짜 일부는 근거 주소를 붙이지 못했으므로 출처 DB 검수를 거쳐야 한다.</p>
+</footer>
+
+</main>
+</body>
+</html>
