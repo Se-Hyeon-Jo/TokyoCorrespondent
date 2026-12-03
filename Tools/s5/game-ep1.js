@@ -269,7 +269,8 @@ const MAILS = {
     card: [['‘사죄’가 담화에서 빠진다는 말', '소문 · 최초 출처 모름', '사건 보드에 붙이기', () => { S.rumor = Math.max(S.rumor, 1); S.selItem = 'r1'; show('board'); }]] },
   w1805: { from: '통신 속보', ini: '속', time: '18:05', date: '2015년 8월 14일 (금) 오후 6:05', addr: 'flash@wire.example', tag: '', sub: '아베 총리, 전후 70년 담화 발표… 전문 공개',
     body: '아베 총리가 각의 결정을 거친 전후 70년 담화를 발표했다. 총리관저가 담화 전문을 공개했다.\n전문은 자료실에 들어왔다.',
-    card: [['전후 70년 담화 전문', '자료실에 들어왔어요', '자료실에서 읽기', () => openArchive('담화')]] },
+    card: [['전후 70년 담화 전문', '자료실에 들어왔어요', '자료실에서 읽기', () => openArchive('담화')],
+      ['18:00 총리 회견 · 실제 영상', '총리관저가 올린 영상을 지국 TV로 봐요', 'TV로 보기', () => openTV()]] },
 };
 function mail(id, notify) {
   S.inbox.unshift(Object.assign({ id, read: false, replied: false }, MAILS[id])); S.mailSel = 0;
@@ -335,7 +336,7 @@ function next() {
   if (S.day === 'd0') { if (!S.short) { S.short = { skip: true }; S.rival += 5; toast('짧은 기사를 넘겼어요. 경쟁사가 썼어요'); } goDay('d1'); return; }
   if (S.day === 'd1') { if (!S.planDone) { toast('오늘의 취재에서 하루를 실행하세요'); show('day'); return; } goDay('d2'); return; }
   if (S.day === 'd2') {
-    if (S.d2step === 0) { S.d2step = 1; S.clock = '18:05'; S.rival += 15; mail('w1805', true); show('inbox'); toast('18:00 담화 발표. 전문이 자료실에 들어왔어요'); return; }
+    if (S.d2step === 0) { S.d2step = 1; S.clock = '18:05'; S.rival += 15; mail('w1805', true); show('inbox'); openTV(); toast('18:00 총리 회견. 지국 TV를 켰어요'); return; }
     if (S.d2step === 1) { S.d2step = 2; S.clock = '21:02'; callD2(); return; }
     if (S.d2step === 2) { S.d2step = 3; S.clock = '22:10'; show('write'); toast('마감까지 50분이에요'); return; }
     if (S.d2step === 3) { show('write'); toast('기사를 다 쓰면 ‘송고하기’를 누르세요'); return; }
@@ -417,6 +418,109 @@ ON.event = () => {
     overlay('event', false); ON.day(); refreshBars();
   });
 };
+
+/* ---------- 지국 TV: 그날의 실제 영상 (기획서 6장) ----------
+   총리관저가 YouTube 에 올린 영상을 퍼가기 플레이어로 튼다. 내려받거나 플레이어 위를 덮지 않는다.
+   관저 저작권 정책은 관저 SNS 영상에 공공데이터 이용규약(PDL1.0)을 적용한다.
+   자막 일본어는 외무성 『외교청서 2016』에 실린 담화 전문 그대로, 우리말은 팀 번역(검수 전).
+   대목의 시작·끝 초는 이 영상의 YouTube 자막 목록에서 찾았다. 창 모양은 돌발 상황 카드(Figma 03l)를 복제한다. */
+const TV = {
+  vid: 'Ys840kc79h4', page: 'https://www.youtube.com/watch?v=Ys840kc79h4',
+  head: '지국 TV  ·  8월 14일 오후 6시  ·  총리관저 기자회견',
+  src: '실제 영상  ·  총리관저 YouTube 「内閣総理大臣談話－平成27年8月14日」',
+  note: '자막: 일본어는 담화 전문(외무성 『외교청서 2016』), 우리말은 팀 번역(검수 전)  ·  기자와 취재원은 가상, 이 영상은 실제',
+  clips: [
+    { name: '사죄 대목', len: '1:16', from: 721, to: 797, lines: [
+      [721, '我が国は、先の大戦における行いについて、繰り返し、痛切な反省と心からのお詫びの気持ちを表明してきました。', '우리나라는 지난 대전에서의 행위에 대해 거듭 통절한 반성과 진심 어린 사죄의 마음을 표명해 왔습니다.'],
+      [741, 'その思いを実際の行動で示すため、インドネシア、フィリピンはじめ東南アジアの国々、台湾、韓国、中国など、隣人であるアジアの人々が歩んできた苦難の歴史を胸に刻み、戦後一貫して、その平和と繁栄のために力を尽くしてきました。', '그 마음을 실제 행동으로 보이기 위해, 인도네시아와 필리핀을 비롯한 동남아시아 나라들, 대만, 한국, 중국 등 이웃인 아시아 사람들이 걸어온 고난의 역사를 가슴에 새기고, 전후 한결같이 그 평화와 번영을 위해 힘을 다해 왔습니다.'],
+      [782, 'こうした歴代内閣の立場は、今後も、揺るぎないものであります。', '이러한 역대 내각의 입장은 앞으로도 흔들림이 없을 것입니다.']] },
+    { name: '다음 세대 대목', len: '0:41', from: 960, to: 1001, lines: [
+      [960, '日本では、戦後生まれの世代が、今や、人口の八割を超えています。', '일본에서는 전후에 태어난 세대가 이제 인구의 80%를 넘었습니다.'],
+      [969, 'あの戦争には何ら関わりのない、私たちの子や孫、そしてその先の世代の子どもたちに、謝罪を続ける宿命を背負わせてはなりません。', '그 전쟁과 아무 관계가 없는 우리의 자녀와 손주, 그리고 그다음 세대의 아이들에게 사죄를 계속해야 하는 숙명을 지워서는 안 됩니다.']] },
+  ],
+};
+const tvEl = (() => {
+  const base = scr('event'); if (!base) return null;
+  const el = base.cloneNode(true); el.id = 'scr-tv'; el.dataset.key = 'tv'; el.classList.remove('on');
+  for (const n of $$('[data-id]', el)) n.removeAttribute('data-id');
+  base.parentNode.insertBefore(el, base.nextSibling);
+  return el;
+})();
+const PS = "font-family:'Inter', 'Noto Sans KR', sans-serif;letter-spacing:-0.021em;text-align:left;";
+function psDiv(style, s) { const d = document.createElement('div'); d.className = 'n t'; d.dataset.ps = '1'; d.style.cssText = 'position:relative;' + PS + style; setText(d, s); return d; }
+let tvPlayer = null, tvTimer = 0, tvClip = 0, tvApi = null, tvBox, tvKo, tvJa, tvLinks = [];
+if (tvEl) {
+  const W = 1000, card = N(tvEl, '돌발 상황 카드'), head = N(card, '창 머리 (정리안)'), body = N(card, '창 내용');
+  card.style.left = (1920 - W) / 2 + 'px'; card.style.width = W + 'px';
+  head.style.width = W + 'px'; for (const c of head.children) if (!c.classList.contains('t')) c.style.width = W + 'px';
+  const name = N(head, '창 이름'); name.style.width = 'auto'; setText(name, TV.head);
+  const act = N(body, '행동');
+  for (const c of [...body.children]) if (c !== act) body.removeChild(c);
+  body.style.width = W + 'px'; body.style.height = 'auto';
+  tvBox = document.createElement('div'); tvBox.className = 'n'; tvBox.style.cssText = 'position:relative;flex:0 0 auto;width:920px;height:518px;background:#0e1318;border-radius:2px;overflow:hidden';
+  const srcRow = document.createElement('div'); srcRow.className = 'n'; srcRow.style.cssText = 'position:relative;flex:0 0 auto;align-self:stretch;display:flex;justify-content:space-between;align-items:baseline;padding:12px 0 0 0';
+  const full = psDiv('font-weight:400;font-size:13px;line-height:18px;color:#2c5e86', '전체 영상 ↗');
+  hit(full, () => window.open(TV.page, '_blank', 'noopener'));
+  srcRow.append(psDiv('font-weight:400;font-size:13px;line-height:18px;color:#5e6c77', TV.src), full);
+  const sub = document.createElement('div'); sub.className = 'n'; sub.style.cssText = 'position:relative;flex:0 0 auto;align-self:stretch;display:flex;flex-direction:column;gap:6px;padding:16px 0 0 0;min-height:156px';
+  tvKo = psDiv('white-space:pre-wrap;font-weight:500;font-size:18px;line-height:28px;color:#1c262e', '');
+  tvJa = psDiv('white-space:pre-wrap;font-weight:400;font-size:14px;line-height:22px;color:#5e6c77', '');
+  sub.append(tvKo, tvJa);
+  const note = psDiv('white-space:pre-wrap;font-weight:400;font-size:13px;line-height:18px;color:#8a97a1;padding:10px 0 0 0', TV.note);
+  body.insertBefore(tvBox, act); body.insertBefore(srcRow, act); body.insertBefore(sub, act); body.insertBefore(note, act);
+  const btn = N(act, '정하기'); setText(tx(btn)[0], '전문 읽기');
+  hit(btn, () => { closeTV(); openArchive('담화'); });
+  const link = s => psDiv('flex:0 0 auto;white-space:pre;font-weight:400;font-size:15px;line-height:22px;color:#2c5e86', s);
+  tvLinks = TV.clips.map((c, i) => hit(link(c.name + ' ' + c.len), () => tvPlay(i)));
+  const off = hit(link('TV 끄기'), () => { closeTV(); toast('전문이 자료실에 들어왔어요'); });
+  act.append(...tvLinks, off);
+  // 다른 화면으로 넘어가 TV 창이 닫히면 소리도 끈다
+  new MutationObserver(() => { if (!tvEl.classList.contains('on')) tvStop(); }).observe(tvEl, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && tvEl.classList.contains('on')) closeTV(); });
+}
+function tvLayout() { const card = N(tvEl, '돌발 상황 카드'), body = N(card, '창 내용'); const h = 40 + body.offsetHeight; card.style.height = h + 'px'; card.style.top = Math.max(16, (1080 - h) / 2) + 'px'; }
+function subtitle(l) { setText(tvKo, l ? l[2] : ''); setText(tvJa, l ? l[1] : ''); }
+function ytApi() {
+  if (tvApi) return tvApi;
+  tvApi = new Promise((res, rej) => {
+    if (window.YT && window.YT.Player) { res(window.YT); return; }
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { if (prev) prev(); res(window.YT); };
+    const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => rej(new Error('api'));
+    document.head.appendChild(s); setTimeout(() => rej(new Error('timeout')), 6000);
+  });
+  tvApi.catch(() => { tvApi = null; });
+  return tvApi;
+}
+function tvPlay(i) {
+  const c = TV.clips[tvClip = i];
+  tvLinks.forEach((l, j) => { l.style.fontWeight = j === i ? 500 : 400; });
+  subtitle(c.lines[0]);
+  if (tvPlayer && tvPlayer.loadVideoById) { tvPlayer.loadVideoById({ videoId: TV.vid, startSeconds: c.from, endSeconds: c.to }); return; }
+  tvBox.innerHTML = '<div></div>';
+  ytApi().then(YT => {
+    if (!tvEl.classList.contains('on')) return;
+    tvPlayer = new YT.Player(tvBox.firstChild, { host: 'https://www.youtube-nocookie.com', videoId: TV.vid, width: 920, height: 518,
+      playerVars: { start: c.from, end: c.to, autoplay: 1, rel: 0, playsinline: 1, iv_load_policy: 3 },
+      events: { onReady: e => e.target.playVideo() } });
+    clearInterval(tvTimer);
+    tvTimer = setInterval(() => {
+      if (!tvPlayer || !tvPlayer.getCurrentTime) return;
+      const t = tvPlayer.getCurrentTime(), ls = TV.clips[tvClip].lines; let k = 0;
+      ls.forEach((l, j) => { if (t >= l[0] - 0.3) k = j; }); subtitle(ls[k]);
+    }, 250);
+  }).catch(() => {
+    // 플레이어 스크립트를 못 받으면 일반 퍼가기 주소로 튼다(자막은 첫 줄에 머문다)
+    tvBox.innerHTML = '<iframe width="920" height="518" style="border:0;display:block" src="https://www.youtube-nocookie.com/embed/' + TV.vid + '?start=' + c.from + '&end=' + c.to + '&autoplay=1&rel=0&playsinline=1" title="' + esc(TV.src) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  });
+}
+function tvStop() {
+  clearInterval(tvTimer);
+  if (tvPlayer) { try { tvPlayer.destroy(); } catch (e) { /* 이미 닫힘 */ } tvPlayer = null; }
+  if (tvBox) tvBox.innerHTML = '';
+}
+function openTV() { if (!tvEl) { toast('TV 화면을 열 수 없어요'); return; } overlay('tv', true); tvLayout(); tvPlay(0); }
+function closeTV() { overlay('tv', false); }
 
 /* ---------- 통화와 만남 ---------- */
 const call = scr('call');
