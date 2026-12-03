@@ -61,3 +61,7 @@ __pycache__/
 
 # 앱이 만드는 세션 작업 폴더
 /.claude/worktrees/
+
+# ---- 출처 원본 파일: GitHub 릴리스 sources-latest 에 둔다(수백 MB) ----
+/Sources/originals/
+/Sources/release/

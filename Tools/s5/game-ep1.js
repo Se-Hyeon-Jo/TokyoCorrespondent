@@ -36,6 +36,27 @@ const DOCS = {
 const stage = () => S.day === 'd0' ? 1 : S.day === 'd1' ? 2 : S.day === 'd2' ? (S.d2step >= 1 ? 3 : 2) : 4;
 const docOpen = k => stage() >= DOCS[k].from;
 
+/* 노션 출처 DB에서 뽑은 자료(Tools/sources/collect.py → build.py 가 SRCDB 로 넣는다).
+   자료실에는 게임 속 날짜까지 발행된 것만 뜬다. 원본 파일은 GitHub 릴리스 sources-latest 에 있다. */
+const REL = 'https://github.com/Se-Hyeon-Jo/TokyoCorrespondent/releases/download/sources-latest/';
+const DB = (typeof SRCDB !== 'undefined' && SRCDB.sources) || [];
+const GL = { A: '원문 A', B: '정리 B', C: '학술 C', D: '언론 D', E: '당사자 E', F: '참고 F' };
+const gameDate = () => ['', '2015-08-06', '2015-08-13', '2015-08-14', '2015-09-19'][stage()];
+const ymd = s => s ? s.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/, '$1.$2.$3') : '날짜 미상';
+const cut = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
+const dbOf = id => DB.find(x => 'db:' + x.id === id);
+const dbRead = () => S.dbRead || (S.dbRead = new Set());
+function dbHits(k) {
+  const gd = gameDate();
+  return DB.filter(x => x.d && x.d <= gd && (x.t + ' ' + x.o + ' ' + x.m + ' ' + x.e.join(' ')).toLowerCase().includes(k))
+    .sort((a, b) => a.g.localeCompare(b.g) || b.d.localeCompare(a.d)).map(x => 'db:' + x.id);
+}
+function srcOpen(x) { const u = x && (x.f.length ? REL + x.f[0] : x.u); if (u) window.open(u, '_blank', 'noopener'); else toast('열 수 있는 원본이 없어요'); }
+// 이 판의 핵심 문서 다섯 개를 출처 DB의 같은 문서와 잇는다
+const DOCDB = { mur: x => /村山/.test(x.t) && /談話/.test(x.t), koi: x => /小泉/.test(x.t) && x.d.startsWith('2005-08'),
+  kono: x => /河野/.test(x.t) && /談話/.test(x.t) && !/検討|経緯/.test(x.t), rep: x => /21世紀構想懇談会/.test(x.t), d70: x => x.d === '2015-08-14' && /内閣総理大臣談話/.test(x.t) };
+const docSrc = k => DOCDB[k] && DB.filter(DOCDB[k]).sort((a, b) => b.f.length - a.f.length)[0];
+
 /* 사건 보드 항목. 확인은 설계서 6.2 규칙: 원문 A 하나, 또는 최초 출처가 다른 두 곳 */
 function boardItems() {
   const out = [];
@@ -491,7 +512,8 @@ let arcQ = '', arcOpen = null;
 })();
 function openArchive(q) { show('archive'); if (q) { $('#arc-q').value = q; search(q); } }
 function search(q) { q = (q || '').trim(); if (q.length < 2) { toast('두 글자 이상 넣어 주세요'); return; } arcQ = q; S.searches = [q].concat(S.searches.filter(x => x !== q)).slice(0, 3); ON.archive(); }
-function hits(q) { const k = q.toLowerCase(); return Object.keys(DOCS).filter(id => docOpen(id) && (DOCS[id].ti + DOCS[id].ko + DOCS[id].kw + DOCS[id].org).toLowerCase().includes(k)); }
+function hits(q) { const k = q.toLowerCase(); return Object.keys(DOCS).filter(id => docOpen(id) && (DOCS[id].ti + DOCS[id].ko + DOCS[id].kw + DOCS[id].org).toLowerCase().includes(k)).concat(dbHits(k)); }
+const hitName = id => DOCS[id] ? DOCS[id].ko.split(' (')[0] : cut(dbOf(id).t, 18);
 const LEARN = {
   mur: ['총리 자신의 말로 한 사죄', '무라야마 담화는 총리 자신이 주어인 문장으로 사죄를 표명했다. 이번 담화와 견줄 기준이 된다.', '원문 A · 비교용'],
   koi: ['10년 뒤에도 같은 표현', '고이즈미 담화는 무라야마 담화의 반성과 사죄 표현을 거의 그대로 이어받았다.', '원문 A · 비교용'],
@@ -509,23 +531,35 @@ ON.archive = () => {
   const rows = $$('[data-n^="자료 "]', arc);
   const made = rebuild(rows, shown.length ? shown : [null], (row, id) => {
     vis(row, !!id); if (!id) return;
-    const d = DOCS[id], read = S.docs.has(id);
-    fill(row, [d.g, d.ti, d.org + ' · ' + d.d + (read ? ' · 읽음' : ''), read ? '다시 보기' : (S.day === 'd2' ? '읽기 20분' : '읽기')]);
+    const d = DOCS[id], x = !d && dbOf(id), read = d ? S.docs.has(id) : dbRead().has(id);
+    fill(row, d ? [d.g, d.ti, d.org + ' · ' + d.d + (read ? ' · 읽음' : ''), read ? '다시 보기' : (S.day === 'd2' ? '읽기 20분' : '읽기')]
+      : [GL[x.g] || x.g, cut(x.t, 44), cut(x.o, 26) + ' · ' + ymd(x.d) + (read ? ' · 읽음' : ''), read ? '다시 보기' : (S.day === 'd2' ? '읽기 20분' : '읽기')]);
     paint(row, arcOpen === id ? '#e6edf2' : null);
-    hit(row, () => { if (!S.docs.has(id)) { S.docs.add(id); if (S.day === 'd2') addMin(20); } arcOpen = id; ON.archive(); refreshBars(); });
+    hit(row, () => {
+      const seen = d ? S.docs : dbRead();
+      if (!seen.has(id)) { seen.add(id); if (S.day === 'd2') addMin(20); }
+      arcOpen = id; ON.archive(); refreshBars();
+    });
   });
   const pr = $$('[data-n^="찾은 말 "]', arc);
   vis(N(arc, '제목 앞서 찾은 말'), S.searches.length > 1);
-  rebuild(pr, S.searches.slice(1).length ? S.searches.slice(1) : [null], (row, q) => { vis(row, !!q); if (!q) return; const h = hits(q); fill(row, ['‘' + q + '’', h.length ? h.map(i => DOCS[i].ko.split(' (')[0]).join(', ') : '찾은 자료 없음', h.length + '건']); hit(row, () => { $('#arc-q').value = q; search(q); }); });
-  const d = arcOpen && DOCS[arcOpen];
+  rebuild(pr, S.searches.slice(1).length ? S.searches.slice(1) : [null], (row, q) => { vis(row, !!q); if (!q) return; const h = hits(q); fill(row, ['‘' + q + '’', h.length ? cut(h.map(hitName).join(', '), 60) : '찾은 자료 없음', h.length + '건']); hit(row, () => { $('#arc-q').value = q; search(q); }); });
+  const d = arcOpen && DOCS[arcOpen], x = arcOpen && !d && dbOf(arcOpen);
   const blk = N(arc, '자료');
-  fill(blk, d ? [d.g + ' · ' + d.org + ' · ' + d.d, d.ti, d.ko, d.gist] : ['', '자료를 읽으면 여기에 떠요', '', '']);
+  fill(blk, d ? [d.g + ' · ' + d.org + ' · ' + d.d, d.ti, d.ko, d.gist]
+    : x ? [(GL[x.g] || x.g) + ' · ' + cut(x.o, 40) + ' · ' + ymd(x.d), x.t, x.e.length ? '관련 사건 · ' + x.e.join(' · ') : (x.k || ''), x.m]
+    : ['', '자료를 읽으면 여기에 떠요', '', '']);
   const L = d && LEARN[arcOpen];
-  vis(N(arc, '제목 알게 된 것'), !!L); vis(N(arc, '알게 된 것'), !!L); vis(N(arc, '행동'), !!d);
+  vis(N(arc, '제목 알게 된 것'), !!L); vis(N(arc, '알게 된 것'), !!L); vis(N(arc, '행동'), !!(d || x));
   if (L) fill(N(arc, '알게 된 것'), L);
   const act = N(arc, '행동');
-  hit(N(act, '사건 보드에 붙이기'), () => { show('board'); toast('읽은 원문이 사건 보드에 붙었어요'); });
-  hit(T(act, '출처 열기'), () => { if (arcOpen === 'd70') window.open('https://japan.kantei.go.jp/97_abe/statement/201508/0814statement.html', '_blank', 'noopener'); else toast('출처 링크는 출처 DB에서 연결할 자리예요'); });
+  hit(N(act, '사건 보드에 붙이기'), () => { if (x) { toast('이번 사건 보드에는 담화 관련 원문만 붙어요. 이 자료는 참고로 읽었어요'); return; } show('board'); toast('읽은 원문이 사건 보드에 붙었어요'); });
+  hit(T(act, '출처 열기'), () => {
+    const s = x || docSrc(arcOpen);
+    if (s) srcOpen(s);
+    else if (arcOpen === 'd70') window.open('https://japan.kantei.go.jp/97_abe/statement/201508/0814statement.html', '_blank', 'noopener');
+    else toast('출처 DB에 아직 원본이 없어요');
+  });
 };
 
 /* ---------- 사건 보드 ---------- */

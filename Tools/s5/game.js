@@ -77,9 +77,10 @@ function overlay(key, on) { const el = scr(key); if (el) el.classList.toggle('on
 
 /* ---------- 팀 확인용 화면 바로 가기 ---------- */
 const NAMES = { open: '오프닝', title: '시작 화면', episodes: '에피소드 고르기', briefing: '에피소드 브리핑', inbox: '지국 책상 · 받은편지함', papers: '조간', day: '오늘의 취재', sources: '취재원', call: '전화 통화', archive: '자료실', board: '사건 보드', calendar: '달력', transition: '장면 전환 카드', write: '기사 작성', ripple: '파장', actually: '실제로는', short: '짧은 기사', friday: '금요일 회견', election: '선거의 밤', ledger: '문서 대조', epend: '에피소드 결산', ending1: '엔딩 1', ending2: '엔딩 2', final: '기자 결산' };
-$('#dev-menu').innerHTML = Object.keys(NAMES).filter(k => scr(k)).map(k => '<a href="#' + k + '" data-k="' + k + '">' + NAMES[k] + '</a>').join('');
+$('#dev-menu').innerHTML = Object.keys(NAMES).filter(k => scr(k)).map(k => '<a href="#' + k + '" data-k="' + k + '">' + NAMES[k] + '</a>').join('')
+  + '<a href="sources.html" target="_blank" rel="noopener" style="border-top:1px solid #333c46">출처 자료실 (원본 파일 목록) ↗</a>';
 $('#dev-btn').onclick = () => $('#dev').classList.toggle('open');
-$('#dev-menu').onclick = e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); $('#dev').classList.remove('open'); show(a.dataset.k); };
+$('#dev-menu').onclick = e => { const a = e.target.closest('a'); if (!a || !a.dataset.k) return; e.preventDefault(); $('#dev').classList.remove('open'); show(a.dataset.k); };
 
 /* ===== 아래부터 게임 ===== */
 /*GAME*/

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>출처 자료실 · 도쿄 특파원</title>
+<meta name="description" content="게임 「도쿄 특파원」 시즌 5의 근거 자료와 원본 파일 목록">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500&display=swap">
+<style>
+:root{--bg:#f3f5f7;--card:#fff;--ink:#1c262e;--sub:#5b6873;--line:#dde3e8;--acc:#245c8a;
+ --A:#2f7d4f;--B:#2a64a8;--C:#a07a12;--D:#6b7680;--E:#b8641f;--F:#7a5a44}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1418;--card:#171e24;--ink:#e3e9ee;--sub:#97a4ae;--line:#2a343c;--acc:#7fb4e0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans KR","Noto Sans JP",sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 16px 64px}
+header h1{font-size:26px;margin:0 0 4px;letter-spacing:-.02em}
+header p{margin:0;color:var(--sub)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.stats span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px}
+.stats b{font-weight:700}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line)}
+.bar input,.bar select{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 10px}
+.bar input{flex:1 1 260px;min-width:0}
+.count{color:var(--sub);font-size:13px;margin:12px 0 4px}
+h2{font-size:15px;color:var(--sub);margin:26px 0 8px;font-weight:500}
+.item{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0;display:grid;grid-template-columns:92px 1fr;gap:4px 14px}
+.date{color:var(--sub);font-size:13px;padding-top:2px}
+.t{font-weight:500}
+.g{display:inline-block;min-width:24px;text-align:center;color:#fff;border-radius:4px;font-size:12px;font-weight:700;padding:0 6px;margin-right:6px;vertical-align:1px}
+.meta,.ev{color:var(--sub);font-size:13px}
+.m{font-size:14px;margin-top:2px}
+.links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:4px}
+.k{font-size:12px;border:1px solid var(--line);border-radius:4px;padding:0 6px;color:var(--sub)}
+@media (max-width:640px){.item{grid-template-columns:1fr}.date{padding:0}}
+</style></head>
+<body><div class="wrap">
+<header>
+<h1>출처 자료실</h1>
+<p>게임 「도쿄 특파원」 시즌 5(2012–현재)의 사실과 해석이 기대는 자료예요. 노션 출처 DB에서 <span id="when"></span>에 뽑았어요.
+원본 파일은 공식 기관이 낸 PDF, 원문 사진(국회 회의록 인쇄본·서명 원본), 웹 페이지를 받은 날 저장한 PDF예요. <a href="./">게임으로 돌아가기</a></p>
+</header>
+<div class="stats" id="stats"></div>
+<div class="bar">
+<input id="q" type="search" placeholder="찾을 말 (예: 담화, 징용, 河野, 選挙, 판결)" aria-label="찾을 말">
+<select id="ep" aria-label="시기"><option value="">시기 전체</option><option value="1">에피소드 1 · 2012.12–2015.12</option><option value="2">에피소드 2 · 2016.1–2020.9</option><option value="3">에피소드 3 · 2020.9–2024.9</option><option value="4">에피소드 4 · 2024.10–현재</option><option value="0">그 이전 (배경)</option><option value="x">날짜 없음</option></select>
+<select id="g" aria-label="등급"><option value="">등급 전체</option><option value="AB">A·B만</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select>
+<select id="k" aria-label="원본 형태"><option value="">원본 형태 전체</option><option>공식 PDF</option><option>원문 사진</option><option>웹 페이지 저장본</option><option>링크만</option></select>
+<select id="c" aria-label="국가"><option value="">나라 전체</option><option>일본</option><option>한국</option><option>미국</option><option>중국</option><option>국제</option></select>
+</div>
+<div class="count" id="count"></div>
+<div id="list"></div>
+</div>
+<script>
+const DATA = /*DATA*/;
+const REL = 'https://github.com/Se-Hyeon-Jo/TokyoCorrespondent/releases/download/sources-latest/';
+const GN = { A: 'A 원문', B: 'B 공공기관', C: 'C 학술', D: 'D 언론', E: 'E 당사자', F: 'F 참고' };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const ep = d => !d ? 'x' : d < '2012-12-01' ? '0' : d < '2016-01-01' ? '1' : d < '2020-09-16' ? '2' : d < '2024-10-01' ? '3' : '4';
+const ymd = d => d ? d.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/, '$1.$2.$3') : '날짜 없음';
+const kind = f => /\.pdf$/.test(f) ? 'PDF' : /\.(png|jpe?g)$/.test(f) ? '사진' : /\.xlsx?$/.test(f) ? '엑셀' : '파일';
+// 시즌 5(2012.12 이후)를 먼저, 그 이전 배경 자료와 날짜 없는 자료를 뒤에
+const S = DATA.sources.slice().sort((a, b) => ({ 0: 1, x: 2 }[ep(a.d)] || 0) - ({ 0: 1, x: 2 }[ep(b.d)] || 0) || a.d.localeCompare(b.d));
+$('#when').textContent = DATA.when;
+const n = f => S.filter(f).length;
+$('#stats').innerHTML = [['전체', n(() => 1)], ['A 원문', n(x => x.g === 'A')], ['B 공공기관', n(x => x.g === 'B')], ['원본 파일 있음', n(x => x.f.length)], ['2012년 이후', n(x => x.d >= '2012-12-01')], ['사건', DATA.events.length]]
+  .map(([a, b]) => '<span>' + a + ' <b>' + b + '</b></span>').join('');
+function draw() {
+  const q = $('#q').value.trim().toLowerCase(), e = $('#ep').value, g = $('#g').value, k = $('#k').value, c = $('#c').value;
+  const rows = S.filter(x => (!e || ep(x.d) === e) && (!g || g.includes(x.g)) && (!k || x.k === k) && (!c || x.c === c)
+    && (!q || (x.t + ' ' + x.o + ' ' + x.m + ' ' + x.e.join(' ') + ' ' + x.u).toLowerCase().includes(q)));
+  $('#count').textContent = rows.length + '건';
+  let year = null, html = '';
+  for (const x of rows) {
+    const y = x.d ? x.d.slice(0, 4) : '날짜 없음';
+    if (y !== year) { year = y; html += '<h2>' + esc(y) + '</h2>'; }
+    const files = x.f.map((f, i) => '<a href="' + REL + encodeURIComponent(f) + '">원본 ' + kind(f) + (x.f.length > 1 ? ' ' + (i + 1) : '') + ' 받기</a>').join('');
+    html += '<div class="item"><div class="date">' + esc(ymd(x.d)) + '</div><div>'
+      + '<div class="t"><span class="g" style="background:var(--' + (x.g || 'D') + ')" title="' + esc(GN[x.g] || '') + '">' + esc(x.g || '?') + '</span>' + esc(x.t) + '</div>'
+      + '<div class="meta">' + esc([x.o, x.c].filter(Boolean).join(' · ')) + (x.k ? ' <span class="k">' + esc(x.k) + '</span>' : '') + '</div>'
+      + (x.e.length ? '<div class="ev">사건 · ' + esc(x.e.join(' · ')) + '</div>' : '')
+      + (x.m ? '<div class="m">' + esc(x.m) + '</div>' : '')
+      + '<div class="links">' + files + (x.u ? '<a href="' + esc(x.u) + '" rel="noopener">공식 주소</a>' : '') + '</div></div></div>';
+  }
+  $('#list').innerHTML = html || '<p>맞는 자료가 없어요.</p>';
+}
+for (const id of ['#q', '#ep', '#g', '#k', '#c']) $(id).addEventListener('input', draw);
+$('#g').value = 'AB'; draw();
+</script>
+</body></html>

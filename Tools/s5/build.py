@@ -100,6 +100,13 @@ def main(work):
         inner = "".join(conv.node(c) for c in tree["c"] if c.get("n") in names)
         parts.append('<section class="scr ovl" id="scr-%s" data-key="%s">%s</section>' % (key, key, inner))
     imgs = img_map(work, conv.images)
+    # 노션 출처 DB 목록(Tools/sources/collect.py 결과). 자료실 검색과 출처 자료실 화면이 쓴다
+    sj = os.path.join(ROOT, "Sources", "sources.json")
+    srcdb = json.load(open(sj, encoding="utf-8")) if os.path.exists(sj) else {"sources": [], "events": []}
+    srcdb["when"] = __import__("datetime").date.today().isoformat()
+    tpl = open(os.path.join(ROOT, "Tools", "sources", "sources.html"), encoding="utf-8").read()
+    open(os.path.join(os.path.dirname(OUT), "sources.html"), "w", encoding="utf-8").write(
+        tpl.replace("/*DATA*/", json.dumps(srcdb, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")))
     game = open(os.path.join(HERE, "game.js"), encoding="utf-8").read().replace(
         "/*GAME*/", open(os.path.join(HERE, "game-ep1.js"), encoding="utf-8").read())
     page = """<!doctype html>
@@ -117,11 +124,12 @@ def main(work):
 </div>
 <div id="dev"><button type="button" id="dev-btn" title="화면 바로 가기 (팀 확인용)">화면 ▾</button><div class="menu" id="dev-menu"></div></div>
 <script>const IMG=%s;</script>
+<script>const SRCDB=%s;</script>
 <script>
 %s
 </script>
 </body></html>
-""" % (FONTS, CSS, bg, "\n".join(parts), bars, json.dumps(imgs), game)
+""" % (FONTS, CSS, bg, "\n".join(parts), bars, json.dumps(imgs), json.dumps(srcdb, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"), game)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     open(OUT, "w", encoding="utf-8").write(page)
     print("index.html %.2f MB, screens %d, images %d, missing %s, unknown images %s" % (

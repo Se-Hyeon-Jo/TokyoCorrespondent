@@ -79,6 +79,23 @@
 - 오른쪽 아래 '화면 ▾'는 팀 확인용 바로 가기다
 - 가상 인물, 가상 반응, 연출한 숫자는 화면에 표시했다. 금요일 회견의 답변은 일본 정부 입장의 요지라서 실제 회견 기록으로 바꿔야 한다
 - 만드는 법: Figma 레이어를 `Tools/s5/figma-extract.js`로 뽑아(Figma MCP) `Tools/s5/build.py`가 HTML로 옮기고, 게임 진행은 `Tools/s5/game.js`·`game-ep1.js`가 맡는다. 그림은 HTML 안에 들어간다(png·jpg는 Git LFS라서 배포 때 따로 받지 않는다)
+- 자료실 검색은 노션 출처 DB 전체를 함께 찾는다. 게임 속 날짜까지 발행된 자료만 뜨고, '출처 열기'를 누르면 원본 파일이 열린다
+
+### 출처 자료실 — 노션 출처 DB와 원본 파일
+
+**▶ https://se-hyeon-jo.github.io/TokyoCorrespondent/prototype/sources.html** · 원본 파일: 릴리스 [`sources-latest`](https://github.com/Se-Hyeon-Jo/TokyoCorrespondent/releases/tag/sources-latest)
+
+게임의 사실과 해석이 기대는 자료 목록이다. 시기·등급·나라·원본 형태로 거르고 낱말로 찾는다.
+- 원본 파일의 종류
+  - 공식 기관이 낸 PDF
+  - 원문 사진: 국회 회의록 인쇄본, 국립공문서관 서명 원본
+  - 웹 페이지 저장본: 받은 날 PDF로 저장한 것
+- 자료를 모은 규칙(등급, 원본 받기, 노션에 넣는 법): [`Sources/BRIEF.md`](Sources/BRIEF.md)
+- 다시 만드는 법
+  1. 노션 출처 DB와 사건 DB를 view 조회로 내보낸 대화 기록을 `python3 Tools/sources/collect.py <기록.jsonl>`에 넘긴다. `Sources/sources.json`과 `Sources/release/`(노션 페이지 id 이름의 파일)가 나온다.
+  2. `gh release upload sources-latest Sources/release/* --clobber`로 원본을 올린다.
+  3. `Tools/s5/build.py`로 `index.html`과 `sources.html`을 만든다.
+  - 원본 파일(`Sources/originals/`, 수백 MB)은 저장소에 넣지 않는다. 사이트 용량 한도(1GB) 때문에 GitHub 릴리스에 둔다.
 
 ### 이전 프로토타입 — 도쿄 특파원 1965 (HTML)
 
