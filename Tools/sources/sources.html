@@ -45,6 +45,8 @@ h2{font-size:15px;color:var(--sub);margin:26px 0 8px;font-weight:500}
 <select id="g" aria-label="등급"><option value="">등급 전체</option><option value="AB">A·B만</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select>
 <select id="k" aria-label="원본 형태"><option value="">원본 형태 전체</option><option>공식 PDF</option><option>원문 사진</option><option>웹 페이지 저장본</option><option>링크만</option></select>
 <select id="c" aria-label="국가"><option value="">나라 전체</option><option>일본</option><option>한국</option><option>미국</option><option>중국</option><option>국제</option></select>
+<select id="w" aria-label="담당자"><option value="">넣은 사람 전체</option><option value="team">팀원이 넣은 것</option><option>김민승</option><option>서예은</option><option>염지수</option><option>조세현</option></select>
+<select id="o" aria-label="정렬"><option value="">시간순</option><option value="new">최근 추가순</option></select>
 </div>
 <div class="count" id="count"></div>
 <div id="list"></div>
@@ -65,25 +67,27 @@ const n = f => S.filter(f).length;
 $('#stats').innerHTML = [['전체', n(() => 1)], ['A 원문', n(x => x.g === 'A')], ['B 공공기관', n(x => x.g === 'B')], ['원본 파일 있음', n(x => x.f.length)], ['2012년 이후', n(x => x.d >= '2012-12-01')], ['사건', DATA.events.length]]
   .map(([a, b]) => '<span>' + a + ' <b>' + b + '</b></span>').join('');
 function draw() {
-  const q = $('#q').value.trim().toLowerCase(), e = $('#ep').value, g = $('#g').value, k = $('#k').value, c = $('#c').value;
-  const rows = S.filter(x => (!e || ep(x.d) === e) && (!g || g.includes(x.g)) && (!k || x.k === k) && (!c || x.c === c)
+  const q = $('#q').value.trim().toLowerCase(), e = $('#ep').value, g = $('#g').value, k = $('#k').value, c = $('#c').value, w = $('#w').value, byNew = $('#o').value === 'new';
+  let rows = S.filter(x => (!e || ep(x.d) === e) && (!g || g.includes(x.g)) && (!k || x.k === k) && (!c || x.c === c)
+    && (!w || (w === 'team' ? x.w && x.w !== '조세현' : x.w === w))
     && (!q || (x.t + ' ' + x.o + ' ' + x.m + ' ' + x.e.join(' ') + ' ' + x.u).toLowerCase().includes(q)));
+  if (byNew) rows = rows.slice().sort((a, b) => (b.n || 0) - (a.n || 0));
   $('#count').textContent = rows.length + '건';
   let year = null, html = '';
   for (const x of rows) {
-    const y = x.d ? x.d.slice(0, 4) : '날짜 없음';
-    if (y !== year) { year = y; html += '<h2>' + esc(y) + '</h2>'; }
+    const y = byNew ? null : x.d ? x.d.slice(0, 4) : '날짜 없음';
+    if (!byNew && y !== year) { year = y; html += '<h2>' + esc(y) + '</h2>'; }
     const files = x.f.map((f, i) => '<a href="' + REL + encodeURIComponent(f) + '">원본 ' + kind(f) + (x.f.length > 1 ? ' ' + (i + 1) : '') + ' 받기</a>').join('');
     html += '<div class="item"><div class="date">' + esc(ymd(x.d)) + '</div><div>'
       + '<div class="t"><span class="g" style="background:var(--' + (x.g || 'D') + ')" title="' + esc(GN[x.g] || '') + '">' + esc(x.g || '?') + '</span>' + esc(x.t) + '</div>'
-      + '<div class="meta">' + esc([x.o, x.c].filter(Boolean).join(' · ')) + (x.k ? ' <span class="k">' + esc(x.k) + '</span>' : '') + '</div>'
+      + '<div class="meta">' + esc([x.o, x.c, x.w && '담당 ' + x.w, x.n && '출처 ID ' + x.n].filter(Boolean).join(' · ')) + (x.k ? ' <span class="k">' + esc(x.k) + '</span>' : '') + '</div>'
       + (x.e.length ? '<div class="ev">사건 · ' + esc(x.e.join(' · ')) + '</div>' : '')
       + (x.m ? '<div class="m">' + esc(x.m) + '</div>' : '')
       + '<div class="links">' + files + (x.u ? '<a href="' + esc(x.u) + '" rel="noopener">공식 주소</a>' : '') + '</div></div></div>';
   }
   $('#list').innerHTML = html || '<p>맞는 자료가 없어요.</p>';
 }
-for (const id of ['#q', '#ep', '#g', '#k', '#c']) $(id).addEventListener('input', draw);
-$('#g').value = 'AB'; draw();
+for (const id of ['#q', '#ep', '#g', '#k', '#c', '#w', '#o']) $(id).addEventListener('input', draw);
+draw();
 </script>
 </body></html>

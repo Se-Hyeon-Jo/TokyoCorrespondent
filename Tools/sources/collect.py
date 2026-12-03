@@ -107,15 +107,21 @@ def notion_names(v):
     return out
 
 
+def plain(s):
+    """노션 view 조회는 굵게·기울임을 <b>…</b> 같은 태그로, 특수 문자를 \\< 같은 이스케이프로 준다. 화면에는 글자만 쓴다."""
+    s = re.sub(r"</?(b|i|u|s|em|strong|code|span)[^>]*>", "", s or "")
+    return re.sub(r"\\([<>*_`\[\]()#\\~|])", r"\1", s)
+
+
 def short(s, n=220):
-    s = re.sub(r"\s+", " ", s or "").strip()
+    s = re.sub(r"\s+", " ", plain(s)).strip()
     return s if len(s) <= n else s[: n - 1] + "…"
 
 
 def main(log):
     src, ev = rows_from(log)
     by_name, by_page = local_files()
-    ev_name = {k: r.get("사건명", "") for k, r in ev.items()}
+    ev_name = {k: plain(r.get("사건명", "")) for k, r in ev.items()}
     os.makedirs(REL, exist_ok=True)
     want = set()
     out, missing = [], []
@@ -137,14 +143,15 @@ def main(log):
         g = (r.get("등급") or "")[:1]
         out.append({
             "id": k, "n": int(r["출처 ID"]) if str(r.get("출처 ID", "")).isdigit() else None,
-            "t": r.get("자료명", ""), "g": g, "c": r.get("국가") or "", "o": r.get("기관·저자") or "",
+            "t": plain(r.get("자료명", "")), "g": g, "c": r.get("국가") or "", "o": plain(r.get("기관·저자") or ""),
+            "w": r.get("담당자") or "",
             "d": r.get("date:발행일:start") or "", "m": short(r.get("메모")), "u": r.get("userDefined:URL") or "",
             "k": r.get("원본 형태") or "", "s": r.get("상태") or "",
             "e": [ev_name.get(pid(u), "") for u in jl(r.get("관련 사건")) if ev_name.get(pid(u))],
             "f": assets,
         })
     out.sort(key=lambda x: (x["d"] or "9999", x["t"]))
-    evs = sorted(({"id": k, "t": r.get("사건명", ""), "y": r.get("연도"), "d": r.get("날짜(공식 기준)") or "",
+    evs = sorted(({"id": k, "t": plain(r.get("사건명", "")), "y": r.get("연도"), "d": plain(r.get("날짜(공식 기준)") or ""),
                    "r": r.get("게임 범위") or ""} for k, r in ev.items()), key=lambda x: (x["y"] or 0, x["t"]))
     json.dump({"sources": out, "events": evs}, open(os.path.join(SRC, "sources.json"), "w", encoding="utf-8"),
               ensure_ascii=False, separators=(",", ":"))
