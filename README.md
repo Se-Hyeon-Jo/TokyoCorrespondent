@@ -151,9 +151,9 @@ Unity로 옮기기 전에 게임 규칙을 시험한 웹 프로토타입(시즌 
 | `Tools/` | 인물 생성(`mpfb/`), 간판·깃발 이미지(`street/`), 동작 변환(`BandaiNamco/`), 배포 스크립트 |
 
 ### 저장하면 바로 웹에 반영
-이 맥의 Claude Code 세션(폴더 `TokyoCorrespondent`, worktree 끔)에서 작업이 끝날 때마다:
-1. `Tools/autoship.sh`가 바뀐 것을 커밋해 `main`에 올린다 (`.claude/settings.json`의 Stop 훅)
-2. 게임 내용(`Assets`·`ProjectSettings`·`Packages`)이 바뀌었으면 `Tools/deploy-web.sh`가 웹 빌드를 만들어 릴리스 `web-latest`에 올린다
+이 저장소를 받은 컴퓨터에서 Claude Code 작업이 끝날 때마다 (`.claude/settings.json`의 Stop 훅):
+1. `Tools/autoship.sh`가 바뀐 것을 커밋해 지금 브랜치(보통 `main`)에 올린다. 팀원이 먼저 올린 게 있으면 받아서 그 위에 얹는다. 같은 곳을 고쳐 충돌하면 올리지 않고 "자동 푸시 실패"를 띄운다
+2. `main`에서 게임 내용(`Assets`·`ProjectSettings`·`Packages`)이 바뀌었고 Unity 6000.6.10f1이 기본 위치에 깔린 맥이면, `Tools/deploy-web.sh`가 웹 빌드를 만들어 릴리스 `web-latest`에 올린다
 3. GitHub Actions(`웹 배포`)가 그 빌드를 GitHub Pages에 배포한다. 3D 판은 `/3d/`, 화면 프로토타입은 `/prototype/`에 놓이고 첫 주소는 프로토타입으로 간다
 
 `Docs/prototype/`만 바꿨을 때는 `main`에 올린 뒤 `gh workflow run deploy-web.yml --ref main`으로 배포를 부른다(올리기만으로는 배포되지 않는다).
