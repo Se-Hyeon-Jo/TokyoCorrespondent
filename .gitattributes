@@ -33,3 +33,6 @@
 *.otf filter=lfs diff=lfs merge=lfs -text
 *.zip filter=lfs diff=lfs merge=lfs -text
 *.scenetemplate filter=lfs diff=lfs merge=lfs -text
+
+# 스핀오프(아베 빙의) 웹 영화의 그림은 LFS 없이 그대로 둔다(Pages 배포가 sparse checkout 으로 복사하므로). 영상은 릴리스에 올린다
+Docs/spinoff/media/** -filter -diff -merge

@@ -1,0 +1,217 @@
+// 아베 빙의 스핀오프: 장면 데이터(data/*.json)를 순서대로 재생하는 플레이어 하나.
+// 장면 = 그림(또는 영상) + 자막 묶음 (+ 갈림길). 갈림길의 등급이 숨은 의심 점수를 움직이고, 깃발이 뒤 장면 판본을 고른다.
+const $ = s => document.querySelector(s);
+const SAVE = 'abe-save';
+let D, flow = [], S, timers = [], waiting = null;
+
+const fresh = () => ({ i: 0, score: D.config.start, log: [], flags: [], picks: {}, effects: { support: 0, economy: 0, korea: 0, world: 0 }, shown: [] });
+const at = (sec, f) => timers.push(setTimeout(f, sec * 1000));
+const clear = () => { timers.forEach(clearTimeout); timers = []; waiting = null; };
+const has = f => f[0] === '!' ? !S.flags.includes(f.slice(1)) : S.flags.includes(f);
+const kdate = d => d ? d.replace(/(\d+)-(\d+)-(\d+)/, (_, y, m, dd) => `${y}년 ${+m}월 ${+dd}일`).replace(/(\d+)-(\d+)$/, (_, y, m) => `${y}년 ${+m}월`) : '';
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const src = ids => (ids || []).map(id => D.sources[id] ? `<a href="${esc(D.sources[id].u)}" target="_blank" rel="noopener">${esc(D.sources[id].t)}</a>` : `<span class="src">[출처 미확인: ${esc(id)}]</span>`).join(' · ');
+
+async function load() {
+  const names = ['common', 'round1', 'round2', 'round3', 'round4'];
+  const files = await Promise.all(names.map(n => fetch(`data/${n}.json`).then(r => r.json())));
+  const [common, ...rounds] = files;
+  const db = await fetch('data/sources-db.json').then(r => r.json()).catch(() => []);
+  D = { ...common, rounds, sources: {} };
+  db.forEach(r => D.sources[r.id] = r);                       // 기존 출처 DB (759건 중 2012~2022)
+  files.forEach(f => Object.assign(D.sources, f.sources || {})); // 새로 조사한 출처
+  D.branches = Object.assign({}, ...files.map(f => f.branches || {}));
+  D.forks = {};
+  rounds.forEach(r => r.scenes.forEach(sc => { if (sc.fork) D.forks[sc.fork.id] = { ...sc.fork, round: r.round, scene: sc }; }));
+  Object.values(D.branches).forEach(sc => { if (sc.fork) D.forks[sc.fork.id] = { ...sc.fork, scene: sc }; });
+  flow = [
+    ...D.opening.map(s => ({ ...s, group: 'opening' })),
+    { type: 'text', id: 'concept', ...D.concept },
+    ...rounds.flatMap(r => [{ type: 'roundtitle', id: `r${r.round}-title`, ...r.title }, ...r.scenes, { type: 'round_end', id: `r${r.round}-end`, round: r.round }]),
+    ...D.ending.nara,
+    { type: 'ending', id: 'ending' },
+    { type: 'result', id: 'result' },
+  ];
+  menu();
+}
+
+// ── 타이틀 ──
+function menu() {
+  clear(); S = null;
+  $('#panel').className = ''; $('#choice').className = ''; $('#stage').innerHTML = ''; $('#sub').textContent = ''; $('#tag').textContent = $('#date').textContent = '';
+  $('#vignette').className = ''; $('#signal').className = ''; $('#skip').hidden = true;
+  const saved = localStorage.getItem(SAVE);
+  const m = $('#menu'); m.className = 'on';
+  m.innerHTML = `<div class="bg" style="${D.title.img ? `background-image:url(media/${esc(D.title.img)})` : ''}"></div>
+  <nav><h1>${esc(D.title.name)}<small>${esc(D.title.sub || '')}</small></h1>
+    <button data-go="start">처음부터</button>
+    ${saved ? '<button data-go="resume">이어하기</button>' : ''}
+    <button data-go="opening">오프닝 다시 보기</button>
+    <button data-go="sources">자료와 출처</button></nav>
+  <div class="note">${esc(D.title.note || '')}</div>`;
+  m.onclick = e => {
+    const go = e.target.dataset.go; if (!go) return;
+    m.className = '';
+    if (go === 'resume') { S = JSON.parse(saved); play(S.i); return; }
+    S = fresh();
+    if (go === 'start') play(0);
+    if (go === 'opening') { S.replay = true; play(0); }
+    if (go === 'sources') sourcesPanel();
+  };
+}
+
+// ── 재생 ──
+function play(i) {
+  clear();
+  $('#choice').className = ''; $('#panel').className = ''; $('#signal').className = '';
+  if (i >= flow.length) return menu();
+  S.i = i; if (!S.replay) localStorage.setItem(SAVE, JSON.stringify(S));
+  let sc = flow[i];
+  (sc.variants || []).some(v => has(v.if) && (sc = { ...sc, ...v, variants: null }));   // 깃발에 따른 판본 (첫 번째 맞는 것)
+  if (S.replay && sc.group !== 'opening') return menu();
+  $('#skip').hidden = sc.group !== 'opening';
+  $('#vignette').className = S.score >= D.config.signals[2].at ? 'on' : '';
+  if (sc.type === 'text') return textScene(sc);
+  if (sc.type === 'roundtitle') return roundTitle(sc);
+  if (sc.type === 'round_end') return roundEnd(sc);
+  if (sc.type === 'ending') { const list = S.score <= D.config.escape ? D.ending.escape : D.ending.death; flow.splice(i, 1, ...list); return play(i); }
+  if (sc.type === 'result') return result();
+  shot(sc);
+}
+
+function media(sc, cls = '') {
+  const w = document.createElement('div'); w.className = 'shot';
+  const ph = () => { const d = document.createElement('div'); d.className = 'ph'; d.innerHTML = `${esc(sc.place || '')}\n<small>${esc(sc.id)}</small>`; w.replaceChildren(d); };
+  if (sc.video) w.innerHTML = `<video muted playsinline preload="auto" src="${(D.config.videoBase || 'media/') + esc(sc.video)}"></video>`;
+  else if (sc.img) { const im = new Image(); im.className = `cam-${sc.cam || 'push'}`; im.alt = ''; im.onerror = ph; im.src = `media/${sc.img}`; w.appendChild(im); }
+  else ph();
+  const bg = $('#stage'); bg.appendChild(w); [...bg.children].slice(0, -2).forEach(x => x.remove());
+  requestAnimationFrame(() => { w.classList.add('on'); const v = w.querySelector('video'); if (v) v.play().catch(() => {}); });
+  return w;
+}
+
+function shot(sc) {
+  media(sc);
+  $('#date').textContent = kdate(sc.date);
+  const tag = $('#tag'); tag.textContent = sc.tag ?? '재구성한 가상 장면'; tag.className = sc.fiction ? 'fiction' : '';
+  const subs = sc.subs || [];
+  let n = 0;
+  const step = () => {
+    if (n >= subs.length) { say(''); return sc.fork ? fork(sc) : at(sc.hold ?? 1.2, next); }
+    const line = subs[n++]; say(line);
+    const dur = Math.min(7.5, 2.2 + line.length * 0.065);
+    waiting = step; at(dur, step);
+  };
+  at(sc.delay ?? 1, step);
+}
+function say(line) {
+  const el = $('#sub'); el.className = '';
+  const m = line.match(/^([^:：()（]{1,8})[:：]\s*(.+)$/s);
+  if (m) el.innerHTML = `<span class="who">${esc(m[1])}</span>${esc(m[2])}`;
+  else { el.textContent = line; if (!/^[(（]/.test(line)) el.className = 'narr'; }
+}
+const next = () => play(S.i + 1);
+function advance() { if (waiting) { const f = waiting; clear(); f(); } }
+
+function textScene(sc) {
+  media({ ...sc, img: sc.img, cam: 'drift' });
+  const d = document.createElement('div'); d.className = 'text-scene fade'; d.textContent = sc.lines.join('\n'); $('#stage').appendChild(d);
+  $('#date').textContent = ''; $('#tag').textContent = '';
+  $('#choice').className = 'on'; $('#choice').innerHTML = `<button>${esc(sc.button || '다음')}</button>`;
+  $('#choice button').onclick = next;
+}
+function roundTitle(sc) {
+  media(sc);
+  const d = document.createElement('div'); d.className = 'roundtitle fade'; d.innerHTML = `<div><b>${esc(sc.name)}</b><span>${esc(sc.years)}</span></div>`; $('#stage').appendChild(d);
+  $('#date').textContent = ''; $('#tag').textContent = ''; say('');
+  waiting = next; at(sc.video ? 8.5 : 5, next);
+}
+
+// ── 갈림길 ──
+function fork(sc) {
+  const f = sc.fork; const c = $('#choice');
+  c.innerHTML = `<div class="q">${esc(f.question || '')}</div>` + f.options.map(o => `<button data-o="${o.id}">${esc(o.line)}</button>`).join('');
+  c.className = 'on'; c.querySelector('button').focus();
+  c.onclick = e => {
+    const o = f.options.find(x => x.id === e.target.dataset.o); if (!o) return;
+    c.className = ''; c.onclick = null;
+    const w = D.config.weights[f.type][o.grade] ?? 0;
+    S.score += w; S.picks[f.id] = o.id; S.log.push({ fork: f.id, opt: o.id, grade: o.grade, delta: w, score: S.score });
+    (o.flags || []).forEach(fl => !S.flags.includes(fl) && S.flags.push(fl));
+    Object.entries(o.effects || {}).forEach(([k, v]) => S.effects[k] = (S.effects[k] || 0) + v);
+    if (o.then) flow.splice(S.i + 1, 0, ...o.then.map(id => ({ fiction: true, tag: '가상 전개', ...D.branches[id] })));
+    const lines = [o.react].filter(Boolean);
+    const sig = D.config.signals.find(s => S.score >= s.at && !S.shown.includes(s.at));
+    if (sig) { S.shown.push(sig.at); at(lines.length ? 3 : 1, () => { $('#signal').textContent = sig.text; $('#signal').className = 'on'; }); }
+    let n = 0; const step = () => { if (n >= lines.length) { say(''); return at(sig ? 4 : 1, next); } say(lines[n++]); waiting = step; at(4.5, step); };
+    step();
+  };
+}
+
+// ── 라운드 끝: 업무 일지 → 신문 1면 → 그때 실제 일본은 ──
+function roundEnd(sc) {
+  const r = D.rounds[sc.round - 1];
+  const band = S.score >= D.config.signals[1].at ? 'worried' : S.score >= D.config.signals[0].at ? 'uneasy' : 'calm';
+  const paper = (r.paper.flags || []).find(p => has(p.if)) || r.paper;
+  const e = S.effects; const g = (k, label) => `<div class="g"><b>${label}</b><i style="--w:${Math.min(50, Math.abs(e[k] || 0))}%;--x:${(e[k] || 0) < 0 ? '-100%' : '0'}"></i></div>`;
+  const forks = r.scenes.filter(s => s.fork && s.fork.type === 'policy').map(s => s.fork);
+  const rows = forks.map(f => {
+    const o = f.options.find(x => x.id === S.picks[f.id]);
+    return `<tr><td>${kdate(f.date)}<br><small>${esc(f.name || '')}</small></td><td class="you">${o ? esc(o.line) : '—'}${o && o.grade !== 'A' ? '<span class="fic">가상 전개</span>' : ''}${o && o.outcome ? `<br><small>${esc(o.outcome)}</small>` : ''}</td><td>${esc(f.actual.summary)}<br><small>${esc(f.actual.after || '')}</small></td><td class="src">${src(f.actual.sources)}</td></tr>`;
+  }).join('');
+  panel(`<h2>비서관의 업무 일지 · ${esc(r.title.years)}</h2><p class="big">${esc(r.diary[band])}</p>
+  <h2>신문 1면 — 당신이 만든 일본</h2><div class="paper"><small>${esc(paper.date || r.title.years)}</small><h3>${esc(paper.headline)}</h3><p>${esc(paper.lead || '')}</p></div>
+  <div class="gauges">${g('support', '내각 지지')}${g('economy', '경제')}${g('korea', '한일 관계')}${g('world', '중일·미일 관계')}</div>
+  <h2>그때 실제 일본은</h2><table><tr><th>때</th><th>당신</th><th>실제 아베 · 그 뒤</th><th>출처</th></tr>${rows}</table>`, next);
+}
+function panel(html, onNext, label = '다음 ▸') {
+  clear(); $('#choice').className = ''; say(''); $('#date').textContent = $('#tag').textContent = '';
+  const p = $('#panel'); p.className = 'on'; p.scrollTop = 0;
+  p.innerHTML = html + `<button class="next">${label}</button>`;
+  p.querySelector('.next').onclick = onNext;
+}
+
+// ── 결산 ──
+function result() {
+  localStorage.removeItem(SAVE);
+  const log = S.log, W = 900, H = 260, pad = 40;
+  const pts = [[pad, H - pad - D.config.start * 2], ...log.map((l, i) => [pad + (i + 1) * (W - 2 * pad) / log.length, H - pad - Math.max(0, Math.min(100, l.score)) * 2])];
+  const esc50 = H - pad - D.config.escape * 2;
+  const svg = `<svg viewBox="0 0 ${W} ${H}"><line x1="${pad}" x2="${W - pad}" y1="${esc50}" y2="${esc50}" stroke="#a44" stroke-dasharray="4"/><text x="${W - pad}" y="${esc50 - 6}" fill="#a44" font-size="12" text-anchor="end">탈출선 ${D.config.escape}</text>
+    <polyline fill="none" stroke="#ffd080" stroke-width="2" points="${pts.map(p => p.join(',')).join(' ')}"/>${pts.slice(1).map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${log[i].delta > 0 ? '#f66' : '#8c8'}"><title>${esc(D.forks[log[i].fork]?.name || log[i].fork)} ${log[i].delta > 0 ? '+' : ''}${log[i].delta}</title></circle>`).join('')}
+    <text x="${pad}" y="${H - 12}" fill="#888" font-size="12">${kdate(flow.find(s => s.date)?.date)}</text><text x="${W - pad}" y="${H - 12}" fill="#888" font-size="12" text-anchor="end">2022년 7월 8일</text></svg>`;
+  const policy = log.filter(l => D.forks[l.fork]?.type === 'policy'), tmi = log.filter(l => D.forks[l.fork]?.type === 'tmi');
+  const row = l => { const f = D.forks[l.fork], o = f.options.find(x => x.id === l.opt), a = f.options.find(x => x.grade === 'A'); return `<tr><td>${kdate(f.date)}<br><small>${esc(f.name || '')}</small></td><td class="you">${esc(o.line)}${o.grade !== 'A' ? `<br><small>${esc(o.why || '')}</small>` : ''}</td><td>${esc(a?.line || f.actual.summary)}<br><small>${esc(f.actual.summary)}</small></td><td class="src">${src(f.actual.sources)}</td></tr>`; };
+  const tl = policy.map(l => { const f = D.forks[l.fork], o = f.options.find(x => x.id === l.opt); return `<tr><td>${kdate(f.date)}</td><td class="you">${esc(o.outcome || o.line)}${o.grade !== 'A' ? '<span class="fic">가상 전개</span>' : ''}</td><td>${esc(f.actual.after || f.actual.summary)}</td></tr>`; }).join('');
+  // 성향 비교: 그 갈림길에서 입장이 출처로 확인되는 인물만, 6개 이상
+  const fig = Object.entries(D.figures).map(([k, name]) => {
+    const asked = policy.filter(l => D.forks[l.fork].options.some(o => (o.figures || []).includes(k)));
+    const hit = asked.filter(l => (D.forks[l.fork].options.find(o => o.id === l.opt).figures || []).includes(k));
+    return { name, n: asked.length, hit: hit.length, rate: asked.length ? hit.length / asked.length : 0 };
+  }).filter(f => f.n >= D.config.minFigure).sort((a, b) => b.rate - a.rate);
+  const escd = S.score <= D.config.escape;
+  panel(`<h1>${escd ? '빠져나왔다' : '빠져나오지 못했다'}</h1><p>의심 합계 <b>${Math.max(0, Math.min(100, S.score))}</b> (${escd ? '≤' : '>'} ${D.config.escape}). 큰 갈림길 ${policy.filter(l => l.grade === 'A').length}/${policy.length} 일치, 사소한 취향 ${tmi.filter(l => l.grade === 'A').length}/${tmi.length} 일치.</p>
+  <h2>1. 의심은 어디서 올랐나</h2>${svg}
+  <h2>2. 갈림길마다: 당신 / 실제 아베 / 왜 / 출처</h2><table><tr><th>때</th><th>당신</th><th>실제 아베</th><th>출처</th></tr>${policy.map(row).join('')}</table>
+  <h2>2-1. 당신이 만든 일본 · 실제 일본</h2><table><tr><th>때</th><th>당신의 일본</th><th>실제 일본</th></tr>${tl}</table>
+  <h2>사소한 취향</h2><table>${tmi.map(row).join('')}</table>
+  <h2>3. 이 갈림길들에서 당신과 같은 쪽에 선 사람</h2><p><small>각 갈림길에서 그 입장을 공개적으로 밝힌 것이 출처로 확인되는 인물만 셉니다. 일치율 = 같은 선택 ÷ 그 인물의 입장이 있는 갈림길. 성향 진단이 아닙니다.</small></p>
+  <table>${fig.map(f => `<tr><td>${esc(f.name)}</td><td>${Math.round(f.rate * 100)}%</td><td><small>${f.hit}/${f.n}</small></td></tr>`).join('') || '<tr><td>입장이 확인된 갈림길이 6개를 넘는 인물이 없습니다.</td></tr>'}</table>
+  <p><small>${esc(D.title.note || '')}</small></p>`, menu, '처음으로');
+}
+function sourcesPanel() {
+  const used = new Set(); Object.values(D.forks).forEach(f => { (f.actual.sources || []).forEach(s => used.add(s)); f.options.forEach(o => (o.basis || []).forEach(s => used.add(s))); });
+  const rows = [...used].map(id => D.sources[id]).filter(Boolean).sort((a, b) => (a.d || '').localeCompare(b.d || ''));
+  panel(`<h1>자료와 출처</h1><p><small>${esc(D.title.note || '')} 갈림길·취향·가상 전개의 근거로 쓴 자료 ${rows.length}건. 기존 「도쿄 특파원」 출처 자료실의 자료는 같은 번호를 씁니다.</small></p>
+  <table>${rows.map(r => `<tr><td>${esc(r.d || '')}</td><td><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a><br><small>${esc(r.o || '')}</small></td></tr>`).join('')}</table>`, menu, '돌아가기');
+}
+
+// ── 입력 ──
+$('#sub').onclick = advance; $('#stage').onclick = advance;
+$('#skip').onclick = () => { const j = flow.findIndex(s => s.group !== 'opening'); S.replay ? menu() : play(j); };
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') return menu();
+  if ([' ', 'Enter', 'ArrowRight'].includes(e.key) && !e.target.closest('button')) { e.preventDefault(); advance(); }
+});
+window.dbg = { play: i => play(i), jump: id => play(flow.findIndex(s => s.id === id)), S: () => S };
+load();

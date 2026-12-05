@@ -65,3 +65,6 @@ __pycache__/
 # ---- 출처 원본 파일: GitHub 릴리스 sources-latest 에 둔다(수백 MB) ----
 /Sources/originals/
 /Sources/release/
+
+# 스핀오프 영상은 릴리스 spinoff-media 에 올린다(저장소에는 그림만)
+Docs/spinoff/media/*.mp4

@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "spinoff", "runtimeExecutable": "/bin/sh", "runtimeArgs": ["-c", "cd /private/tmp/claude-501/s/571233897787/scratchpad/site && exec python3 -m http.server 8848 --bind 127.0.0.1"], "port": 8848 }
+  ]
+}

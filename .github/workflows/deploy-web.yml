@@ -2,6 +2,7 @@
 # Tools/deploy-web.sh 가 web.zip 을 올린 뒤 이 워크플로를 부른다. Unity 빌드는 여기서 하지 않는다(라이선스·시간)
 #   /            첫 주소. 화면 프로토타입(/prototype/)으로 보낸다
 #   /prototype/  Docs/prototype/*.html (시즌 5 화면 프로토타입, 책상 일 시험판, 예전 1965 프로토타입)
+#   /spinoff/    Docs/spinoff/ (아베 빙의 스핀오프 웹 영화. 그림은 저장소에, 영상은 릴리스 spinoff-media 에)
 #   /3d/         Unity 웹 빌드
 name: 웹 배포
 on: workflow_dispatch
@@ -21,7 +22,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: Docs/prototype
+          sparse-checkout: |
+            Docs/prototype
+            Docs/spinoff
       - name: 웹 빌드 받기
         env:
           GH_TOKEN: ${{ github.token }}
@@ -29,8 +32,10 @@ jobs:
           gh release download web-latest -R "${{ github.repository }}" -p web.zip
           mkdir -p site/3d && unzip -q web.zip -d site/3d && touch site/.nojekyll   # Unity 3D 판: /3d/
           mkdir -p site/prototype && cp Docs/prototype/*.html site/prototype/       # 화면 프로토타입들: /prototype/
+          cp -r Docs/spinoff site/spinoff && rm -f site/spinoff/check.py             # 스핀오프 웹 영화: /spinoff/
+          gh release download spinoff-media -R "${{ github.repository }}" -D site/spinoff/media 2>/dev/null || echo '영상 릴리스 없음(그림으로 대신 재생)'
           # 첫 주소는 화면 프로토타입으로 보낸다
-          printf '%s\n' '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>도쿄 특파원</title><meta http-equiv="refresh" content="0; url=prototype/"></head><body style="background:#0c0f12;color:#dfe5ea;font-family:sans-serif"><p><a style="color:#8fc0e8" href="prototype/">화면 프로토타입 열기</a> · <a style="color:#8fc0e8" href="3d/">3D 판 열기</a></p><script>location.replace("prototype/")</script></body></html>' > site/index.html
+          printf '%s\n' '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>도쿄 특파원</title><meta http-equiv="refresh" content="0; url=prototype/"></head><body style="background:#0c0f12;color:#dfe5ea;font-family:sans-serif"><p><a style="color:#8fc0e8" href="prototype/">화면 프로토타입 열기</a> · <a style="color:#8fc0e8" href="3d/">3D 판 열기</a> · <a style="color:#8fc0e8" href="spinoff/">스핀오프 「그날, 나는 아베였다」</a></p><script>location.replace("prototype/")</script></body></html>' > site/index.html
           du -sh site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
