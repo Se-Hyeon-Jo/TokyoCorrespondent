@@ -40,7 +40,7 @@ T1 = 반드시, T2 = 장 전환·역사 전환, T3 = 오프닝 나머지·해외
 | T1 | title.mp4 | 타이틀 배경 | 12 | title.jpg | 완료. 밤의 빈 집무실(첫 프레임이 집무실이라 그대로 감), 루프 |
 | T1 | op-1960.mp4 | op-1 | 10 | op-kishi.jpg | 완료. 1960 국회 앞 데모, 흑백 뉴스릴 팬 |
 | T1 | op-2012.mp4 | op-5 | 8 | op-2012.jpg | 완료. 당 본부 복도 기자 스크럼, 움직임 좋음 |
-| T1 | r1-car.mp4 | r1-car | 8 | r1-car.jpg | 완료(약함: 보도 행인이 서 있음. 재촬영 후보) |
+| T1 | r1-car.mp4 | r1-car | 8 | r1-car.jpg | 완료. 12/5 재촬영본으로 교체(행인·자전거 움직임) |
 | T1 | r4-home.mp4 | r4-after 2020-09-16 | 8 | r4-home.jpg | 완료. 이웃 손 흔듦 → 현관 신발 → 문 |
 | T1 | r4-eve.mp4 | r4-last 2022-07-07 밤 | 10 | r4-eve.jpg | 사저 서재 밤, 창밖 비, 책상 위 일정표 |
 | T2 | r1-title.mp4 | 제1장 2012–14 | 8 | r1-title.jpg | 완료. 2013 겨울 아침 출근길 |
@@ -62,7 +62,7 @@ T1 = 반드시, T2 = 장 전환·역사 전환, T3 = 오프닝 나머지·해외
 | T3 | r1-kantei.mp4 | r1-appoint 회견장 뒤 | 8 | r1-kantei.jpg | 커튼 뒤에서 보는 기자단, 플래시 |
 | T3 | r1-press.mp4 | r1-tpp 회견 | 8 | r1-press.jpg | 연단 1인칭, 기자들 손 |
 | T3 | r2-cinema.mp4 | r2-t3 / r3-t2 공용 | 8 | r2-cinema.jpg | 연말 영화관 로비 |
-| T3 | r3-golf.mp4 | r3-t1 | 8 | r3-golf.jpg(재생성 중: 1차본은 얼굴·명찰 글자 노출) | 플로리다 골프장 오후 |
+| T3 | r3-golf.mp4 | r3-t1 | 8 | r3-golf.jpg(재생성본) | 플로리다 골프장 오후 |
 | T4 | round_end 배경 3개 | 제1~3장 끝 「그때 실제 일본은」 | 8×3 | - | 각 시기 도쿄 거리 롱테이크 |
 | T4 | 집무실 계열 | r1-f1 등 | 6×n | 각 그림 | 창밖 빛 변화만, 움직임 최소 |
 
@@ -89,3 +89,34 @@ T1 = 반드시, T2 = 장 전환·역사 전환, T3 = 오프닝 나머지·해외
 - 얼굴이 특정 실존 인물로 보임 → 폐기, 재촬영.
 - 글자·로고가 생김, 손가락·군중 기형, 슬로모션·광고풍 → 폐기.
 - 첫 프레임과 톤이 어긋남(색·화각) → 그림만 쓰고 영상은 다른 장면에 재활용.
+
+## 현황 (12/5 23:10, 2차 창 마감)
+
+사용량: 전체 40%, 2차 창 95%. 본편 영상 36개(릴리스 spinoff-media와 동일). 2차 창에서 20개 생성, 전부 검수 통과.
+
+2차 창에서 확인한 규칙: 군중 장면은 첫 프레임 없이 프롬프트에 사람별 동작을 적으면 자연스럽게 움직인다(나라 연설·2006 스크럼·회견장·개표·국회·축하 자리). 비군중 1인칭은 첫 프레임을 주는 쪽이 그림과 이어져 좋다. 글자가 박힌 정지 그림(op-2002 날짜, r2-cinema 표)은 잘라내거나 첫 프레임 없이 간다.
+
+남은 본편 정지 장면 21개 (3차 창 03:04~, 4차 창 08:04~ 에서 8초씩):
+- nara-1 nara-car.jpg
+- r1-f2 r1-office-night.jpg
+- r1-t3 r1-dinner.jpg
+- r1-f3 r1-office-winter.jpg
+- r1-f4 r1-cabinet.jpg
+- r2-f2 r2-office-summer.jpg
+- r2-f4 r2-office-winter.jpg
+- r2-t1 r2-morning-pill.jpg
+- r3-kenpo r3-kenpo.jpg
+- r3-f2 r3-kantei2.jpg
+- r3-f3 r3-office2.jpg
+- r3-f4 r3-meti.jpg
+- r3-t3 r3-film.jpg
+- r4-f1 r4-taskforce.jpg
+- r4-f2 r4-phone.jpg
+- r4-f3 r4-masks.jpg
+- r4-t1 r4-lunch.jpg
+- r4-f4 r4-resign.jpg
+- r4-t2 r4-golf.jpg
+- r4-taiwan r4-online.jpg
+- r4-t3 r4-snack.jpg
+
+(end-escape-1·end-death-2의 black.jpg는 그대로 둔다.)
