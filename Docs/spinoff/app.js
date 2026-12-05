@@ -122,7 +122,7 @@ function shot(sc) {
   const step = () => {
     if (n >= subs.length) { say(''); return sc.fork ? fork(sc) : at(sc.hold ?? 1.2, next); }
     const line = subs[n++]; say(line);
-    const dur = Math.min(7.5, 2.2 + line.length * 0.065);
+    const dur = Math.min(8, 1.6 + line.length * 0.06);   // 짧은 줄은 빨리, 긴 줄은 최대 8초 (자막 클릭으로 바로 넘길 수 있음)
     waiting = step; at(dur, step);
   };
   at(sc.delay ?? 1, step);
