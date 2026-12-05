@@ -382,9 +382,9 @@
     "reviewed": false,
     "question": "",
     "actual": {
-     "summary": "아베는 극단적으로 매운 음식을 좋아했고 타바스코를 넣은 야키소바가 특기 요리라고 말한 것으로 소개된다(위키백과 인물 항목의 각주 근거).",
+     "summary": "아베는 2018년 6월 총리관저 간담회에서 자신의 특기 요리가 야키소바이며 비법은 타바스코라고 직접 밝혔다(과하면 못 먹는다고도 말함).",
      "sources": [
-      "s-wikipedia-abe-profile"
+      "s-sankei-20180627"
      ]
     },
     "options": [
@@ -597,9 +597,10 @@
     "reviewed": false,
     "question": "",
     "actual": {
-     "summary": "골프는 아베의 취미 가운데 하나로, 미국 유학 시절에도 현지 친구들과 쳤다고 소개된다(위키백과 인물 항목의 각주 근거).",
+     "summary": "골프는 아베의 대표적 여가였다. 2013년 여름휴가에만 6라운드를 돌았고, 2019년 5월에는 트럼프 대통령과 모바라CC에서 쳤다고 관저가 사진을 공개했다.",
      "sources": [
-      "s-wikipedia-abe-profile"
+      "s-gendai-20130824",
+      "s-afpbb-20190526"
      ]
     },
     "options": [
@@ -674,9 +675,9 @@
     "reviewed": false,
     "question": "",
     "actual": {
-     "summary": "아베는 과자 「블랙선더」를 아주 좋아한다고 소개된 적이 있다(위키백과 인물 항목의 각주 근거).",
+     "summary": "2017년 중의원 선거 개표 방송(후지TV)이 아베의 프로필에 「블랙선더를 아주 좋아함」이라고 소개해 화제가 됐다.",
      "sources": [
-      "s-wikipedia-abe-profile"
+      "s-sponichi-20171022"
      ]
     },
     "options": [
@@ -992,6 +993,30 @@
    "u": "https://ja.wikipedia.org/wiki/安倍晋三",
    "d": "2022",
    "o": "Wikipedia"
+  },
+  "s-sankei-20180627": {
+   "t": "産経ニュース: 安倍首相の得意料理は「焼きそば」 隠し味はタバスコ",
+   "u": "https://www.sankei.com/article/20180627-JA6H5Y5IYZOSDEWI7AEGUKDKHE/",
+   "d": "2018-06-27",
+   "o": "産経新聞"
+  },
+  "s-gendai-20130824": {
+   "t": "現代ビジネス: あの人とは友人で あの人とはゴルフをしない 安倍首相の夏休み (歳川隆雄)",
+   "u": "https://gendai.media/articles/-/36793",
+   "d": "2013-08-24",
+   "o": "現代ビジネス"
+  },
+  "s-afpbb-20190526": {
+   "t": "AFPBB News: トランプ米大統領と安倍首相、仲良く自撮り 首相官邸が写真公開",
+   "u": "https://www.afpbb.com/articles/-/3226822",
+   "d": "2019-05-26",
+   "o": "AFPBB News"
+  },
+  "s-sponichi-20171022": {
+   "t": "スポニチ Sponichi Annex: 衆院選、安倍首相「ブラックサンダーが大好き」紹介にネット沸く！「どんだけ好きなんだ」",
+   "u": "https://www.sponichi.co.jp/entertainment/news/2017/10/22/kiji/20171022s00041000353000c.html",
+   "d": "2017-10-22",
+   "o": "スポニチ"
   }
  }
 }

@@ -66,9 +66,9 @@
     "reviewed": false,
     "question": "",
     "actual": {
-     "summary": "아베는 단것, 특히 아이스크림을 즐겼다고 여러 지인과 기사가 전한다.",
+     "summary": "아베는 취침 전 비디오를 보며 아이스크림을 먹는 걸 좋아했으나 아내의 권유로 끊었고, 냉장고에서 아이스가 치워져 참다못해 편의점에 직접 사러 갔다고 2017년 인터뷰에서 밝혔다.",
      "sources": [
-      "s-nishinippon-food"
+      "s-zakzak-20170104"
      ]
     },
     "options": [
@@ -242,7 +242,7 @@
     "reviewed": false,
     "question": "",
     "actual": {
-     "summary": "아베는 술을 거의 마시지 않았고, 건배도 입만 대는 정도였다고 전해진다.",
+     "summary": "아베는 스스로 술을 못 마신다(下戸)고 하며 술을 거의 마시지 않았다고 PRESIDENT Online(栗下直也『政治家の酒癖』 발췌)이 전한다.",
      "sources": [
       "s-president-sake"
      ]
@@ -422,8 +422,9 @@
     "reviewed": false,
     "question": "",
     "actual": {
-     "summary": "아베는 야키니쿠를 좋아해 자주 찾았다고 기사와 지인이 전한다.",
+     "summary": "아베의 좋아하는 음식은 야키니쿠(와 수박)라고 자민당 총재선거 2018 공식 프로필에 실려 있고, 서일본신문은 총리 회식에 스테이크·야키니쿠 같은 고기가 많았다고 분석했다.",
      "sources": [
+      "s-jimin-2018",
       "s-nishinippon-food"
      ]
     },
@@ -948,46 +949,28 @@
  },
  "sources": {
   "s-nishinippon-food": {
-   "t": "西日本新聞: 아베 전 총리가 좋아한 음식 (아이스크림·야키니쿠·라멘)",
+   "t": "西日本新聞: 首相メシ、元気の源は「肉」 体調のバロメーター？会食を分析 (유료기사, 공개부분: 스테이크·야키니쿠 등 고기 회식)",
    "u": "https://www.nishinippon.co.jp/item/n/573412/",
-   "d": "2019",
+   "d": "2020-01-06",
    "o": "西日本新聞"
   },
   "s-president-sake": {
-   "t": "PRESIDENT: 아베 전 총리는 술을 거의 마시지 않았다",
+   "t": "PRESIDENT Online: 会社員時代の評価は｢皆に好かれる有能な会社員｣…安倍晋三がサラリーマン時代に絶対にやらなかったこと 下戸なのに飲みの誘いは絶対に断らなかった (栗下直也『政治家の酒癖』 발췌)",
    "u": "https://president.jp/articles/-/68548",
-   "d": "2023",
+   "d": "2023-04-19",
    "o": "PRESIDENT Online"
   },
-  "42bfa567e8f381c486b6cb7909b064b4": {
-   "t": "정부·일본은행 공동성명 (2013.1.22) — 출처 DB에서 id 바꿀 것",
-   "u": "https://www.boj.or.jp/",
-   "d": "2013-01-22",
-   "o": "内閣府・財務省・日本銀行"
+  "s-zakzak-20170104": {
+   "t": "ZAKZAK: 安倍首相特別インタビュー「トランプ氏は『信用できる』」「プーチン氏とは『新しいアプローチ』」…禁アイス耐えられず自らコンビニも告白 (4/5ページ, 웨이백머신 보존본)",
+   "u": "https://web.archive.org/web/20170106195324/https://www.zakzak.co.jp/society/politics/news/20161228/plt1612281758006-n4.htm",
+   "d": "2017-01-04",
+   "o": "ZAKZAK(夕刊フジ)"
   },
-  "42bfa567e8f381da9d1bff23a66a39f4": {
-   "t": "「量的・質的金融緩和」の導入について (2013.4.4) — 출처 DB에서 id 바꿀 것",
-   "u": "https://www.boj.or.jp/",
-   "d": "2013-04-04",
-   "o": "日本銀行"
-  },
-  "42bfa567e8f381349bced8e5edf4240c": {
-   "t": "安倍内閣総理大臣記者会見 (소비세율 인상 결정, 2013.10.1)",
-   "u": "https://www.kantei.go.jp/jp/96_abe/statement/2013/1001kaiken.html",
-   "d": "2013-10-01",
-   "o": "首相官邸"
-  },
-  "41ffa567e8f3817abcc2eea9d31ffe9d": {
-   "t": "安倍内閣総理大臣の談話 「恒久平和への誓い」 (야스쿠니 참배, 2013.12.26)",
-   "u": "https://www.kantei.go.jp/jp/96_abe/statement/2013/1226danwa.html",
-   "d": "2013-12-26",
-   "o": "首相官邸"
-  },
-  "42afa567e8f38120ad19fe4620aadb9c": {
-   "t": "国の存立を全うし、国民を守るための切れ目のない安全保障法制の整備について (각의결정, 2014.7.1)",
-   "u": "https://www.cas.go.jp/jp/gaiyou/jimu/pdf/anpohosei.pdf",
-   "d": "2014-07-01",
-   "o": "内閣官房"
+  "s-jimin-2018": {
+   "t": "自由民主党 総裁選2018 安倍晋三 プロフィール (좋아하는 음식: 焼肉、スイカ)",
+   "u": "https://www.jimin.jp/election/results/sousai18/profile/abe_shinzo.html",
+   "d": "2018",
+   "o": "自由民主党"
   }
  }
 }
