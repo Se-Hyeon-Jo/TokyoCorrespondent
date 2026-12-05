@@ -70,7 +70,7 @@
       "type": "shot",
       "date": "2017-02-17",
       "img": "r3-diet.jpg",
-      "cam": "push",
+      "cam": "still",
       "place": "중의원 예산위원회",
       "subs": [
         "2017년 2월 17일. 국회.",
@@ -166,7 +166,8 @@
             ]
           }
         ]
-      }
+      },
+      "video": "r3-diet.mp4"
     },
     {
       "id": "r3-kenpo",
