@@ -43,7 +43,7 @@ function menu() {
   $('#vignette').className = ''; $('#signal').className = ''; $('#skip').hidden = true;
   const saved = localStorage.getItem(SAVE);
   const m = $('#menu'); m.className = 'on';
-  m.innerHTML = `<div class="bg" style="${D.title.img ? `background-image:url(media/${esc(D.title.img)})` : ''}"></div>
+  m.innerHTML = `<div class="bg" style="${D.title.img ? `background-image:url(media/${esc(D.title.img)})` : ''}">${D.title.video ? `<video autoplay muted loop playsinline src="${(D.config.videoBase || 'media/') + esc(D.title.video)}"></video>` : ''}</div>
   <nav><h1>${esc(D.title.name)}<small>${esc(D.title.sub || '')}</small></h1>
     <button data-go="start">처음부터</button>
     ${saved ? '<button data-go="resume">이어하기</button>' : ''}
@@ -83,7 +83,7 @@ function play(i) {
 function media(sc, cls = '') {
   const w = document.createElement('div'); w.className = 'shot';
   const ph = () => { const d = document.createElement('div'); d.className = 'ph'; d.innerHTML = `${esc(sc.place || '')}\n<small>${esc(sc.id)}</small>`; w.replaceChildren(d); };
-  if (sc.video) w.innerHTML = `<video muted playsinline preload="auto" src="${(D.config.videoBase || 'media/') + esc(sc.video)}"></video>`;
+  if (sc.video) w.innerHTML = `<video ${sc.loop ? 'loop' : ''} ${SOUND ? '' : 'muted'} playsinline preload="auto" src="${(D.config.videoBase || 'media/') + esc(sc.video)}"></video>`;
   else if (sc.img) { const im = new Image(); im.className = `cam-${sc.cam || 'push'}`; im.alt = ''; im.onerror = ph; im.src = `media/${sc.img}`; w.appendChild(im); }
   else ph();
   const bg = $('#stage'); bg.appendChild(w); [...bg.children].slice(0, -2).forEach(x => x.remove());
@@ -112,6 +112,9 @@ function say(line) {
   else { el.textContent = line; if (!/^[(（]/.test(line)) el.className = 'narr'; }
 }
 const next = () => play(S.i + 1);
+let SOUND = localStorage.getItem('abe-sound') !== 'off';
+$('#snd').onclick = () => { SOUND = !SOUND; localStorage.setItem('abe-sound', SOUND ? 'on' : 'off'); $('#snd').textContent = SOUND ? '소리 켬' : '소리 끔'; document.querySelectorAll('#stage video').forEach(v => v.muted = !SOUND); };
+$('#snd').textContent = SOUND ? '소리 켬' : '소리 끔';
 function advance() { if (waiting) { const f = waiting; clear(); f(); } }
 
 function textScene(sc) {

@@ -3,7 +3,9 @@
  "title": {
   "name": "제1장",
   "years": "2012 – 2014",
-  "img": "r1-title.jpg"
+  "img": "r1-title.jpg",
+  "video": "r1-title.mp4",
+  "loop": true
  },
  "scenes": [
   {
@@ -26,13 +28,14 @@
    "type": "shot",
    "date": "2012-12-26",
    "img": "r1-car.jpg",
-   "cam": "pan",
+   "cam": "still",
    "place": "국회로 가는 차 안",
    "subs": [
     "2012년 12월 26일, 도쿄.",
     "5년 만에, 다시 총리가 되는 날.",
     "비서관: 오늘 밤 여사님은 야마구치에 계십니다. 저녁 뒤에 늘 드시는 건 냉동실에 넣어 두었습니다."
-   ]
+   ],
+   "video": "r1-car.mp4"
   },
   {
    "id": "r1-appoint",

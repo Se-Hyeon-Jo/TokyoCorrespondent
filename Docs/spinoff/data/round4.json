@@ -3,7 +3,9 @@
  "title": {
   "name": "제4장",
   "years": "2020 – 2022",
-  "img": "r4-title.jpg"
+  "img": "r4-title.jpg",
+  "video": "r4-title.mp4",
+  "loop": true
  },
  "scenes": [
   {
@@ -547,7 +549,7 @@
    "type": "shot",
    "date": "2020-09-16",
    "img": "r4-home.jpg",
-   "cam": "drift",
+   "cam": "still",
    "place": "도미가야 사저 현관",
    "subs": [
     "2020년 9월 16일. 내각 총사직. 스가 내각이 출범한다.",
@@ -575,7 +577,8 @@
       "(현관 한쪽에 골프백이 기대어 서 있다.)"
      ]
     }
-   ]
+   ],
+   "video": "r4-home.mp4"
   },
   {
    "id": "r4-t2",
