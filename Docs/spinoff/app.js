@@ -84,7 +84,7 @@ function media(sc, cls = '') {
   const w = document.createElement('div'); w.className = 'shot';
   const ph = () => { const d = document.createElement('div'); d.className = 'ph'; d.innerHTML = `${esc(sc.place || '')}\n<small>${esc(sc.id)}</small>`; w.replaceChildren(d); };
   if (sc.video) w.innerHTML = `<video ${sc.loop ? 'loop' : ''} ${SOUND ? '' : 'muted'} playsinline preload="auto" src="${(D.config.videoBase || 'media/') + esc(sc.video)}"></video>`;
-  else if (sc.img) { const im = new Image(); im.className = `cam-${sc.cam || 'push'}`; im.alt = ''; im.onerror = ph; im.src = `media/${sc.img}`; w.appendChild(im); }
+  else if (sc.img) { const im = new Image(); im.className = `cam-${sc.cam || 'push'}`; im.alt = ''; im.onerror = () => { if (sc.imgFallback && im.src.indexOf(sc.imgFallback) < 0) im.src = `media/${sc.imgFallback}`; else ph(); }; im.src = `media/${sc.img}`; w.appendChild(im); }
   else ph();
   const bg = $('#stage'); bg.appendChild(w); [...bg.children].slice(0, -2).forEach(x => x.remove());
   requestAnimationFrame(() => { w.classList.add('on'); const v = w.querySelector('video'); if (v) v.play().catch(() => {}); });
@@ -143,7 +143,7 @@ function fork(sc) {
     S.score += w; S.picks[f.id] = o.id; S.log.push({ fork: f.id, opt: o.id, grade: o.grade, delta: w, score: S.score });
     (o.flags || []).forEach(fl => !S.flags.includes(fl) && S.flags.push(fl));
     Object.entries(o.effects || {}).forEach(([k, v]) => S.effects[k] = (S.effects[k] || 0) + v);
-    if (o.then) flow.splice(S.i + 1, 0, ...o.then.map(id => ({ fiction: true, tag: '가상 전개', ...D.branches[id] })));
+    if (o.then) flow.splice(S.i + 1, 0, ...o.then.map(id => ({ fiction: true, tag: '가상 전개', imgFallback: sc.img, ...D.branches[id] })));
     const lines = [o.react].filter(Boolean);
     const sig = D.config.signals.find(s => S.score >= s.at && !S.shown.includes(s.at));
     if (sig) { S.shown.push(sig.at); at(lines.length ? 3 : 1, () => { $('#signal').textContent = sig.text; $('#signal').className = 'on'; }); }
