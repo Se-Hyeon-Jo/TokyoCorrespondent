@@ -70,6 +70,7 @@ function play(i) {
   let sc = flow[i];
   (sc.variants || []).some(v => has(v.if) && (sc = { ...sc, ...v, variants: null }));   // 깃발에 따른 판본 (첫 번째 맞는 것)
   if (S.replay && sc.group !== 'opening') return menu();
+  preload(flow[i + 1]); preload(flow[i + 2]);
   $('#skip').hidden = sc.group !== 'opening';
   $('#vignette').className = S.score >= D.config.signals[2].at ? 'on' : '';
   if (sc.type === 'text') return textScene(sc);
@@ -80,14 +81,35 @@ function play(i) {
   shot(sc);
 }
 
+// 다음 장면 영상을 미리 받아 둔다 (장면 사이 끊김 방지). 받아 둔 요소를 그대로 화면에 쓴다.
+const VB = () => D.config.videoBase || 'media/';
+const pre = {};
+function preload(sc) {
+  if (!sc) return;
+  if (sc.video) { if (pre[sc.video]) return; const v = document.createElement('video'); v.preload = 'auto'; v.muted = true; v.setAttribute('playsinline', ''); v.src = VB() + sc.video; v.load(); pre[sc.video] = v; }
+  else if (sc.img) new Image().src = `media/${sc.img}`;
+}
+
 function media(sc, cls = '') {
   const w = document.createElement('div'); w.className = 'shot';
   const ph = () => { const d = document.createElement('div'); d.className = 'ph'; d.innerHTML = `${esc(sc.place || '')}\n<small>${esc(sc.id)}</small>`; w.replaceChildren(d); };
-  if (sc.video) w.innerHTML = `<video ${sc.loop ? 'loop' : ''} ${SOUND ? '' : 'muted'} playsinline preload="auto" src="${(D.config.videoBase || 'media/') + esc(sc.video)}"></video>`;
+  let v = null;
+  if (sc.video) {
+    v = pre[sc.video] || preload(sc) || pre[sc.video]; delete pre[sc.video];
+    v.loop = !!sc.loop; v.muted = !SOUND; v.volume = 1; w.appendChild(v);
+    if (!sc.loop) {
+      v.ontimeupdate = () => { const r = v.duration - v.currentTime; if (r < 1.2) v.volume = Math.max(0, r / 1.2); };   // 끝나기 전 소리 줄이기
+      v.onended = () => v.classList.add('held');                                                                      // 마지막 프레임에서 천천히 줌
+    }
+  }
   else if (sc.img) { const im = new Image(); im.className = `cam-${sc.cam || 'push'}`; im.alt = ''; im.onerror = () => { if (sc.imgFallback && im.src.indexOf(sc.imgFallback) < 0) im.src = `media/${sc.imgFallback}`; else ph(); }; im.src = `media/${sc.img}`; w.appendChild(im); }
   else ph();
   const bg = $('#stage'); bg.appendChild(w); [...bg.children].slice(0, -2).forEach(x => x.remove());
-  requestAnimationFrame(() => { w.classList.add('on'); const v = w.querySelector('video'); if (v) v.play().catch(() => {}); });
+  let shown = false;
+  const go = () => { if (shown) return; shown = true; w.classList.add('on'); if (v) v.play().catch(() => {}); };
+  const wait = v && v.readyState < 3;                       // 아직 안 받아졌으면 받아질 때까지(최대 2.5초) 앞 장면을 유지
+  if (wait) v.addEventListener('canplay', go, { once: true });
+  setTimeout(go, wait ? 2500 : 30);
   return w;
 }
 

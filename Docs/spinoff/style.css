@@ -13,6 +13,7 @@ body{display:grid;place-items:center;user-select:none}
 .on .cam-pan{animation:pan 14s linear both}
 .on .cam-drift{animation:push 24s ease-in-out both,breathe 5s ease-in-out infinite}
 .on .cam-still{animation:none}
+.shot>video.held{animation:push 12s ease-out both}
 @keyframes wake{0%{transform:scale(1.25) translateY(6%);filter:blur(14px) brightness(.2)}12%{filter:blur(2px) brightness(.9)}18%{filter:blur(8px) brightness(.3)}35%{filter:none}100%{transform:scale(1.04)}}
 @keyframes push{from{transform:scale(1)}to{transform:scale(1.14)}}
 @keyframes pull{from{transform:scale(1.14)}to{transform:scale(1)}}
