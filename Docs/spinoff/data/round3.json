@@ -3,7 +3,9 @@
  "title": {
   "name": "제3장",
   "years": "2017 – 2019",
-  "img": "r3-title.jpg"
+  "img": "r3-title.jpg",
+  "video": "r3-title.mp4",
+  "loop": true
  },
  "scenes": [
   {

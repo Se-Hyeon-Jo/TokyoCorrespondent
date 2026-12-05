@@ -3,7 +3,9 @@
  "title": {
   "name": "제2장",
   "years": "2015 – 2016",
-  "img": "r2-title.jpg"
+  "img": "r2-title.jpg",
+  "video": "r2-title.mp4",
+  "loop": true
  },
  "scenes": [
   {

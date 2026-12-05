@@ -44,8 +44,8 @@ T1 = 반드시, T2 = 장 전환·역사 전환, T3 = 오프닝 나머지·해외
 | T1 | r4-home.mp4 | r4-after 2020-09-16 | 8 | r4-home.jpg | 완료. 이웃 손 흔듦 → 현관 신발 → 문 |
 | T1 | r4-eve.mp4 | r4-last 2022-07-07 밤 | 10 | r4-eve.jpg | 사저 서재 밤, 창밖 비, 책상 위 일정표 |
 | T2 | r1-title.mp4 | 제1장 2012–14 | 8 | r1-title.jpg | 완료. 2013 겨울 아침 출근길 |
-| T2 | r2-title.mp4 | 제2장 2015–16 | 8 | r2-title.jpg | 생성 중 |
-| T2 | r3-title.mp4 | 제3장 2017–19 | 8 | r3-title.jpg | 생성 중 |
+| T2 | r2-title.mp4 | 제2장 2015–16 | 8 | r2-title.jpg | 완료 |
+| T2 | r3-title.mp4 | 제3장 2017–19 | 8 | r3-title.jpg | 완료 |
 | T2 | r4-title.mp4 | 제4장 2020–22 | 8 | r4-title.jpg | 완료. 빈 시부야, 까마귀·비닐봉지 |
 | T2 | r2-diet-night.mp4 | r2-f3 안보법 표결 밤 | 10 | r2-diet-night.jpg | 완료. 빗방울 창 너머 기동대·플래카드 |
 | T2 | r2-hiroshima.mp4 | r2-hiroshima | 10 | r2-hiroshima.jpg | 완료. 아이들·비둘기·돔 |
