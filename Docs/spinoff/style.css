@@ -68,7 +68,9 @@ button:hover,button:focus-visible{background:#fff;color:#000;outline:none}
 .roundtitle{position:absolute;inset:0;z-index:3;display:grid;place-items:center;text-align:center}
 .roundtitle b{font-size:5cqw;font-weight:300;letter-spacing:.3em;display:block}
 .roundtitle span{font-size:2cqw;color:#ccc;letter-spacing:.2em}
-.text-scene{position:absolute;inset:0;z-index:3;display:grid;place-items:center;text-align:center;padding:0 15%;font-size:2.2cqw;line-height:2;white-space:pre-line}
+.text-scene{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2.5cqw;text-align:center;padding:4% 12% 8%;font-size:2cqw;line-height:1.9}
+.text-scene p{margin:0;white-space:pre-line}
+.text-scene button{text-align:center;min-width:0;padding:.6em 2.6em}
 .fade{animation:fadein 2s both}@keyframes fadein{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.on [class*=cam-],#vignette.on{animation:none}}
 

@@ -143,10 +143,10 @@ function advance() { if (waiting) { const f = waiting; clear(); f(); } }
 
 function textScene(sc) {
   media({ ...sc, img: sc.img, cam: 'drift' });
-  const d = document.createElement('div'); d.className = 'text-scene fade'; d.textContent = sc.lines.join('\n'); $('#stage').appendChild(d);
-  $('#date').textContent = ''; $('#tag').textContent = '';
-  $('#choice').className = 'on'; $('#choice').innerHTML = `<button>${esc(sc.button || '다음')}</button>`;
-  $('#choice button').onclick = next;
+  const d = document.createElement('div'); d.className = 'text-scene fade';
+  d.innerHTML = `<p>${esc(sc.lines.join('\n'))}</p><button>${esc(sc.button || '다음')}</button>`;   // 단추를 글 아래에 같이 둔다 (글이 길어도 안 가림)
+  d.querySelector('button').onclick = next; $('#stage').appendChild(d); d.querySelector('button').focus();
+  $('#date').textContent = ''; $('#tag').textContent = ''; $('#choice').className = '';
 }
 function roundTitle(sc) {
   media(sc);
