@@ -2,7 +2,7 @@
 // 장면 = 그림(또는 영상) + 자막 묶음 (+ 갈림길). 갈림길의 등급이 숨은 의심 점수를 움직이고, 깃발이 뒤 장면 판본을 고른다.
 const $ = s => document.querySelector(s);
 const SAVE = 'abe-save';
-let D, flow = [], S, timers = [], waiting = null;
+let D, BASE = [], flow = [], S, timers = [], waiting = null;
 
 const fresh = () => ({ i: 0, score: D.config.start, log: [], flags: [], picks: {}, effects: { support: 0, economy: 0, korea: 0, world: 0 }, shown: [] });
 const SPEED = location.search.includes('fast') ? 0.03 : 1;   // ?fast : 시험 재생(자막 시간 단축)
@@ -25,7 +25,7 @@ async function load() {
   D.forks = {};
   rounds.forEach(r => r.scenes.forEach(sc => { if (sc.fork) D.forks[sc.fork.id] = { ...sc.fork, round: r.round, scene: sc }; }));
   Object.values(D.branches).forEach(sc => { if (sc.fork) D.forks[sc.fork.id] = { ...sc.fork, scene: sc }; });
-  flow = [
+  BASE = [
     ...D.opening.map(s => ({ ...s, group: 'opening' })),
     { type: 'text', id: 'concept', ...D.concept },
     ...rounds.flatMap(r => [{ type: 'roundtitle', id: `r${r.round}-title`, ...r.title }, ...r.scenes, { type: 'round_end', id: `r${r.round}-end`, round: r.round }]),
@@ -33,6 +33,7 @@ async function load() {
     { type: 'ending', id: 'ending' },
     { type: 'result', id: 'result' },
   ];
+  flow = BASE.slice();
   menu();
 }
 
@@ -54,12 +55,36 @@ function menu() {
     const go = e.target.dataset.go; if (!go) return;
     m.className = '';
     m.querySelectorAll('video').forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); });   // 제목 영상 내려받기를 멈춰 첫 장면에 회선을 양보
-    if (go === 'resume') { S = JSON.parse(saved); play(S.i); return; }
-    S = fresh();
+    if (go === 'resume') { S = JSON.parse(saved); return play(rebuild(S.at || '')); }
+    S = fresh(); rebuild();
     if (go === 'start') play(0);
     if (go === 'opening') { S.replay = true; play(0); }
     if (go === 'sources') sourcesPanel();
   };
+}
+
+// ── 재생 목록 ──
+// 갈림길을 고르면 가상 전개 장면이 목록에 끼워지고, 엔딩 자리는 실제 엔딩 장면들로 바뀐다.
+// 새로 시작할 때는 처음 목록으로 되돌리고, 이어하기는 고른 기록(S.log)으로 같은 목록을 다시 만든 뒤 저장한 장면(S.at)을 찾는다.
+const branchScenes = (o, sc) => o.then.map(id => ({ fiction: true, tag: '가상 전개', imgFallback: sc.img, ...D.branches[id] }));
+const endingList = () => S.score <= D.config.escape ? D.ending.escape : D.ending.death;
+function rebuild(at) {
+  flow = BASE.slice();
+  S.log.forEach(l => {
+    const j = flow.findIndex(s => s.fork && s.fork.id === l.fork), o = D.forks[l.fork]?.options.find(x => x.id === l.opt);
+    if (j >= 0 && o?.then) flow.splice(j + 1, 0, ...branchScenes(o, flow[j]));
+  });
+  if (at === undefined) return 0;
+  let j = flow.findIndex(s => s.id === at);
+  if (j < 0) {                                           // 엔딩 장면에서 저장했으면 엔딩 자리를 펼친 뒤 찾는다
+    const e = flow.findIndex(s => s.type === 'ending');
+    if (endingList().some(s => s.id === at)) { flow.splice(e, 1, ...endingList()); j = flow.findIndex(s => s.id === at); }
+  }
+  if (j < 0 && S.log.length) {                           // 장면 이름이 없는 옛 저장: 마지막으로 고른 갈림길의 가상 전개 다음부터
+    const l = S.log[S.log.length - 1], k = flow.findIndex(s => s.fork && s.fork.id === l.fork), o = D.forks[l.fork]?.options.find(x => x.id === l.opt);
+    j = k + 1 + (o?.then?.length || 0);
+  }
+  return Math.max(0, j);
 }
 
 // ── 재생 ──
@@ -67,7 +92,7 @@ function play(i) {
   clear();
   $('#choice').className = ''; $('#panel').className = ''; $('#signal').className = '';
   if (i >= flow.length) return menu();
-  S.i = i; if (!S.replay) localStorage.setItem(SAVE, JSON.stringify(S));
+  S.i = i; S.at = flow[i].id; if (!S.replay) localStorage.setItem(SAVE, JSON.stringify(S));
   let sc = flow[i];
   (sc.variants || []).some(v => has(v.if) && (sc = { ...sc, ...v, variants: null }));   // 깃발에 따른 판본 (첫 번째 맞는 것)
   if (S.replay && sc.group !== 'opening') return menu();
@@ -76,7 +101,7 @@ function play(i) {
   if (sc.type === 'text') return textScene(sc);
   if (sc.type === 'roundtitle') return roundTitle(sc);
   if (sc.type === 'round_end') return roundEnd(sc);
-  if (sc.type === 'ending') { const list = S.score <= D.config.escape ? D.ending.escape : D.ending.death; flow.splice(i, 1, ...list); return play(i); }
+  if (sc.type === 'ending') { flow.splice(i, 1, ...endingList()); return play(i); }
   if (sc.type === 'result') return result();
   shot(sc);
 }
@@ -190,7 +215,7 @@ function fork(sc) {
     S.score += w; S.picks[f.id] = o.id; S.log.push({ fork: f.id, opt: o.id, grade: o.grade, delta: w, score: S.score });
     (o.flags || []).forEach(fl => !S.flags.includes(fl) && S.flags.push(fl));
     Object.entries(o.effects || {}).forEach(([k, v]) => S.effects[k] = (S.effects[k] || 0) + v);
-    if (o.then) flow.splice(S.i + 1, 0, ...o.then.map(id => ({ fiction: true, tag: '가상 전개', imgFallback: sc.img, ...D.branches[id] })));
+    if (o.then) flow.splice(S.i + 1, 0, ...branchScenes(o, sc));
     const lines = [o.react].filter(Boolean);
     const sig = D.config.signals.find(s => S.score >= s.at && !S.shown.includes(s.at));
     if (sig) { S.shown.push(sig.at); at(lines.length ? 3 : 1, () => { $('#signal').textContent = sig.text; $('#signal').className = 'on'; }); }
@@ -210,14 +235,20 @@ function roundForks(r) {                                  // 이 장의 갈림�
 }
 function roundEnd(sc) {
   const r = D.rounds[sc.round - 1], fx = roundForks(r), pol = fx.filter(x => x.f.type === 'policy');
-  const paper = (r.paper.flags || []).find(p => has(p.if)) || r.paper;
-  const diff = pol.filter(x => x.diff), lead = diff[0] || pol[pol.length - 1];
+  const diff = pol.filter(x => x.diff);
+  // 제목·부제·사진은 한 갈림길에서 가져온다: 가상 1면이 따로 있는 첫 갈림길, 없으면 실제 1면(사진은 이 장의 마지막 장면)
+  const pf = x => (r.paper.flags || []).find(p => (x.o.flags || []).includes(p.if));
+  const lead = diff.find(pf), paper = lead ? pf(lead) : r.paper;
+  const end = r.scenes.filter(s => s.img).pop();
+  const sub = lead ? strip(lead.o.outcome || lead.o.why) : (r.paper.sub || r.paper.lead);
+  const pic = lead ? lead.yours : `media/${esc(end.img)}`;
+  const cap = lead ? ((lead.o.then && D.branches[lead.o.then[0]]?.place) || lead.f.scene.place) : end.place;
   const body = pol.map(x => `<p>${esc(kdate(x.f.date))}. ${esc(x.diff ? (x.o.outcome || x.o.why) : x.f.actual.summary)}${x.diff ? '' : ' ' + esc(x.f.actual.after || '')}</p>`).join('');
-  const last = pol[pol.length - 1].f;
-  show('news', `<div class="mast"><b>東京日報</b><small>${esc(kdate(last.date))} · 조간 · 제1면</small></div>
-  <h1>${esc(paper.headline.replace(/\s*—\s*/g, ", "))}</h1><h2>${esc(lead.diff ? strip(lead.o.outcome || lead.o.why) : (lead.f.actual.after || lead.f.actual.summary))}</h2>
-  <div class="body"><figure><div class="pic" style="background-image:url(${lead.diff ? lead.yours : lead.img})"></div><figcaption>${esc((lead.diff && lead.o.then && D.branches[lead.o.then[0]]?.place) || lead.f.scene.place || '')}</figcaption></figure><div class="cols">${body}</div></div>
-  <p class="foot">${diff.length ? `(가상 전개: 당신은 ${esc(diff.map(x => x.f.name).join('·'))}에서 아베와 다른 길을 골랐다)` : '(당신은 이 장의 갈림길에서 모두 아베와 같은 길을 골랐다. 실제 1면에 가깝다)'} ${esc(paper.lead || '')}</p>
+  const foot = paper.lead && paper.lead !== sub ? paper.lead : '';
+  show('news', `<div class="mast"><b>東京日報</b><small>${esc(kdate(r.paper.date || pol[pol.length - 1].f.date))} · 조간 · 제1면</small></div>
+  <h1>${esc(paper.headline.replace(/\s*—\s*/g, ", "))}</h1><h2>${esc(sub)}</h2>
+  <div class="body"><figure><div class="pic" style="background-image:url(${pic})"></div><figcaption>${esc(cap || '')}</figcaption></figure><div class="cols">${body}</div></div>
+  <p class="foot">${diff.length ? `(가상 전개: 당신은 ${esc(diff.map(x => x.f.name).join('·'))}에서 아베와 다른 길을 골랐다)` : '(당신은 이 장의 갈림길에서 모두 아베와 같은 길을 골랐다. 실제 1면에 가깝다)'} ${esc(foot)}</p>
   <button class="next">다음 ▸</button>`);
   $('#panel .next').onclick = () => detail(sc, 0);
 }
