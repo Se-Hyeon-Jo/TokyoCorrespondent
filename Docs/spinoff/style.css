@@ -117,6 +117,8 @@ button:hover,button:focus-visible{background:#fff;color:#000;outline:none}
 #panel.det .th span{position:absolute;left:0;right:0;bottom:0;font-size:.85cqw;padding:.2em .5em;background:#000a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #panel.det .th.diff::after{content:"";position:absolute;right:.4cqw;top:.4cqw;width:.8cqw;height:.8cqw;border-radius:50%;background:#c0392b}
 #panel.det .next{position:static;float:none;margin:0;min-width:0;background:#000;font-size:1.4cqw;flex:none;white-space:nowrap}
-#panel.det footer{display:flex;justify-content:space-between;align-items:flex-end;gap:2cqw;font-size:1.15cqw;color:#bbb}
-#panel.det footer p{margin:0}
-#panel.det footer small{color:#888;font-style:italic;font-size:.9cqw}
+#panel.det footer{display:flex;justify-content:space-between;align-items:center;gap:2cqw}
+#panel.det .meter{flex:1;max-width:40cqw}
+#panel.det .meter b{display:block;font-weight:500;font-size:1.3cqw;color:#ddd;margin-bottom:.4cqw}
+#panel.det .meter i{display:block;height:.9cqw;background:#2a2a2a;position:relative}
+#panel.det .meter i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:#c0392b;transition:width 1.2s ease-out}

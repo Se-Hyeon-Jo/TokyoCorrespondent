@@ -223,8 +223,7 @@ function roundEnd(sc) {
 }
 function detail(sc, i) {
   const r = D.rounds[sc.round - 1], fx = roundForks(r), x = fx[i], f = x.f;
-  const pol = fx.filter(y => y.f.type === 'policy'), tmi = fx.filter(y => y.f.type === 'tmi'), same = n => n.filter(y => !y.diff).length;
-  const band = S.score >= D.config.signals[1].at ? 'worried' : S.score >= D.config.signals[0].at ? 'uneasy' : 'calm';
+  const pct = Math.max(0, Math.min(100, S.score));
   const chain = a => `<ol>${a.filter(Boolean).map(s => `<li>${esc(s)}</li>`).join('')}</ol>`;
   show('det', `<header><button class="nav" data-d="-1" ${i ? '' : 'disabled'}>◂</button><div><h1>${esc(f.name)}${f.ja ? `<span class="ja">(${esc(f.ja)})</span>` : ''}</h1><small>${esc(kdate(f.date))} · ${i + 1}번째 갈림길${f.type === 'tmi' ? ' · 버릇' : ''} · 이 선택에서 의심 ${x.delta > 0 ? '+' : ''}${x.delta}</small></div><button class="nav" data-d="1" ${i < fx.length - 1 ? '' : 'disabled'}>▸</button></header>
   <div class="two">
@@ -232,7 +231,7 @@ function detail(sc, i) {
     <section class="abe"><div class="pic" style="background-image:url(${x.img})"><span>아베의 길</span></div><b>${esc(strip(x.a.line))}</b>${chain([f.actual.summary, f.actual.after])}</section>
   </div>
   <div class="strip">${fx.map((y, j) => `<div class="th ${j === i ? 'cur' : ''} ${y.diff ? 'diff' : ''}" data-i="${j}" style="background-image:url(${y.img})"><span>${esc(y.f.name)}</span></div>`).join('')}</div>
-  <footer><p>아베와 같은 길 ${same(pol)} / ${pol.length}${tmi.length ? ` · 버릇은 ${same(tmi)} / ${tmi.length}` : ''} · 의심 ${Math.max(0, S.score)} / ${D.config.escape}<br><small>비서관의 업무 일지: ${esc(r.diary[band])}</small></p><button class="next">다음 ▸</button></footer>`);
+  <footer><div class="meter"><b>의심 ${pct}%</b><i style="--w:${pct}%"></i></div><button class="next">다음 ▸</button></footer>`);
   const p = $('#panel');
   p.querySelectorAll('.nav').forEach(b => b.onclick = () => detail(sc, i + +b.dataset.d));
   p.querySelector('.strip').onclick = e => { const el = e.target.closest('.th'); if (el) detail(sc, +el.dataset.i); };
