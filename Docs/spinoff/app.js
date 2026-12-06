@@ -164,7 +164,7 @@ $('#snd').textContent = SOUND ? '소리 켬' : '소리 끔';
 function advance() { if (waiting) { const f = waiting; clear(); f(); } }
 
 function textScene(sc) {
-  media({ ...sc, img: sc.img, cam: 'drift' });
+  media({ ...sc, img: sc.img, cam: 'drift' }); say('');   // 앞 장면 자막을 걷는다
   const d = document.createElement('div'); d.className = 'text-scene fade';
   d.innerHTML = `<p>${esc(sc.lines.join('\n'))}</p><button>${esc(sc.button || '다음')}</button>`;   // 단추를 글 아래에 같이 둔다 (글이 길어도 안 가림)
   d.querySelector('button').onclick = next; $('#stage').appendChild(d); d.querySelector('button').focus();

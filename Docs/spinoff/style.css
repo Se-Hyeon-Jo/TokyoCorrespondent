@@ -1,5 +1,5 @@
-html,body{margin:0;height:100%;background:#000;color:#fff;font-family:"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
-body{display:grid;place-items:center;user-select:none}
+html,body{margin:0;height:100%;background:#000;color:#fff;font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif}
+body{display:grid;place-items:center;user-select:none;word-break:keep-all;overflow-wrap:anywhere}
 #screen{position:relative;width:min(100vw,177.8vh);aspect-ratio:16/9;overflow:hidden;container-type:inline-size;background:#000}
 #stage{position:absolute;inset:0}
 .shot{position:absolute;inset:0;opacity:0;transition:opacity 1.2s}
@@ -20,13 +20,13 @@ body{display:grid;place-items:center;user-select:none}
 @keyframes pan{from{transform:scale(1.16) translateX(4%)}to{transform:scale(1.08) translateX(-4%)}}
 @keyframes breathe{50%{translate:0 .4%}}
 .bar{position:absolute;left:0;right:0;height:8%;background:#000;z-index:2}.bar.top{top:0}.bar.bottom{bottom:0}
-#tag,#date{position:absolute;z-index:3;top:9.5%;font-size:1.25cqw;background:#000a;padding:.35em .8em;letter-spacing:.05em}
+#tag,#date{position:absolute;z-index:3;top:9.5%;font-size:1.2cqw;background:#000a;padding:.35em .8em}
 #tag{right:1.5%}#date{left:1.5%}#tag:empty,#date:empty{display:none}
 #tag.fiction{color:#ffd080}
-#sub{position:absolute;left:8%;right:8%;bottom:11%;z-index:3;text-align:center;font-size:2.3cqw;line-height:1.55;text-shadow:0 0 .4em #000,0 .08em .12em #000;white-space:pre-line;cursor:pointer}
-#sub .who{color:#ffd080;font-size:.8em;display:block;letter-spacing:.1em}
-#sub.narr{font-style:italic;color:#e8e8e8}
-#signal{position:absolute;z-index:3;left:8%;right:8%;top:14%;text-align:center;font-size:1.6cqw;color:#bbb;opacity:0;transition:opacity 2s;white-space:pre-line;font-style:italic}
+#sub{position:absolute;left:8%;right:8%;bottom:11%;z-index:3;text-align:center;font-size:2.2cqw;font-weight:500;line-height:1.55;text-shadow:0 0 .4em #000,0 .08em .12em #000;white-space:pre-line;cursor:pointer}
+#sub .who{color:#ffd080;font-size:.75em;font-weight:500;display:block}
+#sub.narr{font-weight:400;color:#e0e0e0}
+#signal{position:absolute;z-index:3;left:8%;right:8%;top:14%;text-align:center;font-size:1.6cqw;color:#bbb;opacity:0;transition:opacity 2s;white-space:pre-line}
 #signal.on{opacity:1}
 #vignette{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 3s;box-shadow:inset 0 0 18cqw 8cqw #000}
 #vignette.on{opacity:1;animation:heart 1.1s ease-in-out infinite}
@@ -39,7 +39,7 @@ button:hover,button:focus-visible{background:#fff;color:#000;outline:none}
 #skip{position:absolute;right:2%;bottom:2%;z-index:6;min-width:0;font-size:1.3cqw;background:#0008;border-color:#fff4}
 #panel{position:absolute;inset:0;z-index:5;display:none;background:#0a0a0a;color:#ddd;padding:5% 7%;box-sizing:border-box;overflow:auto;font-size:1.5cqw;line-height:1.6}
 #panel.on{display:block}
-#panel h1{font-size:3cqw;font-weight:400;margin:0 0 .4em;letter-spacing:.08em}
+#panel h1{font-size:3cqw;font-weight:700;margin:0 0 .4em}
 #panel h2{font-size:1.9cqw;font-weight:400;margin:1.6em 0 .5em;color:#ffd080;border-bottom:1px solid #333;padding-bottom:.3em}
 #panel h2:first-child{margin-top:0}
 #panel p{margin:.4em 0}
@@ -56,30 +56,30 @@ button:hover,button:focus-visible{background:#fff;color:#000;outline:none}
 #menu.on{display:block}
 #menu .bg{position:absolute;inset:0;background:#123 center/cover}
 #menu nav{position:absolute;left:5%;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:1.2cqw;z-index:1;background:linear-gradient(90deg,#000c,#0000);padding:0 10cqw 0 2cqw}
-#menu h1{font-size:4cqw;font-weight:300;letter-spacing:.15em;margin:0 0 2cqw;line-height:1.3}
-#menu h1 small{display:block;font-size:.4em;color:#bbb;letter-spacing:.3em}
-#menu button{background:none;border:none;border-left:2px solid #fff5;padding:.3em 1em;min-width:0;font-size:1.9cqw}
+#menu h1{font-size:4.2cqw;font-weight:700;letter-spacing:-.01em;margin:0 0 2cqw;line-height:1.3}
+#menu h1 small{display:block;font-size:.36em;color:#bbb;font-weight:400;letter-spacing:.02em;margin-top:.4em}
+#menu button{background:none;border:none;border-left:2px solid #fff5;padding:.3em 1em;min-width:0;font-size:1.9cqw;font-weight:500}
 #menu button:hover{background:none;color:#ffd080;border-color:#ffd080}
 #menu .note{position:absolute;right:2%;bottom:2%;font-size:1.1cqw;color:#999;z-index:1}
 .roundtitle{position:absolute;inset:0;z-index:3;display:grid;place-items:center;text-align:center}
-.roundtitle b{font-size:5cqw;font-weight:300;letter-spacing:.3em;display:block}
-.roundtitle span{font-size:2cqw;color:#ccc;letter-spacing:.2em}
+.roundtitle b{font-size:5cqw;font-weight:500;letter-spacing:.2em;display:block}
+.roundtitle span{font-size:2cqw;color:#ccc;letter-spacing:.1em}
 .text-scene{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2.5cqw;text-align:center;padding:4% 12% 8%;font-size:2cqw;line-height:1.9}
 .text-scene p{margin:0;white-space:pre-line}
 .text-scene button{text-align:center;min-width:0;padding:.6em 2.6em}
 .fade{animation:fadein 2s both}@keyframes fadein{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.on [class*=cam-],#vignette.on{animation:none}}
 
-#snd{position:absolute;right:1.2cqw;top:50%;transform:translateY(-50%);background:none;border:1px solid #666;color:#aaa;font:inherit;font-size:1.1cqw;padding:.2cqw .8cqw;border-radius:.3cqw;cursor:pointer;opacity:.6}
+#snd{position:absolute;right:1.2cqw;top:50%;transform:translateY(-50%);min-width:0;background:none;border:1px solid #666;color:#aaa;font:inherit;font-size:1.1cqw;padding:.2cqw .8cqw;border-radius:.3cqw;cursor:pointer;opacity:.6}
 #snd:hover{opacity:1}
 #menu .bg video{width:100%;height:100%;object-fit:cover;display:block}
 
 /* ── 라운드 끝 세 화면: 신문 1면 · 결산 목록 · 갈림길 상세 ── */
-#panel.news,#panel.det{padding:0;overflow:hidden;font-family:"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+#panel.news,#panel.det{padding:0;overflow:hidden}
 #panel .pic{background:#222 center/cover;position:relative}
 #panel.news{background:#ece6d8;color:#1c1a17;padding:3% 6% 2.5%;display:flex;flex-direction:column;gap:.6cqw}
 #panel.news .mast{text-align:center;border-top:.25cqw solid #1c1a17;border-bottom:1px solid #1c1a17;padding:.4cqw 0 .3cqw}
-#panel.news .mast b{display:block;font-family:"Noto Serif KR","Apple Myungjo",Batang,serif;font-size:3.6cqw;letter-spacing:.3em;line-height:1.1}
+#panel.news .mast b{display:block;font-family:"Noto Serif KR","Apple Myungjo",Batang,serif;font-weight:700;font-size:3.6cqw;letter-spacing:.3em;line-height:1.1}
 #panel.news .mast small{display:block;font-size:1cqw;color:#555;margin-top:.3cqw}
 #panel.news h1{font-family:"Noto Serif KR","Apple Myungjo",Batang,serif;font-size:4.2cqw;font-weight:700;line-height:1.25;margin:.4cqw 0 0;letter-spacing:0}
 #panel.news h2{font-size:1.6cqw;font-weight:500;color:#333;margin:0 0 .3cqw;border:none;padding:0;line-height:1.4}
