@@ -217,7 +217,7 @@ function fork(sc) {
   const f = sc.fork; const c = $('#choice');
   const opts = f.options.slice();                          // 선택지 순서는 판마다 섞는다 (아베의 선택이 늘 첫 번째가 되지 않게)
   for (let k = opts.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [opts[k], opts[j]] = [opts[j], opts[k]]; }
-  const brief = f.brief ? `<button class="info" type="button">상황 자료 보기</button><div class="brief" hidden><h3>${esc(f.name)}${f.ja ? ` <span class="ja">(${esc(f.ja)})</span>` : ''}</h3>${f.brief.map(t => `<p>${esc(t)}</p>`).join('')}<p class="src">${f.briefSources ? src(f.briefSources) : '근거 자료는 이 장이 끝난 뒤 갈림길 화면과 「자료와 출처」에서 볼 수 있다.'}</p><button class="close" type="button">닫기</button></div>` : '';
+  const brief = f.brief ? `<button class="info" type="button">상황 자료 보기</button><div class="brief" hidden><h3>${esc(f.name)}${f.ja ? ` <span class="ja">(${esc(f.ja)})</span>` : ''}</h3>${f.brief.map(t => `<p>${esc(t)}</p>`).join('')}<p class="src">${f.briefSources ? src(f.briefSources) : '근거 자료는 이 장이 끝난 뒤에 볼 수 있다.'}</p><button class="close" type="button">닫기</button></div>` : '';
   c.innerHTML = brief + `<div class="q">${esc(f.question || '')}</div>` + opts.map(o => `<button data-o="${o.id}">${esc(o.line)}</button>`).join('');
   c.className = 'on'; c.querySelector('[data-o]').focus();
   const bx = c.querySelector('.brief');

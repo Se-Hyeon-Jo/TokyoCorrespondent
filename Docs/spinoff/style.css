@@ -131,7 +131,7 @@ button:hover,button:focus-visible{background:#fff;color:#000;outline:none}
 #sub.wait::after{content:' ▸';color:#ffd080;animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.2}}
 #choice .info{min-width:0;font-size:1.3cqw;padding:.3em 1.2em;background:#0008;border-color:#ffd08088;color:#ffd080;margin-bottom:.5cqw}
-#choice .brief{position:absolute;left:12%;right:12%;top:8%;bottom:8%;z-index:2;background:#0a0a0af2;border:1px solid #444;padding:2.2cqw 2.8cqw;overflow:auto;font-size:1.45cqw;line-height:1.75;text-align:left}
+#choice .brief{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:62%;max-height:80%;box-sizing:border-box;z-index:2;background:#0a0a0af2;border:1px solid #444;padding:2.2cqw 2.8cqw;overflow:auto;font-size:1.45cqw;line-height:1.75;text-align:left}
 #choice .brief[hidden]{display:none}
 #choice .brief h3{margin:0 0 .8em;font-size:1.9cqw;color:#ffd080}
 #choice .brief .ja{color:#999;font-weight:400;font-size:.75em}
