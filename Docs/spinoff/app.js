@@ -199,21 +199,64 @@ function fork(sc) {
   };
 }
 
-// ── 라운드 끝: 업무 일지 → 신문 1면 → 그때 실제 일본은 ──
+// ── 라운드 끝: 신문 1면 → 결산(갈림길 목록) → 갈림길 하나씩 ──
+const strip = s => String(s || '').replace(/^[「『]|[」』]$/g, '').replace(/^\(가상 전개\)\s*/, '');
+function roundForks(r) {                                  // 이 장의 갈림길: 당신(o)·아베(a)·갈라졌나(diff)·의심 변화(delta)
+  return r.scenes.filter(s => s.fork).map(s => {
+    const f = D.forks[s.fork.id], o = f.options.find(x => x.id === S.picks[f.id]) || f.options[0], a = f.options.find(x => x.grade === 'A') || f.options[0];
+    const l = S.log.find(x => x.fork === f.id);
+    return { f, o, a, diff: o.grade !== 'A', delta: l ? l.delta : 0, img: `media/${esc(s.img)}`, yours: `media/${esc((o.then && D.branches[o.then[0]]?.img) || s.img)}` };
+  });
+}
 function roundEnd(sc) {
-  const r = D.rounds[sc.round - 1];
-  const band = S.score >= D.config.signals[1].at ? 'worried' : S.score >= D.config.signals[0].at ? 'uneasy' : 'calm';
+  const r = D.rounds[sc.round - 1], fx = roundForks(r), pol = fx.filter(x => x.f.type === 'policy');
   const paper = (r.paper.flags || []).find(p => has(p.if)) || r.paper;
-  const e = S.effects; const g = (k, label) => `<div class="g"><b>${label}</b><i style="--w:${Math.min(50, Math.abs(e[k] || 0))}%;--x:${(e[k] || 0) < 0 ? '-100%' : '0'}"></i></div>`;
-  const forks = r.scenes.filter(s => s.fork && s.fork.type === 'policy').map(s => s.fork);
-  const rows = forks.map(f => {
-    const o = f.options.find(x => x.id === S.picks[f.id]);
-    return `<tr><td>${kdate(f.date)}<br><small>${esc(f.name || '')}</small></td><td class="you">${o ? esc(o.line) : '—'}${o && o.grade !== 'A' ? '<span class="fic">가상 전개</span>' : ''}${o && o.outcome ? `<br><small>${esc(o.outcome)}</small>` : ''}</td><td>${esc(f.actual.summary)}<br><small>${esc(f.actual.after || '')}</small></td><td class="src">${src(f.actual.sources)}</td></tr>`;
-  }).join('');
-  panel(`<h2>비서관의 업무 일지 · ${esc(r.title.years)}</h2><p class="big">${esc(r.diary[band])}</p>
-  <h2>신문 1면 — 당신이 만든 일본</h2><div class="paper"><small>${esc(paper.date || r.title.years)}</small><h3>${esc(paper.headline)}</h3><p>${esc(paper.lead || '')}</p></div>
-  <div class="gauges">${g('support', '내각 지지')}${g('economy', '경제')}${g('korea', '한일 관계')}${g('world', '중일·미일 관계')}</div>
-  <h2>그때 실제 일본은</h2><table><tr><th>때</th><th>당신</th><th>실제 아베 · 그 뒤</th><th>출처</th></tr>${rows}</table>`, next);
+  const diff = pol.filter(x => x.diff), lead = diff[0] || pol[pol.length - 1];
+  const body = pol.map(x => `<p>${esc(kdate(x.f.date))}. ${esc(x.diff ? (x.o.outcome || x.o.why) : x.f.actual.summary)}${x.diff ? '' : ' ' + esc(x.f.actual.after || '')}</p>`).join('');
+  const last = pol[pol.length - 1].f;
+  show('news', `<div class="mast"><b>東京日報</b><small>${esc(kdate(last.date))} · 조간 · 제1면</small></div>
+  <h1>${esc(paper.headline.replace(/\s*—\s*/g, ", "))}</h1><h2>${esc(lead.diff ? strip(lead.o.outcome || lead.o.why) : (lead.f.actual.after || lead.f.actual.summary))}</h2>
+  <div class="body"><figure><div class="pic" style="background-image:url(${lead.diff ? lead.yours : lead.img})"></div><figcaption>${esc((lead.diff && lead.o.then && D.branches[lead.o.then[0]]?.place) || lead.f.scene.place || '')}</figcaption></figure><div class="cols">${body}</div></div>
+  <p class="foot">${diff.length ? `(가상 전개: 당신은 ${esc(diff.map(x => x.f.name).join('·'))}에서 아베와 다른 길을 골랐다)` : '(당신은 이 장의 갈림길에서 모두 아베와 같은 길을 골랐다. 실제 1면에 가깝다)'} ${esc(paper.lead || '')}</p>
+  <button class="next">다음 ▸</button>`);
+  $('#panel .next').onclick = () => summary(sc);
+}
+function summary(sc) {
+  const r = D.rounds[sc.round - 1], fx = roundForks(r), pol = fx.filter(x => x.f.type === 'policy'), tmi = fx.filter(x => x.f.type === 'tmi');
+  const band = S.score >= D.config.signals[1].at ? 'worried' : S.score >= D.config.signals[0].at ? 'uneasy' : 'calm';
+  const row = (x, i) => `<div class="row" data-i="${i}"><div class="q">${esc(x.f.question || x.f.name)}<small>${esc(kdate(x.f.date))}${x.f.type === 'tmi' ? ' · 버릇' : ''}</small></div>
+    <div class="r"><div class="v">${esc(x.diff ? (x.o.outcome || x.o.why || '') : x.f.actual.summary)}</div>
+    ${x.diff ? `<div class="cmp"><span class="you">당신 · ${esc(strip(x.o.line))}</span><span class="abe">아베 · ${esc(strip(x.a.line))}</span></div>` : `<div class="cmp same"><span>당신 = 아베 · ${esc(strip(x.a.line))}</span></div>`}</div></div>`;
+  const sameN = n => n.filter(x => !x.diff).length;
+  show('sum', `<div class="bg" style="background-image:url(${pol[pol.length - 1].img})"></div>
+  <header><h1>당신은 어떻게 골랐나<small>${esc(r.title.name)} · ${esc(r.title.years)}</small></h1>
+  <div class="meter"><b>의심 ${Math.max(0, S.score)} / ${D.config.escape}</b><i style="--w:${Math.min(100, Math.max(0, S.score) / D.config.escape * 100)}%"></i></div></header>
+  <div class="rows">${fx.map(row).join('')}</div>
+  <footer><p>아베와 같은 길 ${sameN(pol)} / ${pol.length}${tmi.length ? ` · 버릇은 ${sameN(tmi)} / ${tmi.length}` : ''}. 줄을 누르면 그 갈림길을 자세히 본다.</p><p class="diary">비서관의 업무 일지: ${esc(r.diary[band])}</p><button class="next">다음 ▸</button></footer>`);
+  $('#panel .rows').onclick = e => { const el = e.target.closest('.row'); if (el) detail(sc, +el.dataset.i); };
+  $('#panel .next').onclick = next;
+}
+function detail(sc, i) {
+  const r = D.rounds[sc.round - 1], fx = roundForks(r), x = fx[i], f = x.f;
+  const chain = a => `<ol>${a.filter(Boolean).map(s => `<li>${esc(s)}</li>`).join('')}</ol>`;
+  const srcs = src([...(f.actual.sources || []), ...(x.o.basis || [])]);
+  show('det', `<header><button class="nav" data-d="-1" ${i ? '' : 'disabled'}>◂</button><div><h1>${esc(f.name)}</h1><small>${esc(kdate(f.date))} · ${i + 1}번째 갈림길${f.type === 'tmi' ? ' · 버릇' : ''} · 이 선택에서 의심 ${x.delta > 0 ? '+' : ''}${x.delta}</small></div><button class="nav" data-d="1" ${i < fx.length - 1 ? '' : 'disabled'}>▸</button></header>
+  <div class="two">
+    <section class="you"><div class="pic" style="background-image:url(${x.yours})"><span>당신의 길</span></div><b>${esc(strip(x.o.line))}</b>${chain(x.diff ? [(x.o.why || '').length > 12 && x.o.why, x.o.outcome, x.o.react] : ['아베와 같은 길.', x.o.react])}</section>
+    <section class="abe"><div class="pic" style="background-image:url(${x.img})"><span>아베의 길</span></div><b>${esc(strip(x.a.line))}</b>${chain([f.actual.summary, f.actual.after])}</section>
+  </div>
+  <p class="src">${srcs || '출처 정리 중'}</p>
+  <div class="strip">${fx.map((y, j) => `<div class="th ${j === i ? 'cur' : ''} ${y.diff ? 'diff' : ''}" data-i="${j}" style="background-image:url(${y.img})"><span>${esc(y.f.name)}</span></div>`).join('')}</div>
+  <footer><button class="back">목록으로</button><button class="next">다음 ▸</button></footer>`);
+  const p = $('#panel');
+  p.querySelectorAll('.nav').forEach(b => b.onclick = () => detail(sc, i + +b.dataset.d));
+  p.querySelector('.strip').onclick = e => { const el = e.target.closest('.th'); if (el) detail(sc, +el.dataset.i); };
+  p.querySelector('.back').onclick = () => summary(sc);
+  p.querySelector('.next').onclick = next;
+}
+function show(cls, html) {                                // 전면 화면 하나 (신문·결산·갈림길)
+  clear(); $('#choice').className = ''; say(''); $('#date').textContent = $('#tag').textContent = '';
+  const p = $('#panel'); p.className = `on ${cls}`; p.scrollTop = 0; p.innerHTML = html;
 }
 function panel(html, onNext, label = '다음 ▸') {
   clear(); $('#choice').className = ''; say(''); $('#date').textContent = $('#tag').textContent = '';
