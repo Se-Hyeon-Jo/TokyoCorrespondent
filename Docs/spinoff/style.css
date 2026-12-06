@@ -50,7 +50,8 @@ button:hover,button:focus-visible{background:#fff;color:#000;outline:none}
 #panel td,#panel th{border-bottom:1px solid #222;padding:.5em .6em;vertical-align:top;text-align:left}
 #panel th{color:#999;font-weight:400}
 #panel .you{color:#ffd080}#panel .fic{color:#ffd080;font-size:.8em;border:1px solid #ffd08088;padding:0 .4em;margin-left:.4em}
-#panel .next{position:sticky;bottom:0;float:right;margin-top:2em;min-width:0;background:#000}
+#panel .next{display:block;margin:2em 0 0 auto;min-width:0;background:#000}
+#panel .next.top{margin:0 0 1em auto}
 #panel svg{width:100%;height:auto;background:#111;border:1px solid #333}
 #menu{position:absolute;inset:0;z-index:7;display:none}
 #menu.on{display:block}
@@ -126,3 +127,18 @@ button:hover,button:focus-visible{background:#fff;color:#000;outline:none}
 #panel.det .meter b{display:block;font-weight:500;font-size:1.3cqw;color:#ddd;margin-bottom:.4cqw}
 #panel.det .meter i{display:block;height:.9cqw;background:#2a2a2a;position:relative}
 #panel.det .meter i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:#c0392b;transition:width 1.2s ease-out}
+
+#sub.wait::after{content:' ▸';color:#ffd080;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+#choice .info{min-width:0;font-size:1.3cqw;padding:.3em 1.2em;background:#0008;border-color:#ffd08088;color:#ffd080;margin-bottom:.5cqw}
+#choice .brief{position:absolute;left:12%;right:12%;top:8%;bottom:8%;z-index:2;background:#0a0a0af2;border:1px solid #444;padding:2.2cqw 2.8cqw;overflow:auto;font-size:1.45cqw;line-height:1.75;text-align:left}
+#choice .brief[hidden]{display:none}
+#choice .brief h3{margin:0 0 .8em;font-size:1.9cqw;color:#ffd080}
+#choice .brief .ja{color:#999;font-weight:400;font-size:.75em}
+#choice .brief p{margin:.5em 0}
+#choice .brief .src{font-size:.85em;color:#888}
+#choice .brief .src a{color:#8fc0e8}
+#choice .brief .close{display:block;margin:1.4em auto 0;min-width:0}
+#menu .confirm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;background:#0a0a0af2;border:1px solid #555;padding:2cqw 3cqw;text-align:center;font-size:1.6cqw}
+#menu .confirm p{margin:0 0 1.2em;line-height:1.6}
+#menu .confirm button{display:inline-block;border:1px solid #fff5;margin:0 .4em;padding:.4em 1.4em;font-size:1.5cqw}
