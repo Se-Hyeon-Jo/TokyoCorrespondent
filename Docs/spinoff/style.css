@@ -97,6 +97,7 @@ button:hover,button:focus-visible{background:#fff;color:#000;outline:none}
 #panel.det header{display:grid;grid-template-columns:3cqw 1fr 3cqw;align-items:center;gap:1cqw;text-align:center}
 #panel.det h1{font-size:2.6cqw;font-weight:700;margin:0;letter-spacing:0}
 #panel.det header small{color:#aaa;font-size:1.1cqw}
+#panel.det h1 .ja{font-size:.55em;font-weight:400;color:#bbb;margin-left:.6em;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif}
 #panel.det .nav{min-width:0;padding:.3em .6em;font-size:1.6cqw;background:none;border-color:#fff4;text-align:center}
 #panel.det .nav:disabled{opacity:.2;pointer-events:none}
 #panel.det .two{display:grid;grid-template-columns:1fr 1fr;gap:2cqw;flex:1;min-height:0}
