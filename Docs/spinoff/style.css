@@ -142,3 +142,6 @@ button:hover,button:focus-visible{background:#fff;color:#000;outline:none}
 #menu .confirm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;background:#0a0a0af2;border:1px solid #555;padding:2cqw 3cqw;text-align:center;font-size:1.6cqw}
 #menu .confirm p{margin:0 0 1.2em;line-height:1.6}
 #menu .confirm button{display:inline-block;border:1px solid #fff5;margin:0 .4em;padding:.4em 1.4em;font-size:1.5cqw}
+/* 줄 맞춤: 자막·질문·선택지는 줄 길이를 고르게(마지막 줄에 한두 낱말만 남지 않게), 긴 글은 마지막 줄이 너무 짧지 않게 */
+#sub,#choice .q,#choice button,.roundtitle,#signal,#menu .confirm p{text-wrap:balance}
+#panel p,#panel dd,#panel li,#panel h1,#panel h2,.text-scene p,#choice .brief p{text-wrap:pretty}
