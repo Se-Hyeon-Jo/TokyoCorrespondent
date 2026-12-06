@@ -199,7 +199,7 @@ function fork(sc) {
   };
 }
 
-// ── 라운드 끝: 신문 1면 → 결산(갈림길 목록) → 갈림길 하나씩 ──
+// ── 라운드 끝: 신문 1면 → 갈림길 하나씩(당신의 길 · 아베의 길) ──
 const strip = s => String(s || '').replace(/^[「『]|[」』]$/g, '').replace(/^\(가상 전개\)\s*/, '');
 function roundForks(r) {                                  // 이 장의 갈림길: 당신(o)·아베(a)·갈라졌나(diff)·의심 변화(delta)
   return r.scenes.filter(s => s.fork).map(s => {
@@ -219,25 +219,12 @@ function roundEnd(sc) {
   <div class="body"><figure><div class="pic" style="background-image:url(${lead.diff ? lead.yours : lead.img})"></div><figcaption>${esc((lead.diff && lead.o.then && D.branches[lead.o.then[0]]?.place) || lead.f.scene.place || '')}</figcaption></figure><div class="cols">${body}</div></div>
   <p class="foot">${diff.length ? `(가상 전개: 당신은 ${esc(diff.map(x => x.f.name).join('·'))}에서 아베와 다른 길을 골랐다)` : '(당신은 이 장의 갈림길에서 모두 아베와 같은 길을 골랐다. 실제 1면에 가깝다)'} ${esc(paper.lead || '')}</p>
   <button class="next">다음 ▸</button>`);
-  $('#panel .next').onclick = () => summary(sc);
-}
-function summary(sc) {
-  const r = D.rounds[sc.round - 1], fx = roundForks(r), pol = fx.filter(x => x.f.type === 'policy'), tmi = fx.filter(x => x.f.type === 'tmi');
-  const band = S.score >= D.config.signals[1].at ? 'worried' : S.score >= D.config.signals[0].at ? 'uneasy' : 'calm';
-  const row = (x, i) => `<div class="row" data-i="${i}"><div class="q">${esc(x.f.question || x.f.name)}<small>${esc(kdate(x.f.date))}${x.f.type === 'tmi' ? ' · 버릇' : ''}</small></div>
-    <div class="r"><div class="v">${esc(x.diff ? (x.o.outcome || x.o.why || '') : x.f.actual.summary)}</div>
-    ${x.diff ? `<div class="cmp"><span class="you">당신 · ${esc(strip(x.o.line))}</span><span class="abe">아베 · ${esc(strip(x.a.line))}</span></div>` : `<div class="cmp same"><span>당신 = 아베 · ${esc(strip(x.a.line))}</span></div>`}</div></div>`;
-  const sameN = n => n.filter(x => !x.diff).length;
-  show('sum', `<div class="bg" style="background-image:url(${pol[pol.length - 1].img})"></div>
-  <header><h1>당신은 어떻게 골랐나<small>${esc(r.title.name)} · ${esc(r.title.years)}</small></h1>
-  <div class="meter"><b>의심 ${Math.max(0, S.score)} / ${D.config.escape}</b><i style="--w:${Math.min(100, Math.max(0, S.score) / D.config.escape * 100)}%"></i></div></header>
-  <div class="rows">${fx.map(row).join('')}</div>
-  <footer><p>아베와 같은 길 ${sameN(pol)} / ${pol.length}${tmi.length ? ` · 버릇은 ${sameN(tmi)} / ${tmi.length}` : ''}. 줄을 누르면 그 갈림길을 자세히 본다.</p><p class="diary">비서관의 업무 일지: ${esc(r.diary[band])}</p><button class="next">다음 ▸</button></footer>`);
-  $('#panel .rows').onclick = e => { const el = e.target.closest('.row'); if (el) detail(sc, +el.dataset.i); };
-  $('#panel .next').onclick = next;
+  $('#panel .next').onclick = () => detail(sc, 0);
 }
 function detail(sc, i) {
   const r = D.rounds[sc.round - 1], fx = roundForks(r), x = fx[i], f = x.f;
+  const pol = fx.filter(y => y.f.type === 'policy'), tmi = fx.filter(y => y.f.type === 'tmi'), same = n => n.filter(y => !y.diff).length;
+  const band = S.score >= D.config.signals[1].at ? 'worried' : S.score >= D.config.signals[0].at ? 'uneasy' : 'calm';
   const chain = a => `<ol>${a.filter(Boolean).map(s => `<li>${esc(s)}</li>`).join('')}</ol>`;
   const srcs = src([...(f.actual.sources || []), ...(x.o.basis || [])]);
   show('det', `<header><button class="nav" data-d="-1" ${i ? '' : 'disabled'}>◂</button><div><h1>${esc(f.name)}</h1><small>${esc(kdate(f.date))} · ${i + 1}번째 갈림길${f.type === 'tmi' ? ' · 버릇' : ''} · 이 선택에서 의심 ${x.delta > 0 ? '+' : ''}${x.delta}</small></div><button class="nav" data-d="1" ${i < fx.length - 1 ? '' : 'disabled'}>▸</button></header>
@@ -247,11 +234,10 @@ function detail(sc, i) {
   </div>
   <p class="src">${srcs || '출처 정리 중'}</p>
   <div class="strip">${fx.map((y, j) => `<div class="th ${j === i ? 'cur' : ''} ${y.diff ? 'diff' : ''}" data-i="${j}" style="background-image:url(${y.img})"><span>${esc(y.f.name)}</span></div>`).join('')}</div>
-  <footer><button class="back">목록으로</button><button class="next">다음 ▸</button></footer>`);
+  <footer><p>아베와 같은 길 ${same(pol)} / ${pol.length}${tmi.length ? ` · 버릇은 ${same(tmi)} / ${tmi.length}` : ''} · 의심 ${Math.max(0, S.score)} / ${D.config.escape}<br><small>비서관의 업무 일지: ${esc(r.diary[band])}</small></p><button class="next">다음 ▸</button></footer>`);
   const p = $('#panel');
   p.querySelectorAll('.nav').forEach(b => b.onclick = () => detail(sc, i + +b.dataset.d));
   p.querySelector('.strip').onclick = e => { const el = e.target.closest('.th'); if (el) detail(sc, +el.dataset.i); };
-  p.querySelector('.back').onclick = () => summary(sc);
   p.querySelector('.next').onclick = next;
 }
 function show(cls, html) {                                // 전면 화면 하나 (신문·결산·갈림길)
