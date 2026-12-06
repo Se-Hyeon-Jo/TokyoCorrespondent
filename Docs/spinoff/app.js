@@ -225,10 +225,10 @@ function detail(sc, i) {
   const r = D.rounds[sc.round - 1], fx = roundForks(r), x = fx[i], f = x.f;
   const pct = Math.max(0, Math.min(100, S.score));
   const chain = a => `<ol>${a.filter(Boolean).map(s => `<li>${esc(s)}</li>`).join('')}</ol>`;
-  show('det', `<header><button class="nav" data-d="-1" ${i ? '' : 'disabled'}>◂</button><div><h1>${esc(f.name)}${f.ja ? `<span class="ja">(${esc(f.ja)})</span>` : ''}</h1><small>${esc(kdate(f.date))} · ${i + 1}번째 갈림길${f.type === 'tmi' ? ' · 버릇' : ''} · 이 선택에서 의심 ${x.delta > 0 ? '+' : ''}${x.delta}</small></div><button class="nav" data-d="1" ${i < fx.length - 1 ? '' : 'disabled'}>▸</button></header>
+  show('det', `<header><button class="nav" data-d="-1" ${i ? '' : 'disabled'}>◂</button><div><h1>${esc(f.name)}${f.ja ? `<span class="ja">(${esc(f.ja)})</span>` : ''}</h1></div><button class="nav" data-d="1" ${i < fx.length - 1 ? '' : 'disabled'}>▸</button></header>
   <div class="two">
     <section class="you"><div class="pic" style="background-image:url(${x.yours})"><span>당신의 길</span></div><b>${esc(strip(x.o.line))}</b>${chain(x.diff ? [(x.o.why || '').length > 12 && x.o.why, x.o.outcome, x.o.react] : ['아베와 같은 길.', x.o.react])}</section>
-    <section class="abe"><div class="pic" style="background-image:url(${x.img})"><span>아베의 길</span></div><b>${esc(strip(x.a.line))}</b>${chain([f.actual.summary, f.actual.after])}</section>
+    <section class="abe"><div class="pic" style="background-image:url(${x.img})"><span>아베의 길</span></div><b>${esc(strip(x.a.line))}</b><dl>${[['그때 상황', f.actual.context], [f.type === 'tmi' ? '아베는' : '아베의 결정', f.actual.summary], ['그 뒤', f.actual.after]].filter(p => p[1]).map(p => `<dt>${p[0]}</dt><dd>${esc(p[1])}</dd>`).join('')}</dl></section>
   </div>
   <div class="strip">${fx.map((y, j) => `<div class="th ${j === i ? 'cur' : ''} ${y.diff ? 'diff' : ''}" data-i="${j}" style="background-image:url(${y.img})"><span>${esc(y.f.name)}</span></div>`).join('')}</div>
   <footer><div class="meter"><b>의심 ${pct}%</b><i style="--w:${pct}%"></i></div><button class="next">다음 ▸</button></footer>`);

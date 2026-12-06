@@ -94,7 +94,7 @@ button:hover,button:focus-visible{background:#fff;color:#000;outline:none}
 #panel.news .next{position:absolute;right:3%;bottom:3%;background:#1c1a17;color:#ece6d8;border-color:#1c1a17;min-width:0;float:none;margin:0}
 #panel.news .next:hover{background:#444}
 #panel.det{background:#0a0a0a;color:#eee;display:flex;flex-direction:column;padding:2.5% 6% 2%;gap:.8cqw}
-#panel.det header{display:grid;grid-template-columns:3cqw 1fr 3cqw;align-items:center;gap:1cqw;text-align:center}
+#panel.det header{display:grid;grid-template-columns:3cqw 1fr 3cqw;align-items:center;gap:1cqw;text-align:center;margin-bottom:.4cqw}
 #panel.det h1{font-size:2.6cqw;font-weight:700;margin:0;letter-spacing:0}
 #panel.det header small{color:#aaa;font-size:1.1cqw}
 #panel.det h1 .ja{font-size:.55em;font-weight:400;color:#bbb;margin-left:.6em;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif}
@@ -102,14 +102,18 @@ button:hover,button:focus-visible{background:#fff;color:#000;outline:none}
 #panel.det .nav:disabled{opacity:.2;pointer-events:none}
 #panel.det .two{display:grid;grid-template-columns:1fr 1fr;gap:2cqw;flex:1;min-height:0}
 #panel.det section{display:flex;flex-direction:column;min-height:0}
-#panel.det section .pic{height:18cqw;flex:none;border:.25cqw solid #fff}
+#panel.det section .pic{height:11.5cqw;flex:none;border:.25cqw solid #fff}
 #panel.det section.abe .pic{border-color:#c0392b}
 #panel.det .pic span{position:absolute;left:0;top:0;font-size:1cqw;font-weight:700;padding:.3em .9em;background:#fff;color:#000}
 #panel.det section.abe .pic span{background:#c0392b;color:#fff}
-#panel.det section b{font-size:1.5cqw;font-weight:700;margin:.7cqw 0 .3cqw;line-height:1.3}
+#panel.det section b{font-size:1.35cqw;font-weight:700;margin:.6cqw 0 .2cqw;line-height:1.3}
 #panel.det ol{margin:0;padding:0 0 0 1.2cqw;font-size:1.05cqw;line-height:1.45;color:#ccc;border-left:1px solid #444;list-style:none;overflow:hidden;flex:1;min-height:0}
 #panel.det ol li{position:relative;margin:.25em 0}
 #panel.det ol li::before{content:"";position:absolute;left:-1.5cqw;top:.55em;width:.6cqw;height:.6cqw;border-radius:50%;background:#888}
+#panel.det dl{margin:0;font-size:1cqw;line-height:1.5;color:#ccc;flex:1;min-height:0;overflow:auto;padding-right:.5cqw}
+#panel.det dt{color:#c0392b;font-size:.9cqw;font-weight:700;margin:.5em 0 .1em}
+#panel.det dt:first-child{margin-top:0}
+#panel.det dd{margin:0}
 #panel.det .strip{display:flex;gap:.6cqw}
 #panel.det .th{flex:1;height:5.5cqw;background:center/cover;position:relative;opacity:.45;cursor:pointer;border:.15cqw solid transparent}
 #panel.det .th:hover,#panel.det .th.cur{opacity:1}
