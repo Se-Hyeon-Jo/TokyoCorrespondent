@@ -53,6 +53,7 @@ function menu() {
   m.onclick = e => {
     const go = e.target.dataset.go; if (!go) return;
     m.className = '';
+    m.querySelectorAll('video').forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); });   // 제목 영상 내려받기를 멈춰 첫 장면에 회선을 양보
     if (go === 'resume') { S = JSON.parse(saved); play(S.i); return; }
     S = fresh();
     if (go === 'start') play(0);
@@ -70,7 +71,6 @@ function play(i) {
   let sc = flow[i];
   (sc.variants || []).some(v => has(v.if) && (sc = { ...sc, ...v, variants: null }));   // 깃발에 따른 판본 (첫 번째 맞는 것)
   if (S.replay && sc.group !== 'opening') return menu();
-  preload(flow[i + 1]); preload(flow[i + 2]);
   $('#skip').hidden = sc.group !== 'opening';
   $('#vignette').className = S.score >= D.config.signals[2].at ? 'on' : '';
   if (sc.type === 'text') return textScene(sc);
@@ -82,12 +82,33 @@ function play(i) {
 }
 
 // 다음 장면 영상을 미리 받아 둔다 (장면 사이 끊김 방지). 받아 둔 요소를 그대로 화면에 쓴다.
+// 한 번에 하나씩 줄 세워 받는다: 지금 장면 → 다음 → 그 다음. 셋을 동시에 받으면 재생 중인 영상이 끊긴다.
 const VB = () => D.config.videoBase || 'media/';
 const pre = {};
+let queue = [], busy = null;
 function preload(sc) {
   if (!sc) return;
-  if (sc.video) { if (pre[sc.video]) return; const v = document.createElement('video'); v.preload = 'auto'; v.muted = true; v.setAttribute('playsinline', ''); v.src = VB() + sc.video; v.load(); pre[sc.video] = v; }
-  else if (sc.img) new Image().src = `media/${sc.img}`;
+  if (sc.video) { if (!pre[sc.video]) { const v = document.createElement('video'); v.preload = 'auto'; v.muted = true; v.setAttribute('playsinline', ''); v.src = VB() + sc.video; v.load(); pre[sc.video] = v; } return pre[sc.video]; }
+  if (sc.img) new Image().src = `media/${sc.img}`;
+}
+function enqueue(scs, current) {                       // current: 지금 화면의 영상 (다 받아진 뒤에 줄을 시작)
+  queue = scs.filter(s => s && (s.video || s.img));
+  const keep = new Set(queue.map(s => s.video));
+  for (const k in pre) if (!keep.has(k) && pre[k] !== busy) { pre[k].removeAttribute('src'); pre[k].load(); delete pre[k]; }   // 안 쓸 것은 내려받기 중단
+  if (current) track(current); else pump();
+}
+function track(v) {                                    // v가 끝까지 받아지면(신호가 없어도 8초 뒤엔) 다음 것을 받는다
+  busy = v;
+  const done = () => { if (busy !== v) return; busy = null; v.removeEventListener('progress', check); pump(); };
+  const check = () => { if (v.duration && v.buffered.length && v.buffered.end(v.buffered.length - 1) >= v.duration - 0.3) done(); };
+  v.addEventListener('progress', check); v.addEventListener('error', done, { once: true });
+  setTimeout(done, 8000); check();
+}
+function pump() {
+  if (busy) return;
+  const sc = queue.shift(); if (!sc) return;
+  if (!sc.video) { preload(sc); return pump(); }
+  track(preload(sc));
 }
 
 function media(sc, cls = '') {
@@ -112,6 +133,7 @@ function media(sc, cls = '') {
   const wait = v && v.readyState < 3;                       // 아직 안 받아졌으면 받아질 때까지(최대 2.5초) 앞 장면을 유지
   if (wait) v.addEventListener('canplay', go, { once: true });
   setTimeout(go, wait ? 2500 : 30);
+  enqueue([flow[S.i + 1], flow[S.i + 2]], v);
   return w;
 }
 
@@ -160,6 +182,7 @@ function fork(sc) {
   const f = sc.fork; const c = $('#choice');
   c.innerHTML = `<div class="q">${esc(f.question || '')}</div>` + f.options.map(o => `<button data-o="${o.id}">${esc(o.line)}</button>`).join('');
   c.className = 'on'; c.querySelector('button').focus();
+  enqueue([...f.options.map(o => o.then && D.branches[o.then[0]]), flow[S.i + 1]]);   // 고르는 동안 각 선택지의 첫 장면을 받아 둔다
   c.onclick = e => {
     const o = f.options.find(x => x.id === e.target.dataset.o); if (!o) return;
     c.className = ''; c.onclick = null;
