@@ -226,13 +226,11 @@ function detail(sc, i) {
   const pol = fx.filter(y => y.f.type === 'policy'), tmi = fx.filter(y => y.f.type === 'tmi'), same = n => n.filter(y => !y.diff).length;
   const band = S.score >= D.config.signals[1].at ? 'worried' : S.score >= D.config.signals[0].at ? 'uneasy' : 'calm';
   const chain = a => `<ol>${a.filter(Boolean).map(s => `<li>${esc(s)}</li>`).join('')}</ol>`;
-  const srcs = src([...(f.actual.sources || []), ...(x.o.basis || [])]);
   show('det', `<header><button class="nav" data-d="-1" ${i ? '' : 'disabled'}>◂</button><div><h1>${esc(f.name)}${f.ja ? `<span class="ja">(${esc(f.ja)})</span>` : ''}</h1><small>${esc(kdate(f.date))} · ${i + 1}번째 갈림길${f.type === 'tmi' ? ' · 버릇' : ''} · 이 선택에서 의심 ${x.delta > 0 ? '+' : ''}${x.delta}</small></div><button class="nav" data-d="1" ${i < fx.length - 1 ? '' : 'disabled'}>▸</button></header>
   <div class="two">
     <section class="you"><div class="pic" style="background-image:url(${x.yours})"><span>당신의 길</span></div><b>${esc(strip(x.o.line))}</b>${chain(x.diff ? [(x.o.why || '').length > 12 && x.o.why, x.o.outcome, x.o.react] : ['아베와 같은 길.', x.o.react])}</section>
     <section class="abe"><div class="pic" style="background-image:url(${x.img})"><span>아베의 길</span></div><b>${esc(strip(x.a.line))}</b>${chain([f.actual.summary, f.actual.after])}</section>
   </div>
-  <p class="src">${srcs || '출처 정리 중'}</p>
   <div class="strip">${fx.map((y, j) => `<div class="th ${j === i ? 'cur' : ''} ${y.diff ? 'diff' : ''}" data-i="${j}" style="background-image:url(${y.img})"><span>${esc(y.f.name)}</span></div>`).join('')}</div>
   <footer><p>아베와 같은 길 ${same(pol)} / ${pol.length}${tmi.length ? ` · 버릇은 ${same(tmi)} / ${tmi.length}` : ''} · 의심 ${Math.max(0, S.score)} / ${D.config.escape}<br><small>비서관의 업무 일지: ${esc(r.diary[band])}</small></p><button class="next">다음 ▸</button></footer>`);
   const p = $('#panel');

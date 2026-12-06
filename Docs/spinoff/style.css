@@ -110,7 +110,6 @@ button:hover,button:focus-visible{background:#fff;color:#000;outline:none}
 #panel.det ol{margin:0;padding:0 0 0 1.2cqw;font-size:1.05cqw;line-height:1.45;color:#ccc;border-left:1px solid #444;list-style:none;overflow:hidden;flex:1;min-height:0}
 #panel.det ol li{position:relative;margin:.25em 0}
 #panel.det ol li::before{content:"";position:absolute;left:-1.5cqw;top:.55em;width:.6cqw;height:.6cqw;border-radius:50%;background:#888}
-#panel.det .src{font-size:.95cqw;margin:0;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #panel.det .strip{display:flex;gap:.6cqw}
 #panel.det .th{flex:1;height:5.5cqw;background:center/cover;position:relative;opacity:.45;cursor:pointer;border:.15cqw solid transparent}
 #panel.det .th:hover,#panel.det .th.cur{opacity:1}
