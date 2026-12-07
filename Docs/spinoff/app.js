@@ -83,7 +83,7 @@ function play(i) {
   if (i >= flow.length) return menu();
   let sc = flow[i];
   if (sc.if && !has(sc.if)) return play(i + 1);                                           // 깃발이 있을 때만 나오는 장면
-  S.i = i; S.id = sc.id; meter(!['result','ending'].includes(sc.type) && sc.group !== 'opening'); if (!S.replay) localStorage.setItem(SAVE, JSON.stringify(S));  // 저장은 장면 id로 (가상 전개가 끼어도 같은 자리로 돌아온다)
+  S.i = i; S.id = sc.id; meter(!['result','ending'].includes(sc.type) && !['opening','ending'].includes(sc.group) && !sc.nohud); if (!S.replay) localStorage.setItem(SAVE, JSON.stringify(S));  // 저장은 장면 id로 (가상 전개가 끼어도 같은 자리로 돌아온다)
   (sc.variants || []).some(v => has(v.if) && (sc = { ...sc, ...v, variants: null }));   // 깃발에 따른 판본 (첫 번째 맞는 것)
   if (S.replay && sc.group !== 'opening') return menu();
   $('#skip').hidden = sc.group !== 'opening';
@@ -91,7 +91,7 @@ function play(i) {
   if (sc.type === 'text') return textScene(sc);
   if (sc.type === 'roundtitle') return roundTitle(sc);
   if (sc.type === 'round_end') return roundEnd(sc);
-  if (sc.type === 'ending') { const list = S.score <= D.config.escape ? D.ending.escape : D.ending.death; flow.splice(i, 1, ...list); return play(i); }
+  if (sc.type === 'ending') { const list = S.score <= D.config.escape ? D.ending.escape : D.ending.death; flow.splice(i, 1, ...list.map(x => ({ ...x, group: 'ending' }))); return play(i); }
   if (sc.type === 'result') return result();
   shot(sc);
 }
