@@ -780,48 +780,6 @@
       "video": "r4-online.mp4"
     },
     {
-      "id": "r4-t3",
-      "type": "shot",
-      "date": "2022-03-15",
-      "img": "r4-snack.jpg",
-      "cam": "drift",
-      "place": "사무실, 오후 간식",
-      "subs": [
-        "2022년 3월. 우크라이나 전쟁 뉴스가 연일 이어진다.",
-        "비서관: 선생님, 오후 간식은 뭘로 할까요? 사무소에 몇 가지 있습니다."
-      ],
-      "fork": {
-        "id": "R4-T3",
-        "type": "tmi",
-        "name": "간식",
-        "date": "2022-03-15",
-        "clue": "r4-taiwan",
-        "reviewed": false,
-        "question": "",
-        "actual": {
-          "summary": "2017년 중의원 선거 개표 방송(후지TV)이 아베의 프로필에 「블랙선더를 아주 좋아함」이라고 소개해 화제가 됐다.",
-          "sources": [
-            "s-sponichi-20171022"
-          ]
-        },
-        "options": [
-          {
-            "id": "a",
-            "line": "「그 검은 봉지. 블랙선더 있지?」",
-            "grade": "A",
-            "react": "비서관: 많이 사 두었습니다."
-          },
-          {
-            "id": "d",
-            "line": "「센베이로 하지.」",
-            "grade": "D",
-            "react": "비서관: ……차만요?\n(검은 봉지를 집으려던 손이 어색하게 내려간다.)"
-          }
-        ]
-      },
-      "video": "r4-snack.mp4"
-    },
-    {
       "id": "r4-last",
       "type": "shot",
       "date": "2022-07-07",
