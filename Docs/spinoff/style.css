@@ -26,6 +26,7 @@ body{display:grid;place-items:center;user-select:none;word-break:keep-all;overfl
 #sub{position:absolute;left:8%;right:8%;bottom:11%;z-index:3;text-align:center;font-size:2.2cqw;font-weight:500;line-height:1.55;text-shadow:0 0 .4em #000,0 .08em .12em #000;white-space:pre-line;cursor:pointer}
 #sub .who{color:#ffd080;font-size:.75em;font-weight:500;display:block}
 #sub.narr{font-weight:400;color:#e0e0e0}
+#sub.wait::after{content:"▸";margin-left:.5em;opacity:.7;animation:blink 1.2s steps(2) infinite}@keyframes blink{50%{opacity:0}}
 #signal{position:absolute;z-index:3;left:8%;right:8%;top:14%;text-align:center;font-size:1.6cqw;color:#bbb;opacity:0;transition:opacity 2s;white-space:pre-line}
 #signal.on{opacity:1}
 #vignette{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 3s;box-shadow:inset 0 0 18cqw 8cqw #000}
@@ -33,11 +34,17 @@ body{display:grid;place-items:center;user-select:none;word-break:keep-all;overfl
 @keyframes heart{0%,100%{box-shadow:inset 0 0 18cqw 8cqw #000}12%{box-shadow:inset 0 0 22cqw 11cqw #000}}
 #choice{position:absolute;inset:0;z-index:4;display:none;flex-direction:column;justify-content:flex-end;align-items:center;gap:1cqw;padding-bottom:9.5%}
 #choice.on{display:flex}
-#choice .q{font-size:2cqw;margin-bottom:1cqw;text-shadow:0 0 .4em #000}
+#choice .q{font-size:2cqw;margin-bottom:1cqw;text-shadow:0 0 .4em #000;display:flex;align-items:center;gap:1.2cqw}
+#choice .q .brief{min-width:0;font-size:.6em;padding:.3em .9em;background:#0008;border-color:#ffd08099;color:#ffd080;text-align:center}
+#choice .q .brief:hover{background:#ffd080;color:#000}
+.voices{font-size:1.25cqw;color:#ddd;text-shadow:0 0 .4em #000,0 0 .8em #000;max-width:62%;margin-bottom:.6cqw}
+.voices p{margin:.25em 0}.voices b{display:inline-block;width:1.5em;height:1.5em;line-height:1.5em;text-align:center;border-radius:50%;font-size:.8em;margin-right:.5em;color:#000}
+.voices b.pro{background:#8fc9a0}.voices b.con{background:#e8a090}.voices span{color:#ffd080;margin-right:.4em}
+#panel .voices{text-shadow:none;max-width:none;font-size:1em}
 button{font:inherit;font-size:1.8cqw;color:#fff;background:#000c;border:1px solid #fff7;padding:.6em 1.6em;min-width:40%;cursor:pointer;text-align:left}
 button:hover,button:focus-visible{background:#fff;color:#000;outline:none}
 #skip{position:absolute;right:2%;bottom:2%;z-index:6;min-width:0;font-size:1.3cqw;background:#0008;border-color:#fff4}
-#panel{position:absolute;inset:0;z-index:5;display:none;background:#0a0a0a;color:#ddd;padding:5% 7%;box-sizing:border-box;overflow:auto;font-size:1.5cqw;line-height:1.6}
+#panel{position:absolute;inset:0;z-index:5;display:none;background:#0a0a0a;color:#ddd;padding:0 7% 5%;box-sizing:border-box;overflow:auto;font-size:1.5cqw;line-height:1.6}
 #panel.on{display:block}
 #panel h1{font-size:3cqw;font-weight:700;margin:0 0 .4em}
 #panel h2{font-size:1.9cqw;font-weight:400;margin:1.6em 0 .5em;color:#ffd080;border-bottom:1px solid #333;padding-bottom:.3em}
@@ -50,7 +57,11 @@ button:hover,button:focus-visible{background:#fff;color:#000;outline:none}
 #panel td,#panel th{border-bottom:1px solid #222;padding:.5em .6em;vertical-align:top;text-align:left}
 #panel th{color:#999;font-weight:400}
 #panel .you{color:#ffd080}#panel .fic{color:#ffd080;font-size:.8em;border:1px solid #ffd08088;padding:0 .4em;margin-left:.4em}
-#panel .next{position:sticky;bottom:0;float:right;margin-top:2em;min-width:0;background:#000}
+#panel .next{min-width:0;background:#000}
+#panel .ptop{position:sticky;top:0;z-index:1;display:flex;justify-content:flex-end;background:#0a0a0a;margin:0 -7% 1.5em;padding:1.5% 7% 1%;border-bottom:1px solid #222}
+#panel .qz{margin:1em 0 1.6em}#panel .qz button{display:block;width:100%;min-width:0;font-size:1em;padding:.4em 1em;margin:.3em 0}
+#panel .qz button.ok{background:#1f4d35;border-color:#52b788;color:#fff}#panel .qz button.ng{background:#5a2424;border-color:#c0392b;color:#fff}#panel .qz.done button{cursor:default}
+#panel .qz .why{color:#ffd080}#panel.brief h1 .ja{font-size:.55em;font-weight:400;color:#bbb;margin-left:.6em}
 #panel svg{width:100%;height:auto;background:#111;border:1px solid #333}
 #menu{position:absolute;inset:0;z-index:7;display:none}
 #menu.on{display:block}
