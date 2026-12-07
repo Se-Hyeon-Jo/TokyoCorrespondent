@@ -155,7 +155,8 @@
           }
         ]
       },
-      "video": "r2-jerusalem-12.mp4"
+      "video": "r2-jerusalem-12.mp4",
+      "music": "storm"
     },
     {
       "id": "r2-f2",
@@ -329,7 +330,9 @@
           ]
         }
       ],
-      "video": "r2-office-summer.mp4"
+      "video": "r2-office-summer.mp4",
+      "music": "calm",
+      "amb": "cicadas"
     },
     {
       "id": "r2-f3",
@@ -511,7 +514,16 @@
           ]
         }
       ],
-      "video": "r2-diet-night-12.mp4"
+      "video": "r2-diet-night-12.mp4",
+      "music": "storm",
+      "sfx": [
+        [
+          "paper-flip",
+          1,
+          0.4
+        ]
+      ],
+      "amb": "rain"
     },
     {
       "id": "r2-f4",
@@ -693,7 +705,8 @@
           ]
         }
       ],
-      "video": "r2-office-winter.mp4"
+      "video": "r2-office-winter.mp4",
+      "music": "calm"
     },
     {
       "id": "r2-hiroshima",
@@ -719,7 +732,20 @@
           ]
         }
       ],
-      "video": "r2-hiroshima-12.mp4"
+      "video": "r2-hiroshima-12.mp4",
+      "music": "end",
+      "sfx": [
+        [
+          "pigeons",
+          0,
+          0.6
+        ],
+        [
+          "bell",
+          1,
+          0.5
+        ]
+      ]
     },
     {
       "id": "r2-t1",
@@ -763,7 +789,8 @@
           }
         ]
       },
-      "video": "r2-morning-pill.mp4"
+      "video": "r2-morning-pill.mp4",
+      "music": "calm"
     }
   ],
   "branches": {

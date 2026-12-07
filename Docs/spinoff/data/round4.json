@@ -158,7 +158,8 @@
           }
         ]
       },
-      "video": "r4-taskforce.mp4"
+      "video": "r4-taskforce.mp4",
+      "music": "storm"
     },
     {
       "id": "r4-f2",
@@ -322,7 +323,8 @@
           ]
         }
       ],
-      "video": "r4-phone.mp4"
+      "video": "r4-phone.mp4",
+      "music": "storm"
     },
     {
       "id": "r4-f3",
@@ -485,7 +487,15 @@
           ]
         }
       ],
-      "video": "r4-masks.mp4"
+      "video": "r4-masks.mp4",
+      "music": "calm",
+      "sfx": [
+        [
+          "paper-flip",
+          0,
+          0.5
+        ]
+      ]
     },
     {
       "id": "r4-t1",
@@ -543,7 +553,8 @@
           ]
         }
       ],
-      "video": "r4-lunch.mp4"
+      "video": "r4-lunch.mp4",
+      "music": "calm"
     },
     {
       "id": "r4-f4",
@@ -707,7 +718,8 @@
           ]
         }
       ],
-      "video": "r4-resign.mp4"
+      "video": "r4-resign.mp4",
+      "music": "storm"
     },
     {
       "id": "r4-after",
@@ -743,7 +755,15 @@
           ]
         }
       ],
-      "video": "r4-home-12.mp4"
+      "video": "r4-home-12.mp4",
+      "music": "end",
+      "sfx": [
+        [
+          "car-door",
+          -1,
+          0.5
+        ]
+      ]
     },
     {
       "id": "r4-term-end",
@@ -762,7 +782,8 @@
         "나: 더 버틴 1년이 무엇을 남겼는지는 모르겠다. 「판단을 그르치지 않기 위해 물러난다」던 그 말이 어쩌면 옳았을지도 모른다.",
         "비서관: 선생님, 오늘부터 총리가 아니십니다. 짐은 사저로 옮겼습니다.",
         "(현관 한쪽에 골프백이 기대어 서 있다.)"
-      ]
+      ],
+      "music": "end"
     },
     {
       "id": "r4-taiwan",
@@ -777,7 +798,8 @@
         "「타이완 유사는 일본 유사이며, 일미동맹의 유사이기도 하다.」 일본 언론이 전한 그 연설이다.",
         "(책상 위에 검은 포장지의 과자가 놓여 있다. 비서관이 연설 전에 건네 준 것이다.)"
       ],
-      "video": "r4-online.mp4"
+      "video": "r4-online.mp4",
+      "music": "calm"
     },
     {
       "id": "r4-last",
@@ -792,7 +814,16 @@
         "(10년. 이 몸으로 보낸 시간이 창밖의 여름밤처럼 길다.)",
         "비서관: 푹 쉬십시오, 선생님. 내일 뵙겠습니다."
       ],
-      "video": "r4-eve.mp4"
+      "video": "r4-eve.mp4",
+      "music": "end",
+      "sfx": [
+        [
+          "clock",
+          -1,
+          0.3
+        ]
+      ],
+      "amb": "rain"
     }
   ],
   "branches": {

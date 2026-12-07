@@ -32,7 +32,7 @@ async function load() {
   Object.values(D.branches).forEach(sc => { if (sc.fork) D.forks[sc.fork.id] = { ...sc.fork, scene: sc }; });
   menu();
 }
-const branchScene = (id, sc) => ({ fiction: true, tag: '가상 전개', imgFallback: sc.img, ...D.branches[id] });
+const branchScene = (id, sc) => ({ fiction: true, tag: '가상 전개', imgFallback: sc.img, amb: 'office', ...D.branches[id] });   // 가상 전개는 그림만이라 실내 환경음을 깐다
 function buildFlow() {                                   // 기본 흐름 + 이미 고른 선택이 연 가상 전개. 판마다 새로 만들어 앞 판이 섞이지 않게 한다
   flow = [
     ...D.opening.map(s => ({ ...s, group: 'opening' })),
@@ -48,6 +48,48 @@ function buildFlow() {                                   // 기본 흐름 + 이�
   }
 }
 
+
+// ── 소리: 음악(영화처럼 계속)·효과음·환경음. 파일 이름은 common.json의 audio에서 찾는다. 첫 클릭 뒤에만 소리가 난다 ──
+const AU = { ctx: null, bus: null, buf: {}, pending: {}, music: null, musicId: null, amb: null, ambId: null };
+const AUD = () => D.audio || { music: {}, amb: {}, sfx: {} };
+function auInit() {
+  if (AU.ctx) return AU.ctx; const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+  const ctx = AU.ctx = new C(); AU.master = ctx.createGain(); AU.master.gain.value = SOUND ? 1 : 0; AU.master.connect(ctx.destination);
+  const mk = g => { const n = ctx.createGain(); n.gain.value = g; n.connect(AU.master); return n; };
+  AU.bus = { music: mk(AU.MUSIC = 0.28), amb: mk(0.35), sfx: mk(0.7) }; return ctx;
+}
+function auBuf(name) {                                        // 파일을 받아 풀어 둔다 (다음 장면 것은 미리)
+  if (!name || !AU.ctx) return Promise.resolve(null);
+  if (AU.buf[name]) return Promise.resolve(AU.buf[name]);
+  if (!AU.pending[name]) AU.pending[name] = fetch(VB() + name).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => AU.ctx.decodeAudioData(b)).then(d => AU.buf[name] = d).catch(() => null);
+  return AU.pending[name];
+}
+const fade = (g, to, sec) => { const t = AU.ctx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(to, t + sec); };
+async function auLoop(slot, name, bus, vol, xf) {              // 음악·환경음 자리 하나: 같은 파일이면 그대로, 바뀌면 겹쳐서 바꾼다
+  if (!AU.ctx) return;
+  if (AU[slot + 'Id'] === name) { if (AU[slot] && AU[slot].vol !== vol) { fade(AU[slot].g, vol, xf); AU[slot].vol = vol; } return; }
+  const old = AU[slot]; AU[slot + 'Id'] = name; AU[slot] = null;
+  if (old) { fade(old.g, 0, xf); setTimeout(() => { try { old.s.stop(); } catch (e) {} }, xf * 1000 + 100); }
+  if (!name) return;
+  const d = await auBuf(name); if (!d || AU[slot + 'Id'] !== name || AU[slot]) return;
+  const s = AU.ctx.createBufferSource(); s.buffer = d; s.loop = true; const g = AU.ctx.createGain(); g.gain.value = 0; s.connect(g); g.connect(AU.bus[bus]); s.start(); fade(g, vol, xf);
+  AU[slot] = { s, g, vol };
+}
+const music = id => auLoop('music', id ? AUD().music[id] || null : null, 'music', 1, 2.5);          // id: 'calm'|'tense'|'storm'|'end'|null(끔)
+const amb = (id, vol = 1) => auLoop('amb', id ? AUD().amb[id] || null : null, 'amb', vol, 1);
+async function sfx(id, vol = 1) {
+  if (!AU.ctx) return; const d = await auBuf(AUD().sfx[id]); if (!d) return;
+  const s = AU.ctx.createBufferSource(); s.buffer = d; const g = AU.ctx.createGain(); g.gain.value = vol; s.connect(g); g.connect(AU.bus.sfx); s.start();
+}
+const duck = on => { if (AU.bus) fade(AU.bus.music, on ? AU.MUSIC * 0.5 : AU.MUSIC, 0.6); };      // 자막이 떠 있는 동안 음악을 절반으로
+function auScene(sc) {                                        // 장면에 적힌 음악·환경음. 안 적혀 있으면 앞 장면 것이 이어진다
+  if (!AU.ctx) return;
+  if ('music' in sc) music(sc.music);
+  if ('amb' in sc) amb(sc.amb, sc.video ? 0.4 : 1); else if (sc.video && AU.amb) amb(AU.ambId && Object.keys(AUD().amb).find(k => AUD().amb[k] === AU.ambId), 0.4);
+}
+const auPre = scs => { if (!AU.ctx) return; scs.filter(Boolean).forEach(sc => { const a = AUD(); auBuf(a.music[sc.music]); auBuf(a.amb[sc.amb]); (sc.sfx || []).forEach(x => auBuf(a.sfx[x[0]])); }); };
+addEventListener('pointerdown', () => { if (!auInit()) return; AU.ctx.resume(); auBuf(AUD().music.tense); if ($('#menu').classList.contains('on')) music('title'); }, { once: true });   // 갈림길 음악은 미리 받아 둔다
+
 // ── 타이틀 ──
 function menu() {
   if (D) meter(false);
@@ -55,7 +97,7 @@ function menu() {
   $('#panel').className = ''; $('#choice').className = ''; $('#stage').innerHTML = ''; $('#sub').textContent = ''; $('#tag').textContent = $('#date').textContent = '';
   $('#vignette').className = ''; $('#signal').className = ''; $('#skip').hidden = true;
   const saved = localStorage.getItem(SAVE);
-  const m = $('#menu'); m.className = 'on';
+  const m = $('#menu'); m.className = 'on'; if (AU.ctx) { music('title'); amb(null); }
   m.innerHTML = `<div class="bg" style="${D.title.img ? `background-image:url(media/${esc(D.title.img)})` : ''}">${D.title.video ? `<video autoplay muted loop playsinline src="${(D.config.videoBase || 'media/') + esc(D.title.video)}"></video>` : ''}</div>
   <nav><h1>${esc(D.title.name)}<small>${esc(D.title.sub || '')}</small></h1>
     <button data-go="start">처음부터</button>
@@ -86,6 +128,7 @@ function play(i) {
   S.i = i; S.id = sc.id; meter(!['result','ending'].includes(sc.type) && !['opening','ending'].includes(sc.group) && !sc.nohud); if (!S.replay) localStorage.setItem(SAVE, JSON.stringify(S));  // 저장은 장면 id로 (가상 전개가 끼어도 같은 자리로 돌아온다)
   (sc.variants || []).some(v => has(v.if) && (sc = { ...sc, ...v, variants: null }));   // 깃발에 따른 판본 (첫 번째 맞는 것)
   if (S.replay && sc.group !== 'opening') return menu();
+  auScene(sc); auPre([flow[i + 1], flow[i + 2]]);
   $('#skip').hidden = sc.group !== 'opening';
   $('#vignette').className = S.score >= D.config.signals[2].at ? 'on' : '';
   if (sc.type === 'text') return textScene(sc);
@@ -158,9 +201,11 @@ function shot(sc) {
   const tag = $('#tag'); tag.textContent = sc.tag ?? '재구성한 가상 장면'; tag.className = sc.fiction ? 'fiction' : '';
   const subs = sc.subs || [];
   let n = 0;
+  const fx = k => (sc.sfx || []).filter(x => (x[1] ?? 0) === k).forEach(x => sfx(x[0], x[2]));   // sfx: [[이름, 자막 번호, 음량]] — 그 자막이 뜰 때 울린다 (-1 = 장면 시작)
+  fx(-1);
   const step = () => {
     if (n >= subs.length) { say(''); return sc.fork ? fork(sc) : at(sc.hold ?? 1.2, next); }
-    const line = subs[n++]; say(line); hold(line, step);
+    fx(n); const line = subs[n++]; say(line); hold(line, step);
   };
   at(sc.delay ?? 1, step);
 }
@@ -170,14 +215,14 @@ function hold(line, f, dur) {                            // 짧은 줄은 길이
   else at(dur ?? Math.min(8, 1.6 + line.length * 0.06), f);
 }
 function say(line) {
-  const el = $('#sub'); el.className = '';
+  const el = $('#sub'); el.className = ''; duck(!!line);
   const m = line.match(/^([^:：()（]{1,8})[:：]\s*(.+)$/s);
   if (m) el.innerHTML = `<span class="who">${esc(m[1])}</span>${esc(m[2])}`;
   else { el.textContent = line; if (!/^[(（]/.test(line)) el.className = 'narr'; }
 }
 const next = () => play(S.i + 1);
 let SOUND = localStorage.getItem('abe-sound') !== 'off';
-$('#snd').onclick = () => { SOUND = !SOUND; localStorage.setItem('abe-sound', SOUND ? 'on' : 'off'); $('#snd').textContent = SOUND ? '소리 켬' : '소리 끔'; document.querySelectorAll('#stage video').forEach(v => v.muted = !SOUND); };
+$('#snd').onclick = () => { SOUND = !SOUND; localStorage.setItem('abe-sound', SOUND ? 'on' : 'off'); $('#snd').textContent = SOUND ? '소리 켬' : '소리 끔'; document.querySelectorAll('#stage video').forEach(v => v.muted = !SOUND); if (AU.master) fade(AU.master, SOUND ? 1 : 0, 0.3); };
 $('#snd').textContent = SOUND ? '소리 켬' : '소리 끔';
 function advance() { if (waiting) { const f = waiting; clear(); f(); } }
 
@@ -204,18 +249,19 @@ function fork(sc) {
     ${f.brief.map(b => `<h4>${esc(b.h)}</h4><p>${esc(b.p)}</p>`).join('')}<p class="src">${esc(kdate(f.date))} 시점의 자료. 근거 자료는 이 장이 끝난 뒤에 볼 수 있다.</p><button class="close" type="button">닫기</button></div>` : '';
   c.innerHTML = brief + `${f.voices?.length ? `<div class="voices">${voicesHtml(f)}</div>` : ''}<div class="q">${esc(f.question || '')}${brief ? '<button class="info" type="button">상황 자료 보기</button>' : ''}</div>` + f.options.map(o => `<button data-o="${o.id}">${esc(o.line)}</button>`).join('');
   c.className = 'on'; c.querySelector('button[data-o]').focus();
+  const wasMusic = AU.musicId; if (AU.ctx && AUD().music.tense) { sfx('ui-open', 0.5); music('tense'); }
   const bx = c.querySelector('.brief');
   if (bx) { c.querySelector('.info').onclick = () => { bx.hidden = false; bx.querySelector('.close').focus({ preventScroll: true }); bx.scrollTop = 0; }; bx.querySelector('.close').onclick = () => { bx.hidden = true; c.querySelector('button[data-o]').focus(); }; }
   enqueue([...f.options.map(o => o.then && D.branches[o.then[0]]), flow[S.i + 1]]);   // 고르는 동안 각 선택지의 첫 장면을 받아 둔다
   c.onclick = e => {
     const o = f.options.find(x => x.id === e.target.dataset.o); if (!o) return;
-    c.className = ''; c.onclick = null;
+    c.className = ''; c.onclick = null; sfx('ui-select', 0.6); if (AU.ctx) auLoop('music', wasMusic, 'music', 1, 2.5);
     const w = D.config.weights[f.type][o.grade] ?? 0;
     S.score += w; S.picks[f.id] = o.id; S.log.push({ fork: f.id, opt: o.id, grade: o.grade, delta: w, score: S.score });
-    meter(); if (w > 0) { const m = $('#meter'); m.classList.remove('up'); void m.offsetWidth; m.classList.add('up'); }
+    meter(); if (w > 0) { const m = $('#meter'); m.classList.remove('up'); void m.offsetWidth; m.classList.add('up'); sfx(S.score > D.config.escape ? 'meter-over' : 'meter-up', 0.5); }
     (o.flags || []).forEach(fl => !S.flags.includes(fl) && S.flags.push(fl));
     Object.entries(o.effects || {}).forEach(([k, v]) => S.effects[k] = (S.effects[k] || 0) + v);
-    if (o.then) flow.splice(S.i + 1, 0, ...o.then.map(id => ({ fiction: true, tag: '가상 전개', imgFallback: sc.img, ...D.branches[id] })));
+    if (o.then) flow.splice(S.i + 1, 0, ...o.then.map(id => branchScene(id, sc)));
     const lines = [o.react].filter(Boolean);
     const sig = D.config.signals.find(s => S.score >= s.at && !S.shown.includes(s.at));
     if (sig) { S.shown.push(sig.at); at(lines.length ? 3 : 1, () => { $('#signal').textContent = sig.text; $('#signal').className = 'on'; }); }
@@ -244,6 +290,7 @@ function roundEnd(sc) {                                   // 장 끝의 1면: �
     return `<p>${esc(pre)}${esc(t)}</p>`;
   }).join('');
   const h1 = lead.diff ? (lead.o.head || strip(lead.o.outcome)) : paper.headline, h2 = lead.diff ? (lead.o.sub || '') : (paper.sub || paper.lead || '');
+  sfx('press', 0.6);
   show('news', `<div class="mast"><b>東京日報</b><small>${esc(kdate(paper.date || pol[pol.length - 1].f.date))} · 조간 · 제1면</small></div>
   <h1>${esc(h1.replace(/\s*—\s*/g, ', '))}</h1><h2>${esc(h2)}</h2>
   <div class="body"><figure><div class="pic" style="background-image:url(${lead.diff ? lead.yours : lead.img})"></div><figcaption>${esc((lead.diff && lead.o.then && D.branches[lead.o.then[0]]?.place) || lead.f.scene.place || '')}</figcaption></figure><div class="cols">${body}</div></div>
@@ -284,7 +331,7 @@ function panel(html, onNext, label = '다음 ▸') {
 const sdate = d => (d || '').split('-').map(Number).join('. ');
 const allForks = () => D.rounds.flatMap(r => roundForks(r).map((x, i) => ({ ...x, round: r.round, idx: i, years: r.title.years })));
 function result() {
-  localStorage.removeItem(SAVE);
+  localStorage.removeItem(SAVE); music('end'); amb(null);
   const fx = allForks(), n = fx.length, per = Math.ceil(n / 2);
   const pct = Math.max(0, Math.min(100, S.score)), escd = S.score <= D.config.escape, same = fx.filter(x => !x.diff).length;
   const P = v => (v / 19.2).toFixed(3) + 'cqw';                        // 피그마 1920 기준 px → cqw
@@ -353,7 +400,8 @@ function sourcesPanel() {
   const used = new Set(); Object.values(D.forks).forEach(f => { (f.actual.sources || []).forEach(s => used.add(s)); f.options.forEach(o => (o.basis || []).forEach(s => used.add(s))); });
   const rows = [...used].map(id => D.sources[id]).filter(Boolean).sort((a, b) => (a.d || '').localeCompare(b.d || ''));
   panel(`<h1>자료와 출처</h1><p><small>${esc(D.title.note || '')} 갈림길·취향·가상 전개의 근거로 쓴 자료 ${rows.length}건. 기존 「도쿄 특파원」 출처 자료실의 자료는 같은 번호를 씁니다.</small></p>
-  <table>${rows.map(r => `<tr><td>${esc(r.d || '')}</td><td><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a><br><small>${esc(r.o || '')}</small></td></tr>`).join('')}</table>`, menu, '돌아가기');
+  <table>${rows.map(r => `<tr><td>${esc(r.d || '')}</td><td><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a><br><small>${esc(r.o || '')}</small></td></tr>`).join('')}</table>
+  <h2>소리</h2><table>${(AUD().credits || []).map(r => `<tr><td>${r.u ? `<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a>` : esc(r.t)}<br><small>${esc(r.o || '')}</small></td></tr>`).join('')}</table>`, menu, '돌아가기');
 }
 
 // ── 입력 ──

@@ -68,3 +68,5 @@ __pycache__/
 
 # 스핀오프 영상은 릴리스 spinoff-media 에 올린다(저장소에는 그림만)
 Docs/spinoff/media/*.mp4
+Docs/spinoff/media/*.mp3
+Docs/spinoff/media/*.m4a

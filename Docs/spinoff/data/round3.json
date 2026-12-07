@@ -20,7 +20,8 @@
         "트럼프 대통령과의 첫 정상회담. 공동성명 문안이 막 정리됐다.",
         "비서관: 수상님, 내일은 플로리다입니다. 대통령 별장 쪽에서 골프 일정이 올라왔습니다. 클럽은 늘 쓰시던 걸로 챙겼습니다."
       ],
-      "video": "r3-dc-12.mp4"
+      "video": "r3-dc-12.mp4",
+      "music": "calm"
     },
     {
       "id": "r3-t1",
@@ -205,7 +206,15 @@
           }
         ]
       },
-      "video": "r3-diet-12.mp4"
+      "video": "r3-diet-12.mp4",
+      "music": "storm",
+      "sfx": [
+        [
+          "crowd-murmur",
+          -1,
+          0.4
+        ]
+      ]
     },
     {
       "id": "r3-kenpo",
@@ -220,7 +229,8 @@
         "(9조는 그대로 두고, 자위대(自衛隊)를 조문에 적는다. 이 몸이 오래 생각해 온 문장이다.)",
         "비서관: 수상님, 오늘 밤 기자 질문은 이 건이 중심일 겁니다."
       ],
-      "video": "r3-kenpo.mp4"
+      "video": "r3-kenpo.mp4",
+      "music": "calm"
     },
     {
       "id": "r3-jalert",
@@ -235,7 +245,15 @@
         "(휴대전화에서 경보음. 전국 순간경보 시스템이 울렸다.)",
         "비서관: 영토에 낙하물은 확인되지 않았습니다. 곧 관방장관(官房長官) 회견입니다."
       ],
-      "video": "r3-jalert-12.mp4"
+      "video": "r3-jalert-12.mp4",
+      "music": "storm",
+      "sfx": [
+        [
+          "alert-phone",
+          -1,
+          0.9
+        ]
+      ]
     },
     {
       "id": "r3-f2",
@@ -389,7 +407,8 @@
           }
         ]
       },
-      "video": "r3-kantei2.mp4"
+      "video": "r3-kantei2.mp4",
+      "music": "calm"
     },
     {
       "id": "r3-election",
@@ -415,7 +434,20 @@
           ]
         }
       ],
-      "video": "r3-election-12.mp4"
+      "video": "r3-election-12.mp4",
+      "music": "storm",
+      "sfx": [
+        [
+          "crowd-cheer",
+          1,
+          0.6
+        ],
+        [
+          "applause",
+          2,
+          0.4
+        ]
+      ]
     },
     {
       "id": "r3-f3",
@@ -580,7 +612,8 @@
           ]
         }
       ],
-      "video": "r3-office2.mp4"
+      "video": "r3-office2.mp4",
+      "music": "calm"
     },
     {
       "id": "r3-reiwa",
@@ -594,7 +627,15 @@
         "(전날 퇴위 의식, 오늘은 즉위 후 첫 날. 이 몸이 총리로서 맞는 시대의 전환이다.)",
         "비서관: 수상님, 오늘 오전 회견입니다. 8월 시사회 초대장도 책상에 올려 두었습니다."
       ],
-      "video": "r3-reiwa-12.mp4"
+      "video": "r3-reiwa-12.mp4",
+      "music": "calm",
+      "sfx": [
+        [
+          "helicopter",
+          0,
+          0.5
+        ]
+      ]
     },
     {
       "id": "r3-f4",
@@ -760,7 +801,8 @@
           ]
         }
       ],
-      "video": "r3-meti.mp4"
+      "video": "r3-meti.mp4",
+      "music": "calm"
     }
   ],
   "branches": {
