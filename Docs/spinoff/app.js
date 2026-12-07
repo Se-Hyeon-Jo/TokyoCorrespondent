@@ -24,6 +24,7 @@ async function load() {
   const [common, ...rounds] = files;
   const db = await fetch('data/sources-db.json').then(r => r.json()).catch(() => []);
   D = { ...common, rounds, sources: {} };
+  D.voice = await fetch('data/voice.json').then(r => r.json()).catch(() => ({}));   // 자막 한 줄 → 일본어 음성 파일
   db.forEach(r => D.sources[r.id] = r);                       // 기존 출처 DB (759건 중 2012~2022)
   files.forEach(f => Object.assign(D.sources, f.sources || {})); // 새로 조사한 출처
   D.branches = Object.assign({}, ...files.map(f => f.branches || {}));
@@ -56,7 +57,7 @@ function auInit() {
   if (AU.ctx) return AU.ctx; const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
   const ctx = AU.ctx = new C(); AU.master = ctx.createGain(); AU.master.gain.value = SOUND ? 1 : 0; AU.master.connect(ctx.destination);
   const mk = g => { const n = ctx.createGain(); n.gain.value = g; n.connect(AU.master); return n; };
-  AU.bus = { music: mk(AU.MUSIC = 0.28), amb: mk(0.35), sfx: mk(0.7) }; return ctx;
+  AU.bus = { music: mk(AU.MUSIC = 0.28), amb: mk(0.35), sfx: mk(0.7), voice: mk(1) }; return ctx;
 }
 function auBuf(name) {                                        // 파일을 받아 풀어 둔다 (다음 장면 것은 미리)
   if (!name || !AU.ctx) return Promise.resolve(null);
@@ -81,13 +82,19 @@ async function sfx(id, vol = 1) {
   if (!AU.ctx) return; const d = await auBuf(AUD().sfx[id]); if (!d) return;
   const s = AU.ctx.createBufferSource(); s.buffer = d; const g = AU.ctx.createGain(); g.gain.value = vol; s.connect(g); g.connect(AU.bus.sfx); s.start();
 }
+function voice(line, cb) {                              // 일본어 음성: 있으면 틀고, 길이를 알려 준다 (없으면 null)
+  const f = D.voice && D.voice[line]; if (!f || !AU.ctx) return cb(null);
+  auBuf(f).then(d => { if (AU.voiceLine !== line) return; if (d) { const sr = AU.ctx.createBufferSource(); sr.buffer = d; sr.connect(AU.bus.voice); sr.start(); AU.voice = sr; } cb(d); });
+}
+const stopVoice = () => { if (AU.voice) { try { AU.voice.stop(); } catch (e) {} AU.voice = null; } };
+const preVoice = sc => { if (!AU.ctx || !sc || !D.voice) return; [...(sc.subs || []), ...(sc.variants || []).flatMap(v => v.subs || [])].forEach(l => D.voice[l] && auBuf(D.voice[l])); };
 const duck = on => { if (AU.bus) fade(AU.bus.music, on ? AU.MUSIC * 0.5 : AU.MUSIC, 0.6); };      // 자막이 떠 있는 동안 음악을 절반으로
 function auScene(sc) {                                        // 장면에 적힌 음악·환경음. 안 적혀 있으면 앞 장면 것이 이어진다
-  if (!AU.ctx) return;
+  if (!AU.ctx) return; preVoice(sc);
   if ('music' in sc) music(sc.music);
   if ('amb' in sc) amb(sc.amb, sc.video ? 0.4 : 1); else if (sc.video && AU.amb) amb(AU.ambId && Object.keys(AUD().amb).find(k => AUD().amb[k] === AU.ambId), 0.4);
 }
-const auPre = scs => { if (!AU.ctx) return; scs.filter(Boolean).forEach(sc => { const a = AUD(); auBuf(a.music[sc.music]); auBuf(a.amb[sc.amb]); (sc.sfx || []).forEach(x => auBuf(a.sfx[x[0]])); }); };
+const auPre = scs => { if (!AU.ctx) return; scs.filter(Boolean).forEach(sc => { preVoice(sc); const a = AUD(); auBuf(a.music[sc.music]); auBuf(a.amb[sc.amb]); (sc.sfx || []).forEach(x => auBuf(a.sfx[x[0]])); }); };
 addEventListener('pointerdown', () => { if (!auInit()) return; AU.ctx.resume(); auBuf(AUD().music.tense); if ($('#menu').classList.contains('on')) music('title'); }, { once: true });   // 갈림길 음악은 미리 받아 둔다
 
 // ── 타이틀 ──
@@ -205,7 +212,8 @@ function shot(sc) {
   fx(-1); (sc.sfx || []).forEach(x => typeof x[1] === 'string' && x[1][0] === '@' && at(+x[1].slice(1), () => sfx(x[0], x[2])));   // '@4' = 장면 시작 4초 뒤
   const step = () => {
     if (n >= subs.length) { say(''); return sc.fork ? fork(sc) : at(sc.hold ?? 1.2, next); }
-    fx(n); const line = subs[n++]; say(line); hold(line, step);
+    fx(n); const line = subs[n++]; say(line); waiting = step;
+    voice(line, d => hold(line, step, d ? Math.max(d.duration + 0.5, 1.2 + line.length * 0.04) : undefined));   // 음성이 있으면 음성 길이만큼
   };
   if (sc.cut) at(sc.cut, next);                          // cut: 영상 몇 초에서 자막과 상관없이 다음 장면으로
   at(sc.delay ?? 1, step);
@@ -216,7 +224,7 @@ function hold(line, f, dur) {                            // 짧은 줄은 길이
   else at(dur ?? Math.min(8, 1.6 + line.length * 0.06), f);
 }
 function say(line) {
-  const el = $('#sub'); el.className = ''; duck(!!line);
+  const el = $('#sub'); el.className = ''; duck(!!line); stopVoice(); AU.voiceLine = line;
   const m = line.match(/^([^:：()（]{1,8})[:：]\s*(.+)$/s);
   if (m) el.innerHTML = `<span class="who">${esc(m[1])}</span>${esc(m[2])}`;
   else { el.textContent = line; if (!/^[(（]/.test(line)) el.className = 'narr'; }
