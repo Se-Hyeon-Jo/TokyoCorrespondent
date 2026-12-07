@@ -193,11 +193,15 @@ function roundTitle(sc) {
 const voicesHtml = f => (f.voices || []).map(v => `<p><b class="${v.side === '찬' ? 'pro' : 'con'}">${esc(v.side)}</b><span>${esc(v.who)}</span> ${esc(v.line)}</p>`).join('');
 function fork(sc) {
   const f = sc.fork; const c = $('#choice');
-  c.innerHTML = `${f.voices?.length ? `<div class="voices">${voicesHtml(f)}</div>` : ''}<div class="q">${esc(f.question || '')}${f.brief?.length ? '<button class="brief" type="button">상황 자료 보기</button>' : ''}</div>` + f.options.map(o => `<button data-o="${o.id}">${esc(o.line)}</button>`).join('');
+  // 상황 자료: 갈림길 위에 뜨는 작은 상자 (제도·경위·구도). 아베의 실제 결정은 적지 않는다
+  const brief = f.brief?.length ? `<div class="brief" hidden><h3>${esc(f.name)}${f.ja ? ` <span class="ja">(${esc(f.ja)})</span>` : ''}</h3>
+    ${f.brief.map(b => `<h4>${esc(b.h)}</h4><p>${esc(b.p)}</p>`).join('')}<p class="src">${esc(kdate(f.date))} 시점의 자료. 근거 자료는 이 장이 끝난 뒤에 볼 수 있다.</p><button class="close" type="button">닫기</button></div>` : '';
+  c.innerHTML = brief + `${f.voices?.length ? `<div class="voices">${voicesHtml(f)}</div>` : ''}<div class="q">${esc(f.question || '')}${brief ? '<button class="info" type="button">상황 자료 보기</button>' : ''}</div>` + f.options.map(o => `<button data-o="${o.id}">${esc(o.line)}</button>`).join('');
   c.className = 'on'; c.querySelector('button[data-o]').focus();
+  const bx = c.querySelector('.brief');
+  if (bx) { c.querySelector('.info').onclick = () => { bx.hidden = false; bx.querySelector('.close').focus({ preventScroll: true }); bx.scrollTop = 0; }; bx.querySelector('.close').onclick = () => { bx.hidden = true; c.querySelector('button[data-o]').focus(); }; }
   enqueue([...f.options.map(o => o.then && D.branches[o.then[0]]), flow[S.i + 1]]);   // 고르는 동안 각 선택지의 첫 장면을 받아 둔다
   c.onclick = e => {
-    if (e.target.classList.contains('brief')) return briefPanel(f);
     const o = f.options.find(x => x.id === e.target.dataset.o); if (!o) return;
     c.className = ''; c.onclick = null;
     const w = D.config.weights[f.type][o.grade] ?? 0;
@@ -211,14 +215,6 @@ function fork(sc) {
     let n = 0; const step = () => { if (n >= lines.length) { say(''); return at(sig ? 4 : 1, next); } const l = lines[n++]; say(l); hold(l, step, 4.5); };
     step();
   };
-}
-function briefPanel(f) {                                  // 고르기 전에 읽는 상황 자료 (제도·경위·구도). 아베의 실제 결정은 적지 않는다
-  const p = $('#panel'); p.className = 'on brief'; p.scrollTop = 0; $('#choice').className = '';
-  p.innerHTML = `<div class="ptop"><button class="next">갈림길로 돌아가기 ▸</button></div><h1>${esc(f.name)}${f.ja ? `<span class="ja">(${esc(f.ja)})</span>` : ''}</h1>
-  <p><small>${esc(kdate(f.date))} · 고르기 전에 읽는 자료. 아베가 실제로 어떻게 했는지는 적지 않았다.</small></p>
-  ${f.brief.map(b => `<h2>${esc(b.h)}</h2><p>${esc(b.p)}</p>`).join('')}
-  ${f.voices?.length ? `<h2>참모들의 의견</h2><div class="voices">${voicesHtml(f)}</div>` : ''}`;
-  p.querySelector('.next').onclick = () => { p.className = ''; $('#choice').className = 'on'; };
 }
 
 // ── 라운드 끝: 신문 1면 → 갈림길 하나씩(당신의 길 · 아베의 길) ──
@@ -323,7 +319,7 @@ function sourcesPanel() {
 $('#sub').onclick = advance; $('#stage').onclick = advance;
 $('#skip').onclick = () => { const j = flow.findIndex(s => s.group !== 'opening'); S.replay ? menu() : play(j); };
 addEventListener('keydown', e => {
-  if (e.key === 'Escape') return menu();
+  if (e.key === 'Escape') { const bx = document.querySelector('#choice .brief:not([hidden])'); return bx ? bx.querySelector('.close').click() : menu(); }
   if ([' ', 'Enter', 'ArrowRight'].includes(e.key) && !e.target.closest('button')) { e.preventDefault(); advance(); }
 });
 window.dbg = { play: i => play(i), jump: id => play(flow.findIndex(s => s.id === id)), S: () => S };
