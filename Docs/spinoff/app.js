@@ -9,6 +9,11 @@ const SPEED = location.search.includes('fast') ? 0.03 : 1;   // ?fast : 시험 �
 const at = (sec, f) => timers.push(setTimeout(f, sec * 1000 * SPEED));
 const clear = () => { timers.forEach(clearTimeout); timers = []; waiting = null; };
 const has = f => f[0] === '!' ? !S.flags.includes(f.slice(1)) : S.flags.includes(f);
+const meter = (show = true) => {                              // 항상 보이는 의심 게이지 (0~100, 탈출선 눈금)
+  const m = $('#meter'); if (!m) return; const v = Math.max(0, Math.min(100, S ? S.score : 0));
+  m.hidden = !show; m.querySelector('b').style.setProperty('--w', v + '%'); m.querySelector('.v').textContent = v;
+  m.querySelector('u').style.left = D.config.escape + '%'; m.classList.toggle('over', v > D.config.escape);
+};
 const kdate = d => d ? d.replace(/(\d+)-(\d+)-(\d+)/, (_, y, m, dd) => `${y}년 ${+m}월 ${+dd}일`).replace(/(\d+)-(\d+)$/, (_, y, m) => `${y}년 ${+m}월`) : '';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const src = ids => (ids || []).map(id => D.sources[id] ? `<a href="${esc(D.sources[id].u)}" target="_blank" rel="noopener">${esc(D.sources[id].t)}</a>` : `<span class="src">[출처 미확인: ${esc(id)}]</span>`).join(' · ');
@@ -45,6 +50,7 @@ function buildFlow() {                                   // 기본 흐름 + 이�
 
 // ── 타이틀 ──
 function menu() {
+  if (D) meter(false);
   clear(); S = null;
   $('#panel').className = ''; $('#choice').className = ''; $('#stage').innerHTML = ''; $('#sub').textContent = ''; $('#tag').textContent = $('#date').textContent = '';
   $('#vignette').className = ''; $('#signal').className = ''; $('#skip').hidden = true;
@@ -77,7 +83,7 @@ function play(i) {
   if (i >= flow.length) return menu();
   let sc = flow[i];
   if (sc.if && !has(sc.if)) return play(i + 1);                                           // 깃발이 있을 때만 나오는 장면
-  S.i = i; S.id = sc.id; if (!S.replay) localStorage.setItem(SAVE, JSON.stringify(S));  // 저장은 장면 id로 (가상 전개가 끼어도 같은 자리로 돌아온다)
+  S.i = i; S.id = sc.id; meter(!['result','ending'].includes(sc.type) && sc.group !== 'opening'); if (!S.replay) localStorage.setItem(SAVE, JSON.stringify(S));  // 저장은 장면 id로 (가상 전개가 끼어도 같은 자리로 돌아온다)
   (sc.variants || []).some(v => has(v.if) && (sc = { ...sc, ...v, variants: null }));   // 깃발에 따른 판본 (첫 번째 맞는 것)
   if (S.replay && sc.group !== 'opening') return menu();
   $('#skip').hidden = sc.group !== 'opening';
@@ -206,6 +212,7 @@ function fork(sc) {
     c.className = ''; c.onclick = null;
     const w = D.config.weights[f.type][o.grade] ?? 0;
     S.score += w; S.picks[f.id] = o.id; S.log.push({ fork: f.id, opt: o.id, grade: o.grade, delta: w, score: S.score });
+    meter(); if (w > 0) { const m = $('#meter'); m.classList.remove('up'); void m.offsetWidth; m.classList.add('up'); }
     (o.flags || []).forEach(fl => !S.flags.includes(fl) && S.flags.push(fl));
     Object.entries(o.effects || {}).forEach(([k, v]) => S.effects[k] = (S.effects[k] || 0) + v);
     if (o.then) flow.splice(S.i + 1, 0, ...o.then.map(id => ({ fiction: true, tag: '가상 전개', imgFallback: sc.img, ...D.branches[id] })));

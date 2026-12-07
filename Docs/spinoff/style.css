@@ -148,3 +148,14 @@ button:hover,button:focus-visible{background:#fff;color:#000;outline:none}
 /* 줄 맞춤: 자막·질문·선택지는 줄 길이를 고르게(마지막 줄에 한두 낱말만 남지 않게), 긴 글은 마지막 줄이 너무 짧지 않게 */
 #sub,#choice .q,#choice button,.roundtitle,#signal{text-wrap:balance}
 #panel p,#panel dd,#panel li,#panel h1,#panel h2,.text-scene p{text-wrap:pretty}
+
+/* 의심 게이지: 날짜 띠 아래 왼쪽, 늘 보임 */
+#meter{position:absolute;z-index:3;left:1.5%;top:14.5%;display:flex;align-items:center;gap:.6cqw;font-size:1.1cqw;color:#ddd;background:#000a;padding:.35em .8em}
+#meter[hidden]{display:none}
+#meter .k{color:#aaa}#meter .v{min-width:2em;text-align:right;font-variant-numeric:tabular-nums}
+#meter i{position:relative;display:block;width:12cqw;height:.55cqw;background:#333}
+#meter i b{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:#c9c9c9;transition:width 1s ease-out}
+#meter i u{position:absolute;top:-.25cqw;bottom:-.25cqw;width:1px;background:#e66;opacity:.9}
+#meter.over i b{background:#c0392b}#meter.over .v{color:#f66}
+#meter.up{animation:meterup 1.2s ease-out}
+@keyframes meterup{0%{transform:scale(1)}20%{transform:scale(1.08);background:#300a}100%{transform:scale(1)}}
