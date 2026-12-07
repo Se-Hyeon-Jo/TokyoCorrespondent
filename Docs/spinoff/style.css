@@ -137,3 +137,6 @@ button:hover,button:focus-visible{background:#fff;color:#000;outline:none}
 #panel.det .meter b{display:block;font-weight:500;font-size:1.3cqw;color:#ddd;margin-bottom:.4cqw}
 #panel.det .meter i{display:block;height:.9cqw;background:#2a2a2a;position:relative}
 #panel.det .meter i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:#c0392b;transition:width 1.2s ease-out}
+/* 줄 맞춤: 자막·질문·선택지는 줄 길이를 고르게(마지막 줄에 한두 낱말만 남지 않게), 긴 글은 마지막 줄이 너무 짧지 않게 */
+#sub,#choice .q,#choice button,.roundtitle,#signal{text-wrap:balance}
+#panel p,#panel dd,#panel li,#panel h1,#panel h2,.text-scene p{text-wrap:pretty}
