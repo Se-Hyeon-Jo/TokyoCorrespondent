@@ -1,6 +1,6 @@
 # 웹 배포: 이 맥에서 만든 웹 빌드(릴리스 web-latest 의 web.zip)와 저장소의 Docs/prototype 을 GitHub Pages 에 올린다.
 # Tools/deploy-web.sh 가 web.zip 을 올린 뒤 이 워크플로를 부른다. Unity 빌드는 여기서 하지 않는다(라이선스·시간)
-#   /            아베 빙의 스핀오프 웹 영화 (Docs/spinoff/. 그림은 저장소에, 영상은 릴리스 spinoff-media 에) — 2026-12-05부터 메인
+#   /            아베 빙의 스핀오프 웹 영화 (Docs/spinoff/. 그림은 저장소에, 영상·음성은 릴리스 spinoff-media 에) — 2026-12-05부터 메인
 #   /spinoff/    같은 것(예전 링크용)
 #   /prototype/  Docs/prototype/*.html (시즌 5 화면 프로토타입, 출처 자료실, 예전 1965 프로토타입). 메인에서 링크하지 않고 주소만 살려 둔다
 #   /3d/         Unity 웹 빌드
@@ -33,6 +33,7 @@ jobs:
           cp -r Docs/spinoff/. site/ && rm -f site/check.py site/video-plan.md
           sed -i -e "s#app\.js\"#app.js?v=${GITHUB_SHA::7}\"#" -e "s#style\.css\"#style.css?v=${GITHUB_SHA::7}\"#" site/index.html   # 배포마다 꼬리표를 바꿔 브라우저가 옛 파일을 쓰지 않게
           gh release download spinoff-media -R "${{ github.repository }}" -D site/media 2>/dev/null || echo '영상 릴리스 없음(그림으로 대신 재생)'
+          [ -f site/media/voice.zip ] && unzip -qo site/media/voice.zip -d site/media && rm site/media/voice.zip   # 일본어 대사 음성 608개는 zip 하나로 올려 둔다(파일마다 올리면 GitHub 속도 제한에 걸림)
           # 예전 /spinoff/ 주소도 살려 둔다
           mkdir -p site/spinoff && printf '%s\n' '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=../"><script>location.replace("../")</script>' > site/spinoff/index.html
           du -sh site
