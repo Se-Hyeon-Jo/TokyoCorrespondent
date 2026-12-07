@@ -191,3 +191,37 @@ button:hover,button:focus-visible{background:#fff;color:#000;outline:none}
 #panel.tree footer span{font-size:.78cqw;color:#9a9a9a;flex:1}
 #panel.tree .lnk{min-width:0;background:none;border:none;padding:.2em .4em;font-size:1.04cqw;font-weight:500;color:#fff}
 #panel.tree .lnk:hover{color:#e04a3a;background:none}
+
+/* ── 확인 문제: 듀오링고 식 (피그마 31:3·31:40·31:80, 1920 기준 → cqw) ── */
+#panel.quiz{padding:0;overflow:hidden;background:#0a0b0d;color:#fff}
+#panel.quiz .bg{position:absolute;inset:0;background:center/cover;opacity:.12}
+#panel.quiz .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a0b0d4d,#0a0b0df5)}
+#panel.quiz button{min-width:0;text-align:center}
+#panel.quiz .x{position:absolute;left:4.6cqw;top:2.4cqw;background:none;border:none;color:#9a9a9a;font-size:1.35cqw;padding:.3em .6em}
+#panel.quiz .x:hover{color:#fff}
+#panel.quiz .prog{position:absolute;left:9.375cqw;top:3.6cqw;width:74.4cqw;display:flex;gap:.625cqw}
+#panel.quiz .prog i{flex:1;height:2px;background:#2e2e2e}
+#panel.quiz .prog i.done{background:#fff}#panel.quiz .prog i.cur{background:#fff;opacity:.5}
+#panel.quiz .cnt{position:absolute;right:5.2cqw;top:2.8cqw;font-size:.83cqw;color:#9a9a9a;line-height:1.9cqw}
+#panel.quiz h1{position:absolute;left:17.7cqw;top:10.4cqw;width:64.6cqw;margin:0;font-size:1.98cqw;font-weight:700;line-height:1.42;letter-spacing:0}
+#panel.quiz .opts{position:absolute;left:17.7cqw;top:16.67cqw;width:64.6cqw;display:flex;flex-direction:column;gap:1.25cqw}
+#panel.quiz .opt{position:relative;height:4.9cqw;box-sizing:border-box;padding:0 1.25cqw 0 4.375cqw;background:#141518;border:1px solid #2e2e2e;color:#fff;font-size:1.25cqw;font-weight:500;text-align:left;display:flex;align-items:center}
+#panel.quiz .opt b{position:absolute;left:1.25cqw;top:50%;translate:0 -50%;width:1.875cqw;height:1.875cqw;box-sizing:border-box;border:1px solid #3a3a3a;color:#9a9a9a;font-size:.83cqw;font-weight:700;display:grid;place-items:center}
+#panel.quiz .opt:hover{background:#1d1e22;color:#fff}
+#panel.quiz .opt.sel{background:#1d1e22;border:2px solid #fff}#panel.quiz .opt.sel b{background:#fff;border-color:#fff;color:#000}
+#panel.quiz .opt.ok{border:2px solid #3cb46e}#panel.quiz .opt.ok b{background:#3cb46e;border-color:#3cb46e;color:#000}
+#panel.quiz .opt.ng{border:2px solid #e04a3a;color:#e04a3a}#panel.quiz .opt.ng b{background:#e04a3a;border-color:#e04a3a;color:#000}
+#panel.quiz .opt.dim{color:#9a9a9a}
+#panel.quiz .opt:disabled{cursor:default}#panel.quiz .opt:disabled:hover{background:#141518}#panel.quiz .opt:disabled:hover{background:#141518}
+#panel.quiz .foot{position:absolute;left:0;right:0;top:45.73cqw;bottom:0;border-top:1px solid #2e2e2e}
+#panel.quiz .skip{position:absolute;left:17.7cqw;top:2.4cqw;width:10.4cqw;height:3.33cqw;padding:0;background:none;border:1px solid #3a3a3a;color:#9a9a9a;font-size:.94cqw;font-weight:500}
+#panel.quiz .skip:hover{color:#fff;border-color:#fff}
+#panel.quiz .go{position:absolute;left:69.8cqw;top:2.4cqw;width:12.5cqw;height:3.33cqw;padding:0;background:#fff;color:#000;border:none;font-size:1.04cqw;font-weight:700}
+#panel.quiz .go:hover{background:#e04a3a;color:#fff}
+#panel.quiz .go:disabled{background:#2e2e2e;color:#6e6e6e;cursor:default}
+#panel.quiz .band{position:absolute;left:0;right:0;top:45.73cqw;bottom:0;background:#111216;border-top:2px solid #3cb46e}
+#panel.quiz .band.ok b{color:#3cb46e}
+#panel.quiz .band.ng{border-top-color:#e04a3a}
+#panel.quiz .band b{position:absolute;left:17.7cqw;top:1.45cqw;font-size:1.46cqw;font-weight:700;line-height:1.35}
+#panel.quiz .band.ng b{color:#e04a3a}
+#panel.quiz .band p{position:absolute;left:17.7cqw;top:3.65cqw;width:46.9cqw;margin:0;font-size:.885cqw;line-height:1.6;color:#d8d8d8}

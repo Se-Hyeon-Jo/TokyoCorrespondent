@@ -324,14 +324,21 @@ function result() {
     ({ chap: () => detail({ round: 1, back: true }, 0), quiz, more, menu })[l.dataset.go]();
   };
 }
-function quiz() {                                          // 확인 문제: 답을 고르면 바로 맞는지 보여 준다. 점수는 남기지 않는다
-  panel(`<h1>확인 문제</h1><p><small>답을 고르면 바로 맞는지 보여 줍니다. 점수는 남기지 않습니다.</small></p>
-  ${(D.quiz || []).map((q, i) => `<div class="qz" data-a="${q.a}"><p><b>Q${i + 1}.</b> ${esc(q.q)}</p>${q.o.map((o, j) => `<button data-j="${j}">${esc(o)}</button>`).join('')}<p class="why" hidden>${esc(q.why)}</p></div>`).join('')}`, result, '결산으로 ▸');
-  $('#panel').querySelectorAll('.qz').forEach(d => d.onclick = e => {
-    const b = e.target.closest('button[data-j]'); if (!b || d.classList.contains('done')) return;
-    d.classList.add('done'); b.classList.add(+b.dataset.j === +d.dataset.a ? 'ok' : 'ng');
-    d.querySelectorAll('button')[+d.dataset.a].classList.add('ok'); d.querySelector('.why').hidden = false;
-  });
+function quiz(i = 0, sel = -1, done = false) {           // 확인 문제: 듀오링고 식 한 문제씩 (피그마 31:3·31:40·31:80). 점수는 남기지 않는다
+  const Q = D.quiz || [], q = Q[i]; if (!q) return result();
+  const st = j => !done ? (j === sel ? 'sel' : '') : (j === q.a ? 'ok' : j === sel ? 'ng' : 'dim');
+  const ok = done && sel === q.a;
+  show('quiz', `<div class="bg" style="background-image:url(media/${esc(D.ending.nara[1]?.img || 'nara-street.jpg')})"></div>
+  <button class="x" title="결산으로">✕</button><div class="prog">${Q.map((_, j) => `<i class="${j < i ? 'done' : j === i ? 'cur' : ''}"></i>`).join('')}</div><small class="cnt">${i + 1} / ${Q.length}</small>
+  <h1>${esc(q.q)}</h1>
+  <div class="opts">${q.o.map((o, j) => `<button class="opt ${st(j)}" data-j="${j}" ${done ? 'disabled' : ''}><b>${j + 1}</b>${esc(o)}</button>`).join('')}</div>
+  ${done ? `<div class="band ${ok ? 'ok' : 'ng'}"><b>${ok ? '정답' : '오답'}</b><p>${esc(q.why)}</p><button class="go">${i + 1 < Q.length ? '다음 ▸' : '결산으로 ▸'}</button></div>`
+    : `<div class="foot"><button class="skip">건너뛰기</button><button class="go" ${sel < 0 ? 'disabled' : ''}>확인</button></div>`}`);
+  const p = $('#panel');
+  p.querySelector('.x').onclick = result;
+  p.querySelectorAll('.opt').forEach(b => b.onclick = () => quiz(i, +b.dataset.j, false));
+  const sk = p.querySelector('.skip'); if (sk) sk.onclick = () => quiz(i + 1);
+  p.querySelector('.go').onclick = () => done ? quiz(i + 1) : quiz(i, sel, true);
 }
 function more() {                                          // 연표 · 용어 · 당신이 만든 일본
   const policy = S.log.filter(l => D.forks[l.fork]?.type === 'policy');
