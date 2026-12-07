@@ -202,11 +202,12 @@ function shot(sc) {
   const subs = sc.subs || [];
   let n = 0;
   const fx = k => (sc.sfx || []).filter(x => (x[1] ?? 0) === k).forEach(x => sfx(x[0], x[2]));   // sfx: [[이름, 자막 번호, 음량]] — 그 자막이 뜰 때 울린다 (-1 = 장면 시작)
-  fx(-1);
+  fx(-1); (sc.sfx || []).forEach(x => typeof x[1] === 'string' && x[1][0] === '@' && at(+x[1].slice(1), () => sfx(x[0], x[2])));   // '@4' = 장면 시작 4초 뒤
   const step = () => {
     if (n >= subs.length) { say(''); return sc.fork ? fork(sc) : at(sc.hold ?? 1.2, next); }
     fx(n); const line = subs[n++]; say(line); hold(line, step);
   };
+  if (sc.cut) at(sc.cut, next);                          // cut: 영상 몇 초에서 자막과 상관없이 다음 장면으로
   at(sc.delay ?? 1, step);
 }
 function hold(line, f, dur) {                            // 짧은 줄은 길이만큼 기다렸다 넘기고, 40자 넘는 줄은 클릭할 때까지 둔다
@@ -401,6 +402,7 @@ function sourcesPanel() {
   const rows = [...used].map(id => D.sources[id]).filter(Boolean).sort((a, b) => (a.d || '').localeCompare(b.d || ''));
   panel(`<h1>자료와 출처</h1><p><small>${esc(D.title.note || '')} 갈림길·취향·가상 전개의 근거로 쓴 자료 ${rows.length}건. 기존 「도쿄 특파원」 출처 자료실의 자료는 같은 번호를 씁니다.</small></p>
   <table>${rows.map(r => `<tr><td>${esc(r.d || '')}</td><td><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a><br><small>${esc(r.o || '')}</small></td></tr>`).join('')}</table>
+  <h2>사진</h2><table>${(D.photoCredits || []).map(r => `<tr><td><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a><br><small>${esc(r.o || '')}</small></td></tr>`).join('')}</table>
   <h2>소리</h2><table>${(AUD().credits || []).map(r => `<tr><td>${r.u ? `<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a>` : esc(r.t)}<br><small>${esc(r.o || '')}</small></td></tr>`).join('')}</table>`, menu, '돌아가기');
 }
 
