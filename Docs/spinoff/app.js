@@ -252,20 +252,22 @@ function roundEnd(sc) {                                   // 장 끝의 1면: �
   $('#panel .next').onclick = () => detail(sc, 0);
 }
 function detail(sc, i) {
+  if (sc.back && i < 0 && sc.round > 1) return detail({ ...sc, round: sc.round - 1 }, roundForks(D.rounds[sc.round - 2]).length - 1);   // 결산에서 온 경우 화살표가 장을 넘나든다
+  if (sc.back && i >= roundForks(D.rounds[sc.round - 1]).length && sc.round < D.rounds.length) return detail({ ...sc, round: sc.round + 1 }, 0);
   const r = D.rounds[sc.round - 1], fx = roundForks(r), x = fx[i], f = x.f;
   const pct = Math.max(0, Math.min(100, S.score));
   const chain = a => `<ol>${a.filter(Boolean).map(s => `<li>${esc(s)}</li>`).join('')}</ol>`;
-  show('det', `<header><button class="nav" data-d="-1" ${i ? '' : 'disabled'}>◂</button><div><h1>${esc(f.name)}${f.ja ? `<span class="ja">(${esc(f.ja)})</span>` : ''}</h1></div><button class="nav" data-d="1" ${i < fx.length - 1 ? '' : 'disabled'}>▸</button></header>
+  show('det', `<header><button class="nav" data-d="-1" ${i || (sc.back && sc.round > 1) ? '' : 'disabled'}>◂</button><div>${sc.back ? `<small>제${sc.round}장 · ${esc(r.title.years)} · ${i + 1} / ${fx.length}</small>` : ''}<h1>${esc(f.name)}${f.ja ? `<span class="ja">(${esc(f.ja)})</span>` : ''}</h1></div><button class="nav" data-d="1" ${i < fx.length - 1 || (sc.back && sc.round < D.rounds.length) ? '' : 'disabled'}>▸</button></header>
   <div class="two">
     <section class="you"><div class="pic" style="background-image:url(${x.yours})"><span>당신의 길</span></div><b>${esc(strip(x.o.line))}</b>${chain(x.diff ? [(x.o.why || '').length > 12 && x.o.why, x.o.outcome, x.o.react] : ['아베와 같은 길.', x.o.react])}</section>
     <section class="abe"><div class="pic" style="background-image:url(${x.img})"><span>아베의 길</span></div><b>${esc(strip(x.a.line))}</b><dl>${[['그때 상황', f.actual.context], [f.type === 'tmi' ? '아베는' : '아베의 결정', f.actual.summary], ['그 뒤', f.actual.after]].filter(p => p[1]).map(p => `<dt>${p[0]}</dt><dd>${esc(p[1])}</dd>`).join('')}</dl></section>
   </div>
   <div class="strip">${fx.map((y, j) => `<div class="th ${j === i ? 'cur' : ''} ${y.diff ? 'diff' : ''}" data-i="${j}" style="background-image:url(${y.img})"><span>${esc(y.f.name)}</span></div>`).join('')}</div>
-  <footer><div class="meter"><b>의심 ${pct}%</b><i style="--w:${pct}%"></i></div><button class="next">다음 ▸</button></footer>`);
+  <footer><div class="meter"><b>의심 ${pct}%</b><i style="--w:${pct}%"></i></div><button class="next">${sc.back ? '결산으로 ▸' : '다음 ▸'}</button></footer>`);
   const p = $('#panel');
   p.querySelectorAll('.nav').forEach(b => b.onclick = () => detail(sc, i + +b.dataset.d));
   p.querySelector('.strip').onclick = e => { const el = e.target.closest('.th'); if (el) detail(sc, +el.dataset.i); };
-  p.querySelector('.next').onclick = next;
+  p.querySelector('.next').onclick = sc.back ? result : next;
 }
 function show(cls, html) {                                // 전면 화면 하나 (신문·결산·갈림길)
   clear(); $('#choice').className = ''; say(''); $('#date').textContent = $('#tag').textContent = '';
@@ -278,42 +280,67 @@ function panel(html, onNext, label = '다음 ▸') {
   p.querySelector('.next').onclick = onNext;
 }
 
-// ── 결산 ──
+// ── 결산: 스토리 트리 (피그마 29:3) — 장면 사진이 노드, 빨간 선 = 아베의 길, 흰 선 = 당신의 길 ──
+const sdate = d => (d || '').split('-').map(Number).join('. ');
+const allForks = () => D.rounds.flatMap(r => roundForks(r).map((x, i) => ({ ...x, round: r.round, idx: i, years: r.title.years })));
 function result() {
   localStorage.removeItem(SAVE);
-  const log = S.log, W = 900, H = 260, pad = 40;
-  const pts = [[pad, H - pad - D.config.start * 2], ...log.map((l, i) => [pad + (i + 1) * (W - 2 * pad) / log.length, H - pad - Math.max(0, Math.min(100, l.score)) * 2])];
-  const esc50 = H - pad - D.config.escape * 2;
-  const svg = `<svg viewBox="0 0 ${W} ${H}"><line x1="${pad}" x2="${W - pad}" y1="${esc50}" y2="${esc50}" stroke="#a44" stroke-dasharray="4"/><text x="${W - pad}" y="${esc50 - 6}" fill="#a44" font-size="12" text-anchor="end">탈출선 ${D.config.escape}</text>
-    <polyline fill="none" stroke="#ffd080" stroke-width="2" points="${pts.map(p => p.join(',')).join(' ')}"/>${pts.slice(1).map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${log[i].delta > 0 ? '#f66' : '#8c8'}"><title>${esc(D.forks[log[i].fork]?.name || log[i].fork)} ${log[i].delta > 0 ? '+' : ''}${log[i].delta}</title></circle>`).join('')}
-    <text x="${pad}" y="${H - 12}" fill="#888" font-size="12">${kdate(flow.find(s => s.date)?.date)}</text><text x="${W - pad}" y="${H - 12}" fill="#888" font-size="12" text-anchor="end">2022년 7월 8일</text></svg>`;
-  const policy = log.filter(l => D.forks[l.fork]?.type === 'policy'), tmi = log.filter(l => D.forks[l.fork]?.type === 'tmi');
-  const row = l => { const f = D.forks[l.fork], o = f.options.find(x => x.id === l.opt), a = f.options.find(x => x.grade === 'A'); const same = (o.figures || []).filter(k => k !== 'abe').map(k => D.figures[k]).join(', '); return `<tr><td>${kdate(f.date)}<br><small>${esc(f.name || '')}</small></td><td class="you">${esc(o.line)}${o.grade !== 'A' ? `<br><small>${esc(o.why || '')}</small>` : ''}${same ? `<br><small>같은 쪽: ${esc(same)}</small>` : ''}</td><td>${esc(a?.line || f.actual.summary)}<br><small>${esc(f.actual.summary)}</small></td><td class="src">${src(f.actual.sources)}</td></tr>`; };
-  const tl = policy.map(l => { const f = D.forks[l.fork], o = f.options.find(x => x.id === l.opt); return `<tr><td>${kdate(f.date)}</td><td class="you">${esc(o.outcome || o.line)}${o.grade !== 'A' ? '<span class="fic">가상 전개</span>' : ''}</td><td>${esc(f.actual.after || f.actual.summary)}</td></tr>`; }).join('');
-  // 성향 비교: 그 갈림길에서 입장이 출처로 확인되는 인물만, 6개 이상
-  const fig = Object.entries(D.figures).map(([k, name]) => {
-    const asked = policy.filter(l => D.forks[l.fork].options.some(o => (o.figures || []).includes(k)));
-    const hit = asked.filter(l => (D.forks[l.fork].options.find(o => o.id === l.opt).figures || []).includes(k));
-    return { name, n: asked.length, hit: hit.length, rate: asked.length ? hit.length / asked.length : 0 };
-  }).filter(f => f.n >= D.config.minFigure).sort((a, b) => b.rate - a.rate);
-  const escd = S.score <= D.config.escape;
-  panel(`<h1>${escd ? '빠져나왔다' : '빠져나오지 못했다'}</h1><p>의심 합계 <b>${Math.max(0, Math.min(100, S.score))}</b> (${escd ? '≤' : '>'} ${D.config.escape}). 큰 갈림길 ${policy.filter(l => l.grade === 'A').length}/${policy.length} 일치, 사소한 취향 ${tmi.filter(l => l.grade === 'A').length}/${tmi.length} 일치.</p>
-  <h2>1. 의심은 어디서 올랐나</h2>${svg}
-  <h2>2. 갈림길마다: 당신 / 실제 아베 / 왜 / 출처</h2><table><tr><th>때</th><th>당신</th><th>실제 아베</th><th>출처</th></tr>${policy.map(row).join('')}</table>
-  <h2>2-1. 당신이 만든 일본 · 실제 일본</h2><table><tr><th>때</th><th>당신의 일본</th><th>실제 일본</th></tr>${tl}</table>
-  <h2>사소한 취향</h2><table>${tmi.map(row).join('')}</table>
-  <h2>3. 이 갈림길들에서 당신과 같은 쪽에 선 사람</h2><p><small>각 갈림길에서 그 입장을 공개적으로 밝힌 것이 출처로 확인되는 인물만 셉니다. 일치율 = 같은 선택 ÷ 그 인물의 입장이 있는 갈림길. 성향 진단이 아닙니다.</small></p>
-  <table>${fig.map(f => `<tr><td>${esc(f.name)}</td><td>${Math.round(f.rate * 100)}%</td><td><small>${f.hit}/${f.n}</small></td></tr>`).join('') || '<tr><td>입장이 확인된 갈림길이 6개를 넘는 인물이 없습니다.</td></tr>'}</table>
-  <h2>4. 연표 2012–2022</h2><table>${(D.timeline || []).map(t => `<tr><td>${esc(kdate(t.d))}</td><td>${esc(t.t)}${t.fork && D.forks[t.fork] ? ` <small class="you">갈림길 · ${esc(D.forks[t.fork].name)}</small>` : ''}</td></tr>`).join('')}</table>
-  <h2>5. 용어</h2><table>${(D.glossary || []).map(g => `<tr><td><b>${esc(g.k)}</b></td><td>${esc(g.v)}</td></tr>`).join('')}</table>
-  <h2>6. 확인 문제</h2><p><small>답을 고르면 바로 맞는지 보여 줍니다. 점수는 남기지 않습니다.</small></p>
-  ${(D.quiz || []).map((q, i) => `<div class="qz" data-a="${q.a}"><p><b>Q${i + 1}.</b> ${esc(q.q)}</p>${q.o.map((o, j) => `<button data-j="${j}">${esc(o)}</button>`).join('')}<p class="why" hidden>${esc(q.why)}</p></div>`).join('')}
-  <p><small>${esc(D.title.note || '')}</small></p>`, menu, '처음으로');
+  const fx = allForks(), n = fx.length, per = Math.ceil(n / 2);
+  const pct = Math.max(0, Math.min(100, S.score)), escd = S.score <= D.config.escape, same = fx.filter(x => !x.diff).length;
+  const P = v => (v / 19.2).toFixed(3) + 'cqw';                        // 피그마 1920 기준 px → cqw
+  const SW = 136, SH = 76, PITCH = 176, X0 = 100, LX = 90, LW = 1760;
+  let paths = '', nodes = '';
+  const seg = (x1, y1, x2, y2, c) => { paths += `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}"/>`; };
+  for (let row = 0; row < 2; row++) {
+    const y0 = row ? 600 : 176, my = y0 + 82, dy = y0 + 252, xs = j => X0 + j * PITCH;
+    seg(LX, my, LX + LW, my, '#e04a3a');
+    for (let j = 0; j < per; j++) {
+      const i = row * per + j, d = fx[i]; if (!d) break;
+      const x = xs(j), a = x - 20, b = x + SW + 20, prev = fx[i - 1];
+      const start = j === 0 ? LX : (prev.diff ? xs(j - 1) + SW + 20 : xs(j - 1) + SW);
+      seg(start, my, d.diff ? a : x, my, '#fff');
+      if (d.diff) { seg(a, my, a, dy, '#fff'); seg(b, my, b, dy, '#fff'); seg(a, dy, b, dy, '#fff'); }
+      if (j === per - 1 || !fx[i + 1]) seg(d.diff ? b : x + SW, my, LX + LW, my, '#fff');
+      const cap = (o, cls) => `<p class="cap ${cls}">${esc(strip(o.line))}</p>`;
+      nodes += `${!prev || prev.round !== d.round ? `<small class="ch" style="left:${P(x)};top:${P(y0 - 30)}">${d.round}장 · ${esc(d.years)}</small>` : ''}
+      <div class="n ${d.diff ? 'diff' : ''}" style="left:${P(x)};top:${P(y0)}" data-r="${d.round}" data-i="${d.idx}">
+        <b>${esc(d.f.name)}</b><small>${sdate(d.f.date)}</small>
+        <div class="pic abe" style="background-image:url(${d.img})"></div>${cap(d.a, d.diff ? 'abe' : '')}
+        ${d.diff ? `<div class="pic you" style="top:${P(dy - SH / 2 - y0)};background-image:url(${d.yours})"></div><p class="cap you" style="top:${P(dy + SH / 2 + 8 - y0)}">${esc(strip(d.o.line))}</p>` : ''}
+      </div>`;
+    }
+  }
+  show('tree', `<div class="bg" style="background-image:url(media/${esc(D.ending.nara[1]?.img || 'nara-street.jpg')})"></div>
+  <header><small>최종 결산 · ${sdate(fx[0]?.f.date)} – 2022. 7. 8</small><h1>${n === 20 ? '스무' : n} 갈림길, 당신의 길과 아베의 길</h1>
+    <div class="legend"><i class="you"></i>당신의 길 <i class="abe"></i><span>아베의 길</span></div>
+    <div class="sus"><small>의심</small><b>${pct} / ${D.config.escape}</b><i><u style="--w:${pct}%"></u><s style="left:${D.config.escape}%"></s></i></div></header>
+  <svg viewBox="0 0 1920 1080" preserveAspectRatio="none" fill="none" stroke-width="2">${paths}</svg>${nodes}
+  <footer><b>아베와 같은 길  ${same} / ${n}</b><span>엔딩 :  ${escd ? '당신은 빠져나왔다. 2022. 7. 8 나라' : '2022. 7. 8  나라, 유세 중에 쓰러졌다'}</span>
+    <button class="lnk" data-go="chap">장별로 보기 ▸</button><button class="lnk" data-go="quiz">확인 문제 풀기 ▸</button><button class="lnk" data-go="more">연표 · 용어 ▸</button><button class="lnk" data-go="menu">처음으로</button></footer>`);
+  const p = $('#panel');
+  p.onclick = e => {
+    const nd = e.target.closest('.n'); if (nd) return detail({ round: +nd.dataset.r, back: true }, +nd.dataset.i);
+    const l = e.target.closest('.lnk'); if (!l) return;
+    ({ chap: () => detail({ round: 1, back: true }, 0), quiz, more, menu })[l.dataset.go]();
+  };
+}
+function quiz() {                                          // 확인 문제: 답을 고르면 바로 맞는지 보여 준다. 점수는 남기지 않는다
+  panel(`<h1>확인 문제</h1><p><small>답을 고르면 바로 맞는지 보여 줍니다. 점수는 남기지 않습니다.</small></p>
+  ${(D.quiz || []).map((q, i) => `<div class="qz" data-a="${q.a}"><p><b>Q${i + 1}.</b> ${esc(q.q)}</p>${q.o.map((o, j) => `<button data-j="${j}">${esc(o)}</button>`).join('')}<p class="why" hidden>${esc(q.why)}</p></div>`).join('')}`, result, '결산으로 ▸');
   $('#panel').querySelectorAll('.qz').forEach(d => d.onclick = e => {
     const b = e.target.closest('button[data-j]'); if (!b || d.classList.contains('done')) return;
     d.classList.add('done'); b.classList.add(+b.dataset.j === +d.dataset.a ? 'ok' : 'ng');
     d.querySelectorAll('button')[+d.dataset.a].classList.add('ok'); d.querySelector('.why').hidden = false;
   });
+}
+function more() {                                          // 연표 · 용어 · 당신이 만든 일본
+  const policy = S.log.filter(l => D.forks[l.fork]?.type === 'policy');
+  const tl = policy.map(l => { const f = D.forks[l.fork], o = f.options.find(x => x.id === l.opt); return `<tr><td>${kdate(f.date)}</td><td class="you">${esc(o.outcome || o.line)}${o.grade !== 'A' ? '<span class="fic">가상 전개</span>' : ''}</td><td>${esc(f.actual.after || f.actual.summary)}</td></tr>`; }).join('');
+  panel(`<h1>연표 · 용어</h1>
+  <h2>당신이 만든 일본 · 실제 일본</h2><table><tr><th>때</th><th>당신의 일본</th><th>실제 일본</th></tr>${tl}</table>
+  <h2>연표 2012–2022</h2><table>${(D.timeline || []).map(t => `<tr><td>${esc(kdate(t.d))}</td><td>${esc(t.t)}${t.fork && D.forks[t.fork] ? ` <small class="you">갈림길 · ${esc(D.forks[t.fork].name)}</small>` : ''}</td></tr>`).join('')}</table>
+  <h2>용어</h2><table>${(D.glossary || []).map(g => `<tr><td><b>${esc(g.k)}</b></td><td>${esc(g.v)}</td></tr>`).join('')}</table>
+  <p><small>${esc(D.title.note || '')}</small></p>`, result, '결산으로 ▸');
 }
 function sourcesPanel() {
   const used = new Set(); Object.values(D.forks).forEach(f => { (f.actual.sources || []).forEach(s => used.add(s)); f.options.forEach(o => (o.basis || []).forEach(s => used.add(s))); });

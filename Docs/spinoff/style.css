@@ -159,3 +159,35 @@ button:hover,button:focus-visible{background:#fff;color:#000;outline:none}
 #meter.over i b{background:#c0392b}#meter.over .v{color:#f66}
 #meter.up{animation:meterup 1.2s ease-out}
 @keyframes meterup{0%{transform:scale(1)}20%{transform:scale(1.08);background:#300a}100%{transform:scale(1)}}
+
+/* ── 최종 결산: 스토리 트리 (피그마 29:3, 1920 기준 좌표를 cqw로) ── */
+#panel.tree{padding:0;overflow:hidden;background:#0a0b0d;color:#fff;font-size:.68cqw;line-height:1.3}
+#panel.tree .bg{position:absolute;inset:0;background:center/cover;opacity:.14}
+#panel.tree .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a0b0d33,#0a0b0df2)}
+#panel.tree svg{position:absolute;inset:0;width:100%;height:100%;background:none;border:none}
+#panel.tree header{position:absolute;left:5.2cqw;right:5.2cqw;top:2.7cqw;height:4cqw}
+#panel.tree header small{display:block;font-size:.73cqw;color:#9a9a9a}
+#panel.tree header h1{font-size:1.77cqw;font-weight:700;margin:.1cqw 0 0;letter-spacing:0}
+#panel.tree .legend{position:absolute;left:56cqw;top:1.1cqw;font-size:.68cqw;color:#ddd;display:flex;align-items:center;gap:.5cqw}
+#panel.tree .legend i{display:inline-block;width:1.9cqw;height:2px;background:#fff;margin-right:.3cqw}
+#panel.tree .legend i.abe{background:#e04a3a;margin-left:2cqw}#panel.tree .legend span{color:#e04a3a}
+#panel.tree .sus{position:absolute;right:0;top:0;width:10.4cqw;text-align:right}
+#panel.tree .sus small{font-size:.73cqw}
+#panel.tree .sus b{display:block;font-size:1.56cqw;font-weight:700;line-height:1.3;margin-bottom:.4cqw}
+#panel.tree .sus i{display:block;position:relative;height:.2cqw;background:#2a2a2a}
+#panel.tree .sus u{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:#e04a3a}
+#panel.tree .sus s{position:absolute;top:-.2cqw;bottom:-.2cqw;width:2px;background:#e04a3a}
+#panel.tree .ch{position:absolute;font-size:.63cqw;color:#9a9a9a;font-weight:500}
+#panel.tree .n{position:absolute;width:8.85cqw;height:17cqw;cursor:pointer}
+#panel.tree .n b{display:block;font-size:.73cqw;font-weight:500;line-height:1.3;white-space:nowrap}
+#panel.tree .n>small{display:block;font-size:.63cqw;color:#9a9a9a;line-height:1.3;margin-top:.1cqw}
+#panel.tree .n .pic{position:absolute;left:0;top:2.29cqw;width:7.08cqw;height:3.96cqw;box-sizing:border-box;border:2px solid #fff;background:#222 center/cover;transition:transform .2s}
+#panel.tree .n:hover .pic{transform:scale(1.04)}
+#panel.tree .n.diff .pic.abe{border-color:#e04a3a}
+#panel.tree .n .cap{position:absolute;left:0;top:6.7cqw;width:8.6cqw;margin:0;font-size:.68cqw;line-height:1.3;color:#d8d8d8;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#panel.tree .n .cap.abe{color:#e04a3a}#panel.tree .n .cap.you{color:#fff}
+#panel.tree footer{position:absolute;left:5.2cqw;right:5.2cqw;top:50.6cqw;border-top:1px solid #2e2e2e;padding-top:1cqw;display:flex;align-items:center;gap:2cqw}
+#panel.tree footer b{font-size:1.04cqw;font-weight:700}
+#panel.tree footer span{font-size:.78cqw;color:#9a9a9a;flex:1}
+#panel.tree .lnk{min-width:0;background:none;border:none;padding:.2em .4em;font-size:1.04cqw;font-weight:500;color:#fff}
+#panel.tree .lnk:hover{color:#e04a3a;background:none}
