@@ -92,7 +92,7 @@ function voice(line, cb) {                              // 일본어 음성: 있
   auBuf(f).then(d => { if (AU.voiceLine !== line) return; if (d) { const sr = AU.ctx.createBufferSource(); sr.buffer = d; sr.connect(AU.bus.voice); sr.start(); AU.voice = sr; } cb(d); });
 }
 const stopVoice = () => { if (AU.voice) { try { AU.voice.stop(); } catch (e) {} AU.voice = null; } };
-const preVoice = sc => { if (!AU.ctx || !sc || !D.voice) return; [...(sc.subs || []), ...(sc.variants || []).flatMap(v => v.subs || [])].forEach(l => D.voice[l] && auBuf(D.voice[l])); };
+const preVoice = sc => { if (!AU.ctx || !sc || !D.voice) return; [...(sc.subs || []), ...(sc.variants || []).flatMap(v => v.subs || []), ...(sc.swap || []).map(w => w.to)].forEach(l => D.voice[l] && auBuf(D.voice[l])); };
 // 경보: 여러 휴대폰이 엇갈려 울리듯 반복하고 화면이 붉게 깜박인다. stop()까지 계속
 let ALARM = null;
 function alarm(a) {
@@ -149,6 +149,7 @@ function play(i) {
   if (sc.if && !has(sc.if)) return play(i + 1);                                           // 깃발이 있을 때만 나오는 장면
   S.i = i; S.id = sc.id; meter(!['result','ending'].includes(sc.type) && !['opening','ending'].includes(sc.group) && !sc.nohud); if (!S.replay) localStorage.setItem(SAVE, JSON.stringify(S));  // 저장은 장면 id로 (가상 전개가 끼어도 같은 자리로 돌아온다)
   (sc.variants || []).some(v => has(v.if) && (sc = { ...sc, ...v, variants: null }));   // 깃발에 따른 판본 (첫 번째 맞는 것)
+  (sc.swap || []).some(w => has(w.if) && (sc = { ...sc, subs: sc.subs.map(l => l.startsWith(w.at) ? w.to : l) }));   // 깃발에 따라 한 줄만 바꾼다 (앞 장 선택과 어긋나는 대사)
   if (S.replay && sc.group !== 'opening') return menu();
   auScene(sc); auPre([flow[i + 1], flow[i + 2]]);
   $('#skip').hidden = sc.group !== 'opening';
@@ -246,7 +247,7 @@ function hold(line, f, dur) {                            // 짧은 줄은 길이
 }
 function say(line) {
   const el = $('#sub'); el.className = ''; duck(!!line); stopVoice(); AU.voiceLine = line;
-  const m = line.match(/^([^:：()（]{1,8})[:：]\s*(.+)$/s);
+  const m = line.match(/^([^:：()（]{1,10})[:：]\s*(.+)$/s);
   if (m) el.innerHTML = `<span class="who">${esc(m[1])}</span>${esc(m[2])}`;
   else { el.textContent = line; if (!/^[(（]/.test(line)) el.className = 'narr'; }
 }
@@ -296,8 +297,8 @@ function fork(sc) {
     (o.flags || []).forEach(fl => !S.flags.includes(fl) && S.flags.push(fl));
     Object.entries(o.effects || {}).forEach(([k, v]) => S.effects[k] = (S.effects[k] || 0) + v);
     if (o.then) flow.splice(S.i + 1, 0, ...o.then.map(id => branchScene(id, sc)));
-    const lines = [o.react].filter(Boolean);
-    if (late) { bump(L.penalty?.[f.type] || 0); lines.unshift(L.lateLine || ''); }   // 시간 초과: 의심이 오르고 비서관이 대신 처리한다
+    const lines = late ? [] : [o.react].filter(Boolean);   // 시간 초과 때는 하지도 않은 말에 대한 반응 멘트를 틀지 않는다
+    if (late) { bump(L.penalty?.[f.type] || 0); lines.unshift((f.type === 'tmi' && L.lateLineTmi) || L.lateLine || ''); }   // 시간 초과: 의심이 오르고 비서관이 대신 처리한다 (습관 질문은 말투가 다른 한 줄)
     if (clk && left <= f.clock.late) { bump(f.clock.penalty); lines.unshift(f.clock.lateLine.replace('{h}', Math.round(f.clock.from - left))); }
     const sig = D.config.signals.find(s => S.score >= s.at && !S.shown.includes(s.at));
     if (sig) { S.shown.push(sig.at); lines.push(sig.text); }   // 의심이 선을 넘은 첫 순간: 주위의 반응이 반응 멘트 뒤에 보통 대사(음성)로 이어진다. 옛 화면 위 회색 글씨(#signal)는 없앴다 (2026-12-08)
@@ -338,7 +339,7 @@ function flash(o, cb) {                                   // 서울 발 속보: 
 function startFuse(c, sec) {                              // 갈림길 위 실시간 제한: 줄어드는 막대와 남은 시간. 마지막 10초는 초침이 울리고 3초부터 빨라진다
   const el = document.createElement('div'); el.className = 'fuse'; el.innerHTML = '<b></b><i></i>'; c.querySelector('.q').after(el);
   const bar = el.querySelector('b'), num = el.querySelector('i'); bar.style.transition = `width ${sec * SPEED}s linear`; requestAnimationFrame(() => requestAnimationFrame(() => bar.style.width = '0%'));
-  let left = sec; const draw = () => { num.textContent = sec >= 60 ? `${Math.floor(left / 60)}:${String(Math.ceil(left % 60)).padStart(2, '0')}` : String(Math.ceil(left)); }; draw();
+  let left = sec; const draw = () => { const s = Math.ceil(left); num.textContent = sec >= 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : String(s); }; draw();
   const id = setInterval(() => { left = Math.max(0, left - 0.5); draw(); const late = left <= 3; if (left <= 10 && (late || left % 1 === 0)) sfx('clock', late ? 0.6 : 0.35, late ? 1.25 : 1); if (late) c.classList.add('late'); }, 500 * SPEED); ticks.push(id);
   return { stop() { clearInterval(id); el.remove(); } };
 }
@@ -384,8 +385,13 @@ function roundEnd(sc) {                                   // 장 끝의 1면: �
   show('news', `<div class="mast"><b>東京日報</b><small>${esc(kdate(paper.date || pol[pol.length - 1].f.date))} · 조간 · 제1면</small></div>
   <h1>${esc(h1.replace(/\s*—\s*/g, ', '))}</h1><h2>${esc(h2)}</h2>
   <div class="body"><figure><div class="pic" style="background-image:url(${lead.diff ? lead.yours : lead.img})"></div><figcaption>${esc((lead.diff && lead.o.then && D.branches[lead.o.then[0]]?.place) || lead.f.scene.place || '')}</figcaption></figure><div class="cols">${body}</div></div>
-  <p class="foot">${diff.length ? `(가상 전개: 당신은 ${esc(diff.map(x => x.f.name).join('·'))}에서 아베와 다른 길을 골랐다. 이 1면은 그 선택을 따라 다시 쓴 것이다)` : '(당신은 이 장의 갈림길에서 모두 아베와 같은 길을 골랐다. 실제 1면에 가까운 요약이다)'}</p>
-  <button class="next">다음 ▸</button>`);
+  <div class="footrow"><p class="foot">${diff.length ? `(가상 전개: 당신은 ${esc(diff.map(x => x.f.name).join('·'))}에서 아베와 다른 길을 골랐다. 이 1면은 그 선택을 따라 다시 쓴 것이다)` : '(당신은 이 장의 갈림길에서 모두 아베와 같은 길을 골랐다. 실제 1면에 가까운 요약이다)'}</p><button class="next">다음 ▸</button></div>`);
+  const cols = $('#panel .cols'), over = () => cols.scrollWidth > cols.clientWidth + 1;   // 글이 길면 셋째 단으로 넘어가 잘린다
+  for (let f = 1.35; over() && f >= 1.15; f -= 0.05) cols.style.fontSize = f + 'cqw';
+  for (let g = 0; over() && g < 16; g++) {                 // 그래도 넘치면 가장 긴 문단의 끝 문장부터 덜어 낸다 (전문은 바로 다음 화면 「당신의 길」에 있다)
+    const p = [...cols.children].sort((x, y) => y.textContent.length - x.textContent.length)[0], s = p.textContent.match(/.*?[^\d]\.(\s+|$)/g) || [];
+    if (s.length < 2) break; p.textContent = s.slice(0, -1).join('').trim();
+  }
   $('#panel .next').onclick = () => detail(sc, 0);
 }
 function detail(sc, i) {
@@ -397,7 +403,7 @@ function detail(sc, i) {
   show('det', `<header><button class="nav" data-d="-1" ${i || (sc.back && sc.round > 1) ? '' : 'disabled'}>◂</button><div>${sc.back ? `<small>제${sc.round}장 · ${esc(r.title.years)} · ${i + 1} / ${fx.length}</small>` : ''}<h1>${esc(f.name)}${f.ja ? `<span class="ja">(${esc(f.ja)})</span>` : ''}</h1></div><button class="nav" data-d="1" ${i < fx.length - 1 || (sc.back && sc.round < D.rounds.length) ? '' : 'disabled'}>▸</button></header>
   <div class="two">
     <section class="you"><div class="pic" style="background-image:url(${x.yours})"><span>당신의 길</span></div><b>${esc(strip(x.o.line))}</b>${chain(x.diff ? [(x.o.why || '').length > 12 && x.o.why, x.o.outcome, x.o.react] : ['아베와 같은 길.', x.o.react])}</section>
-    <section class="abe"><div class="pic" style="background-image:url(${x.img})"><span>아베의 길</span></div><b>${esc(strip(x.a.line))}</b><dl>${[['그때 상황', f.actual.context], [f.type === 'tmi' ? '아베는' : '아베의 결정', f.actual.summary], ['그 뒤', f.actual.after]].filter(p => p[1]).map(p => `<dt>${p[0]}</dt><dd>${esc(p[1])}</dd>`).join('')}</dl></section>
+    <section class="abe"><div class="pic" style="background-image:url(${x.img})"><span>아베의 길</span></div><b>${esc(strip(x.a.line))}</b><dl>${[['그때 상황', f.actual.context], [f.type === 'tmi' ? '실제로는' : '아베의 결정', f.actual.summary], ['그 뒤', f.actual.after]].filter(p => p[1]).map(p => `<dt>${p[0]}</dt><dd>${esc(p[1])}</dd>`).join('')}</dl></section>
   </div>
   <div class="strip">${fx.map((y, j) => `<div class="th ${j === i ? 'cur' : ''} ${y.diff ? 'diff' : ''}" data-i="${j}" style="background-image:url(${y.img})"><span>${esc(y.f.name)}</span></div>`).join('')}</div>
   <footer><div class="meter"><b>의심 ${pct}%</b><i style="--w:${pct}%"></i></div><button class="next">${sc.back ? '결산으로 ▸' : '다음 ▸'}</button></footer>`);
@@ -483,7 +489,7 @@ function result() {
   localStorage.removeItem(SAVE); music('end'); amb(null);
   if (!D.leaning) return tree();
   const R = leaning(), { L, me, abe } = R, sus = Math.max(0, Math.min(100, S.score)), E = D.config.escape;
-  const grade = R.pct >= 90 ? '거의 같았다' : R.pct >= 65 ? '많이 유사했다' : R.pct >= 40 ? '절반 정도 유사했다' : R.pct >= 15 ? '조금 유사했다' : '거의 달랐다';
+  const grade = R.pct >= 90 ? '거의 같았다' : R.pct >= 65 ? '많이 유사했다' : R.pct >= 40 ? '절반 정도 유사했다' : R.pct >= 15 ? '조금 유사했다' : '거의 다 달랐다';
   let h = BG();
   h += TX(`당신의 선택은 아베와 ${grade}.`, 100, 62, 34, 'b');
   h += TX('의심', 1620, 52, 14, 'g', 200, 'right') + TX(`${sus} / ${E}`, 1620, 70, 30, 'b', 200, 'right') + BOX(1620, 120, 200, 4, 'track') + BOX(1620, 120, 200 * sus / 100, 4, 'red') + BOX(1620 + 200 * E / 100 - 1, 116, 2, 12, 'red');
@@ -501,10 +507,10 @@ function result() {
     const y = 262 + i * 150, mv = R.moved.filter(m => m.k === a.k), sm = mv.filter(m => m.same), df = mv.filter(m => !m.same);
     const line = !mv.length ? '이 축을 움직인 선택은 없었다.' : [sm.length && `${names(sm.map(m => m.x))}에서는 아베와 같은 쪽을 골랐다`, df.length && `${names(df.map(m => m.x))}에서는 아베와 다른 쪽이었다`].filter(Boolean).join(', ') + '.';
     h += TX(esc(a.name), 860, y, 18, 'm') + TX(esc(a.lo), 860, y + 36, 14, 'g', 110) + TX(esc(a.hi), 1700, y + 36, 14, 'g', 120, 'right') + BOX(962, y + 44, 760, 2, 'track') + BOX(1341, y + 39, 2, 12, 'track');
-    h += DOT(1342 + abe[a.k] * 380, y + 45, 16, 'red') + DOT(1342 + me[a.k] * 380, y + 45, 16, 'white') + TX(line, 860, y + 72, 15, 'l', 960);
+    h += DOT(1342 + abe[a.k] * 380, y + 45, 16, 'red') + DOT(1342 + me[a.k] * 380, y + 45, Math.abs(me[a.k] - abe[a.k]) < 0.04 ? 8 : 16, 'white') + TX(line, 860, y + 72, 15, 'l', 960);   // 겹치면 흰 점을 작게 해 빨간 테가 보이게
   });
   const near = far[far.length - 1], gap = Math.abs(me[near.k] - abe[near.k]);
-  h += TX(`${esc(far[0].short)} 문제에서 아베와 가장 멀었고, ${esc(near.short)}에서는 아베와 ${gap < 0.2 ? '거의 같았다' : '가장 가까웠다'}.`.replace('외교 문제', '다른 나라 문제').replace('결정 문제', '결정에서'), 860, 866, 24, 'b', 960);
+  h += TX(Math.abs(me[far[0].k] - abe[far[0].k]) < 0.2 ? '네 가지 문제 모두에서 아베와 거의 같은 쪽을 골랐다.' : `${esc(far[0].short)} 문제에서 아베와 가장 멀었고, ${esc(near.short)}에서는 아베와 ${gap < 0.2 && R.moved.some(m => m.k === near.k) && R.moved.every(m => m.k !== near.k || m.same) ? '거의 같았다' : '가장 가까웠다'}.`.replace('외교 문제', '다른 나라 문제').replace('결정 문제에서', '결정에서'), 860, 866, 24, 'b', 960);
   h += TX(`이 선택들과 가장 가까운 일본 정당은 ${esc(R.parties[0].name)}이다.`, 860, 908, 22, 'b red', 960);
   h += BOX(100, 972, 1720, 1, 'hair') + `<div class="a links" style="left:${PX(1000)};top:${PX(986)};width:${PX(820)}"><button class="lnk" data-go="crit">판단 기준 보기 ▸</button><button class="lnk" data-go="tree">길 그림 보기 ▸</button><button class="lnk" data-go="quiz">확인 문제 풀기 ▸</button></div>`;
   show('fin', h);
