@@ -55,6 +55,10 @@ body{display:grid;place-items:center;user-select:none;word-break:keep-all;overfl
 #panel .voices{text-shadow:none;max-width:none;font-size:1em}
 button{font:inherit;font-size:1.8cqw;color:#fff;background:#000c;border:1px solid #fff7;padding:.6em 1.6em;min-width:40%;cursor:pointer;text-align:left}
 button:hover,button:focus-visible{background:#fff;color:#000;outline:none}
+#cite{position:absolute;left:1.5%;bottom:2.4%;z-index:3;font-size:.72cqw;color:#fff6;pointer-events:none;letter-spacing:.01em}#cite:empty{display:none}
+.cite{font-size:.72cqw!important;color:#fff5!important;margin:.5em 0 0!important;font-weight:400!important;line-height:1.3}
+#panel.news .cite{display:block;color:#0007!important}
+small.cite{margin:0 0 0 .4em!important}
 #skip{position:absolute;right:2%;bottom:2%;z-index:6;min-width:0;font-size:1.3cqw;background:#0008;border-color:#fff4}
 #panel{position:absolute;inset:0;z-index:5;display:none;background:#0a0a0a;color:#ddd;padding:0 7% 5%;box-sizing:border-box;overflow:auto;font-size:1.5cqw;line-height:1.6}
 #panel.on{display:block}

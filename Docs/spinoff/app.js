@@ -8,7 +8,7 @@ const fresh = () => ({ i: 0, score: D.config.start, log: [], flags: [], picks: {
 const SPEED = location.search.includes('fast') ? 0.03 : 1;   // ?fast : 시험 재생(자막 시간 단축)
 const at = (sec, f) => timers.push(setTimeout(f, sec * 1000 * SPEED));
 let ticks = [];
-const clear = () => { timers.forEach(clearTimeout); timers = []; ticks.forEach(clearInterval); ticks = []; waiting = null; AU.gen = (AU.gen || 0) + 1; };   // gen: 장면·줄이 바뀐 뒤 늦게 도착한 효과음은 버린다
+const clear = () => { $('#cite').textContent = ''; timers.forEach(clearTimeout); timers = []; ticks.forEach(clearInterval); ticks = []; waiting = null; AU.gen = (AU.gen || 0) + 1; };   // gen: 장면·줄이 바뀐 뒤 늦게 도착한 효과음은 버린다
 const has = f => f[0] === '!' ? !S.flags.includes(f.slice(1)) : S.flags.includes(f);
 const meter = (show = true) => {                              // 항상 보이는 의심 게이지 (0~100, 탈출선 눈금)
   const m = $('#meter'); if (!m) return; const v = Math.max(0, Math.min(100, S ? S.score : 0));
@@ -17,7 +17,12 @@ const meter = (show = true) => {                              // 항상 보이�
 };
 const kdate = d => d ? d.replace(/(\d+)-(\d+)-(\d+)/, (_, y, m, dd) => `${y}년 ${+m}월 ${+dd}일`).replace(/(\d+)-(\d+)$/, (_, y, m) => `${y}년 ${+m}월`) : '';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const src = ids => (ids || []).map(id => D.sources[id] ? `<a href="${esc(D.sources[id].u)}" target="_blank" rel="noopener">${esc(D.sources[id].t)}</a>` : `<span class="src">[출처 미확인: ${esc(id)}]</span>`).join(' · ');
+// 출처 한 줄: 자료 id(또는 그냥 글)를 「발행처」 이름만 짧게. 화면을 가리지 않게 아주 작게 쓴다 (2026-12-09). 전체 목록은 메뉴의 「출처」
+const ORG = { '国立国会図書館 国会会議録': '国会会議録', '東京オリンピック・パラリンピック競技大会組織委員会': '東京2020組織委員会', '政策研究大学院大学・東京大学東洋文化研究所': '「世界と日本」DB' };
+const org = o => { o = String(o || '').replace(/\s*[（(][^）)]*[）)]/g, '').trim(); return ORG[o] || (/^[\x00-\x7f]/.test(o) ? o : o.split(/\s/)[0]); };
+const cite = ids => [...new Set([].concat(ids || []).flatMap(id => D.sources[id] ? (D.sources[id].s ? [D.sources[id].s] : org(D.sources[id].o).split('・')) : [id]))].filter(Boolean).join(' · ');   // 「内閣府・財務省・日本銀行」 같은 공동 발표는 나눠서 겹침을 없앤다
+const citeS = ids => { const t = cite(ids); return t ? ` <small class="cite">${esc(t)}</small>` : ''; };   // 글 끝에 붙는 작은 출처
+const citeP = (ids, cls = 'cite') => { const t = cite(ids); return t ? `<p class="${cls}">출처 ${esc(t)}</p>` : ''; };
 
 const VQ = (() => { const v = document.currentScript && new URL(document.currentScript.src).searchParams.get('v'); return v ? `?v=${v}` : ''; })();   // 배포 꼬리표(app.js?v=…)를 데이터 파일에도 붙여, 배포 뒤에도 옛 장면 순서가 캐시로 남지 않게
 async function load() {
@@ -151,6 +156,7 @@ function play(i) {
   (sc.variants || []).some(v => has(v.if) && (sc = { ...sc, ...v, variants: null }));   // 깃발에 따른 판본 (첫 번째 맞는 것)
   (sc.swap || []).some(w => has(w.if) && (sc = { ...sc, subs: sc.subs.map(l => l.startsWith(w.at) ? w.to : l) }));   // 깃발에 따라 한 줄만 바꾼다 (앞 장 선택과 어긋나는 대사)
   if (S.replay && sc.group !== 'opening') return menu();
+  if (sc.cite) $('#cite').textContent = '출처 ' + cite(sc.cite);   // 화면 속 숫자·사진의 출처 (왼쪽 아래 검은 띠 안)
   auScene(sc); auPre([flow[i + 1], flow[i + 2]]);
   $('#skip').hidden = sc.group !== 'opening';
   $('#vignette').className = S.score >= D.config.signals[2].at ? 'on' : '';
@@ -305,7 +311,7 @@ function fork(sc) {
   const f = sc.fork; const c = $('#choice'); waiting = null;   // 갈림길이 뜬 뒤 바탕을 눌러도 앞 자막 단계가 다시 돌지 않게
   // 상황 자료: 갈림길 위에 뜨는 작은 상자 (제도·경위·구도). 아베의 실제 결정은 적지 않는다
   const brief = f.brief?.length ? `<div class="brief" hidden><h3>${esc(f.name)}${f.ja ? ` <span class="ja">(${esc(f.ja)})</span>` : ''}</h3>
-    ${f.brief.map(b => `<h4>${esc(b.h)}</h4><p>${esc(b.p)}</p>`).join('')}<p class="src">${esc(kdate(f.date))} 시점의 자료. 근거 자료는 이 장이 끝난 뒤에 볼 수 있다.</p><button class="close" type="button">닫기</button></div>` : '';
+    ${f.brief.map(b => `<h4>${esc(b.h)}</h4><p>${esc(b.p)}${citeS(b.src)}</p>`).join('')}<p class="src">${esc(kdate(f.date))} 시점의 자료. 근거 자료는 이 장이 끝난 뒤에 볼 수 있다.</p><button class="close" type="button">닫기</button></div>` : '';
   c.innerHTML = brief + `${f.voices?.length ? `<div class="voices">${voicesHtml(f)}</div>` : ''}<div class="q">${esc(f.question || '')}${brief ? '<button class="info" type="button">상황 자료 보기</button>' : ''}</div><div class="opts">` + mix(f.options).map(o => `<button data-o="${o.id}">${esc(o.line)}</button>`).join('') + '</div>';
   c.className = 'on';   // 첫 선택지에 초점을 주지 않는다: 첫 줄이 늘 아베의 선택(A)이라 키보드로 넘긴 뒤엔 그것만 흰 상자로 칠해져 답이 보였다 (2026-12-09)
   const clk = f.clock ? startClock(c, f.clock) : null;   // 남은 시간 시계 (예: ISIL 72시간)
@@ -358,7 +364,7 @@ function startClock(c, k) {                               // 갈림길 위 남�
 }
 function flash(o, cb) {                                   // 서울 발 속보: 한국에 닿는 선택 뒤, TV 속보 띠가 왼쪽에서 들어오고 속마음 한 줄(음성)을 말한 뒤 걷힌다. 클릭하면 바로
   const k = o.kr, el = document.createElement('div'); el.id = 'flash';
-  el.innerHTML = `<small>한국 · 이튿날 아침<i>${o.grade === 'A' ? '실제 보도를 바탕으로' : '가상 전개'}</i></small><div class="h"><b>속보</b><span>${esc(k.head)}</span></div><div class="s"><span>${esc(k.sub)}</span></div>`;
+  el.innerHTML = `<small>한국 · 이튿날 아침<i>${o.grade === 'A' ? '실제 보도를 바탕으로' : '가상 전개'}${k.src ? ` · ${esc(cite(k.src))}` : ''}</i></small><div class="h"><b>속보</b><span>${esc(k.head)}</span></div><div class="s"><span>${esc(k.sub)}</span></div>`;
   $('#stage').appendChild(el); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on'))); sfx('news', 0.6);
   let out = false; const done = () => { if (out) return; out = true; el.classList.remove('on'); setTimeout(() => el.remove(), 700); say(''); cb(); };
   waiting = done;
@@ -413,7 +419,7 @@ function roundEnd(sc) {                                   // 장 끝의 1면: �
   show('news', `<div class="mast"><b>東京日報</b><small>${esc(kdate(paper.date || pol[pol.length - 1].f.date))} · 조간 · 제1면</small></div>
   <h1>${esc(h1.replace(/\s*—\s*/g, ', '))}</h1><h2>${esc(h2)}</h2>
   <div class="body"><figure><div class="pic" style="background-image:url(${lead.diff ? lead.yours : lead.img})"></div><figcaption>${esc((lead.diff && lead.o.then && D.branches[lead.o.then[0]]?.place) || lead.f.scene.place || '')}</figcaption></figure><div class="cols">${body}</div></div>
-  <div class="footrow"><p class="foot">${diff.length ? `(가상 전개: 당신은 ${esc(diff.map(x => x.f.name).join('·'))}에서 아베와 다른 길을 골랐다. 이 1면은 그 선택을 따라 다시 쓴 것이다)` : '(당신은 이 장의 갈림길에서 모두 아베와 같은 길을 골랐다. 실제 1면에 가까운 요약이다)'}</p><button class="next">다음 ▸</button></div>`);
+  <div class="footrow"><p class="foot">${diff.length ? `(가상 전개: 당신은 ${esc(diff.map(x => x.f.name).join('·'))}에서 아베와 다른 길을 골랐다. 이 1면은 그 선택을 따라 다시 쓴 것이다)` : '(당신은 이 장의 갈림길에서 모두 아베와 같은 길을 골랐다. 실제 1면에 가까운 요약이다)'}${citeP(pol.filter(x => !x.diff).flatMap(x => x.f.actual.sources || []), 'cite').replace('<p', '<span').replace('</p>', '</span>')}</p><button class="next">다음 ▸</button></div>`);
   const cols = $('#panel .cols'), over = () => cols.scrollWidth > cols.clientWidth + 1;   // 글이 길면 셋째 단으로 넘어가 잘린다
   for (let f = 1.35; over() && f >= 1.15; f -= 0.05) cols.style.fontSize = f + 'cqw';
   for (let g = 0; over() && g < 16; g++) {                 // 그래도 넘치면 가장 긴 문단의 끝 문장부터 덜어 낸다 (전문은 바로 다음 화면 「당신의 길」에 있다)
@@ -431,7 +437,7 @@ function detail(sc, i) {
   show('det', `<header><button class="nav" data-d="-1" ${i || (sc.back && sc.round > 1) ? '' : 'disabled'}>◂</button><div>${sc.back ? `<small>제${sc.round}장 · ${esc(r.title.years)} · ${i + 1} / ${fx.length}</small>` : ''}<h1>${esc(f.name)}${f.ja ? `<span class="ja">(${esc(f.ja)})</span>` : ''}</h1></div><button class="nav" data-d="1" ${i < fx.length - 1 || (sc.back && sc.round < D.rounds.length) ? '' : 'disabled'}>▸</button></header>
   <div class="two">
     <section class="you"><div class="pic" style="background-image:url(${x.yours})"><span>당신의 길</span></div><b>${esc(strip(x.o.line))}</b>${chain(x.diff ? [(x.o.why || '').length > 12 && x.o.why, x.o.outcome, x.o.react] : ['아베와 같은 길.', x.o.react])}</section>
-    <section class="abe"><div class="pic" style="background-image:url(${x.img})"><span>아베의 길</span></div><b>${esc(strip(x.a.line))}</b><dl>${[['그때 상황', f.actual.context], [f.type === 'tmi' ? '실제로는' : '아베의 결정', f.actual.summary], ['그 뒤', f.actual.after]].filter(p => p[1]).map(p => `<dt>${p[0]}</dt><dd>${esc(p[1])}</dd>`).join('')}</dl></section>
+    <section class="abe"><div class="pic" style="background-image:url(${x.img})"><span>아베의 길</span></div><b>${esc(strip(x.a.line))}</b><dl>${[['그때 상황', f.actual.context], [f.type === 'tmi' ? '실제로는' : '아베의 결정', f.actual.summary], ['그 뒤', f.actual.after]].filter(p => p[1]).map(p => `<dt>${p[0]}</dt><dd>${esc(p[1])}</dd>`).join('')}</dl>${citeP(f.actual.sources)}</section>
   </div>
   <div class="strip">${fx.map((y, j) => `<div class="th ${j === i ? 'cur' : ''} ${y.diff ? 'diff' : ''}" data-i="${j}" style="background-image:url(${y.img})"><span>${esc(y.f.name)}</span></div>`).join('')}</div>
   <footer><div class="meter"><b>의심 ${pct}%</b><i style="--w:${pct}%"></i></div><button class="next">${sc.back ? '결산으로 ▸' : '다음 ▸'}</button></footer>`);
@@ -540,6 +546,7 @@ function result() {
   const near = far[far.length - 1], gap = Math.abs(me[near.k] - abe[near.k]);
   h += TX(Math.abs(me[far[0].k] - abe[far[0].k]) < 0.2 ? '네 가지 문제 모두에서 아베와 거의 같은 쪽을 골랐다.' : `${esc(far[0].short)} 문제에서 아베와 가장 멀었고, ${esc(near.short)}에서는 아베와 ${gap < 0.2 && R.moved.some(m => m.k === near.k) && R.moved.every(m => m.k !== near.k || m.same) ? '거의 같았다' : '가장 가까웠다'}.`.replace('외교 문제', '다른 나라 문제').replace('결정 문제에서', '결정에서'), 860, 866, 24, 'b', 960);
   h += TX(`이 선택들과 가장 가까운 일본 정당은 ${esc(R.parties[0].name)}이다.`, 860, 908, 22, 'b red', 960);
+  h += TX('정당 자리 출처 東大谷口研・朝日新聞 共同調査 (2021)', 100, 994, 12, 'g');
   h += BOX(100, 972, 1720, 1, 'hair') + `<div class="a links" style="left:${PX(1000)};top:${PX(986)};width:${PX(820)}"><button class="lnk" data-go="crit">판단 기준 보기 ▸</button><button class="lnk" data-go="tree">길 그림 보기 ▸</button><button class="lnk" data-go="quiz">확인 문제 풀기 ▸</button></div>`;
   show('fin', h);
   $('#panel').onclick = e => { const l = e.target.closest('.lnk'); if (l) ({ crit: criteria, tree, quiz })[l.dataset.go](); };
@@ -609,11 +616,11 @@ function chron(at = null, back = tree) {                   // 연표: 옆으로 
   const chOf = d => [...CH].reverse().find(c => +d.slice(0, 4) >= c.y) || CH[0];
   const cols = TL.map((t, i) => {
     const f = t.fork && D.forks[t.fork], yr = t.d.slice(0, 4), head = `${yr !== TL[i - 1]?.d.slice(0, 4) ? `<b class="yr">${yr}</b>` : ''}<i class="dt"></i><small>${sdate(t.d)}</small>`;
-    if (!f) return `<div class="ev" data-i="${i}">${head}<p>${esc(t.t)}</p></div>`;
+    if (!f) return `<div class="ev" data-i="${i}">${head}<p>${esc(t.t)}${citeS(t.src)}</p></div>`;
     const a = f.options.find(x => x.grade === 'A') || f.options[0], o = f.options.find(x => x.id === S.picks[f.id]), diff = o && o.grade !== 'A';
     return `<div class="ev fk ${diff ? 'diff' : ''}" data-i="${i}">${head}<div class="pic" style="background-image:url(media/${esc(f.scene.img)})"></div>
       <h3>${esc(f.name)} ${f.ja ? `<span class="ja">${esc(f.ja)}</span>` : ''}</h3>
-      <div class="abe"><b>${esc(a.line)}</b><p>${esc(f.actual.after || f.actual.summary)}</p></div>
+      <div class="abe"><b>${esc(a.line)}</b><p>${esc(f.actual.after || f.actual.summary)}${citeS(t.src || f.actual.sources)}</p></div>
       ${!o ? '' : diff ? `<div class="you"><b>${esc(o.line)}</b><p>${esc(o.head || first(o.outcome))}</p><small>가상 전개</small></div>` : '<div class="you same"><p>당신도 같은 길을 골랐다.</p></div>'}</div>`;
   }).join('');
   const t0 = Date.parse(TL[0].d), t1 = Date.parse(TL[TL.length - 1].d), X = d => 100 + (Date.parse(d) - t0) / (t1 - t0) * 1720;   // 아래 띠: 2012–2022 전체를 시간 비례로
@@ -667,7 +674,7 @@ function lexicon(k = null, back = tree) {                  // 용어: 왼쪽 묶
   show('crit lex', lexTop(1, `<div class="a list" style="left:${PX(100)};top:${PX(160)};width:${PX(640)}">${col(groups.slice(0, cut))}${col(groups.slice(cut))}</div>` + BOX(790, 160, 1, 840, 'hair')
     + `<div class="a ent" style="left:${PX(850)};top:${PX(150)};width:${PX(970)};height:${PX(850)}"><h2>${esc(nm.ko)}</h2>${nm.ja ? `<p class="ja">${esc(nm.ja)}</p>` : ''}
       ${sc ? `<div class="pic" style="background-image:url(media/${esc(sc.img)})"></div><small>${sc.round}장 · ${esc(sc.place || '')}${sc.date ? `, ${kdate(sc.date)}` : ''} · 재구성한 장면</small>` : ''}
-      <p class="v">${esc(g.v)}</p>
+      <p class="v">${esc(g.v)}${citeS(g.src)}</p>
       ${rows.length ? `<h3>연표에서</h3>${rows.map(t => `<button class="row ${t.fork ? 'fk' : ''}" data-d="${t.d}"><i></i><span>${sdate(t.d)}</span><b>${esc(sent(t.t))}</b><u>▸</u></button>`).join('')}` : ''}</div>`));
   const p = $('#panel');
   p.onclick = e => {
@@ -677,9 +684,9 @@ function lexicon(k = null, back = tree) {                  // 용어: 왼쪽 묶
   };
 }
 function sourcesPanel() {
-  const used = new Set(); Object.values(D.forks).forEach(f => { (f.actual.sources || []).forEach(s => used.add(s)); f.options.forEach(o => (o.basis || []).forEach(s => used.add(s))); });
+  const used = new Set(); JSON.stringify({ ...D, sources: null }, (k, v) => (typeof v === 'string' && D.sources[v] && used.add(v), v));   // 갈림길 근거·상황 자료·속보·연표·용어·장면 구석 출처가 가리킨 자료 전부
   const rows = [...used].map(id => D.sources[id]).filter(Boolean).sort((a, b) => (a.d || '').localeCompare(b.d || ''));
-  panel(`<h1>자료와 출처</h1><p><small>${esc(D.title.note || '')} 갈림길·취향·가상 전개의 근거로 쓴 자료 ${rows.length}건. 기존 「도쿄 특파원」 출처 자료실의 자료는 같은 번호를 씁니다.</small></p>
+  panel(`<h1>자료와 출처</h1><p><small>${esc(D.title.note || '')} 게임 안에서 근거·출처로 쓴 자료 ${rows.length}건. 기존 「도쿄 특파원」 출처 자료실의 자료는 같은 번호를 씁니다.</small></p>
   <table>${rows.map(r => `<tr><td>${esc(r.d || '')}</td><td><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a><br><small>${esc(r.o || '')}</small></td></tr>`).join('')}</table>
   <h2>사진</h2><table>${(D.photoCredits || []).map(r => `<tr><td><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a><br><small>${esc(r.o || '')}</small></td></tr>`).join('')}</table>
   <h2>소리</h2><table>${(AUD().credits || []).map(r => `<tr><td>${r.u ? `<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a>` : esc(r.t)}<br><small>${esc(r.o || '')}</small></td></tr>`).join('')}</table>`, menu, '돌아가기');
