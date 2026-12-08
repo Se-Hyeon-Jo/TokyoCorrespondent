@@ -263,7 +263,8 @@ function textScene(sc) {
   media({ ...sc, img: sc.img, cam: 'drift' }); say('');   // 앞 장면 자막을 걷는다
   const d = document.createElement('div'); d.className = 'text-scene fade';
   d.innerHTML = `<p>${esc(sc.lines.join('\n'))}</p><button>${esc(sc.button || '다음')}</button>`;   // 단추를 글 아래에 같이 둔다 (글이 길어도 안 가림)
-  d.querySelector('button').onclick = e => { e.stopPropagation(); next(); }; $('#stage').appendChild(d); d.querySelector('button').focus();   // stopPropagation: 클릭이 #stage까지 올라가 advance()로 다음 장면(1장 제목)까지 0.01초 만에 넘기던 것 (2026-12-09)
+  d.querySelector('button').onclick = e => { e.stopPropagation(); if (d.dataset.done) return; d.dataset.done = 1; next(); };   // done: 글 상자는 0.8초 동안 흐려지며 남아 있어, 두 번 누르면(또는 엔터 두 번) 다음 장면까지 건너뛰었다 (2026-12-09)
+  $('#stage').appendChild(d); d.querySelector('button').focus();   // stopPropagation: 클릭이 #stage까지 올라가 advance()로 다음 장면(1장 제목)까지 0.01초 만에 넘기던 것 (2026-12-09)
   $('#date').textContent = ''; $('#tag').textContent = ''; $('#choice').className = '';
 }
 function record(sc) {                                      // 기록 창: 그림 위에 「기록」 카드 하나(자막 없음). 숫자가 하루 넘어가고 플래시·박수, 누르면 다음 장면 (예: 2020.8.24 연속 재임 역대 최장)
@@ -298,13 +299,14 @@ function roundTitle(sc) {
 
 // ── 갈림길 ──
 const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };   // 선택지 순서 섞기: 데이터는 늘 A(아베의 답)가 맨 위라 그대로 두면 답이 보인다 (12/7 수정 목록의 보류 항목, 2026-12-09)
-const voicesHtml = f => (f.voices || []).map(v => `<p><b class="${v.side === '찬' ? 'pro' : 'con'}">${esc(v.side)}</b><span>${esc(v.who)}</span> ${esc(v.line)}</p>`).join('');
+document.documentElement.dataset.voices = new URLSearchParams(location.search).get('voices') || '';   // 시안: ?voices=1·2·3 으로 찬반 의견 바탕을 바꿔 본다 (style.css 맨 아래). 하나로 정해지면 기본으로 옮기고 이 줄과 나머지 시안은 지운다
+const voicesHtml = f => (f.voices || []).map(v => `<p class="${v.side === '찬' ? 'pro' : 'con'}"><b class="${v.side === '찬' ? 'pro' : 'con'}">${esc(v.side)}</b><span>${esc(v.who)}</span> ${esc(v.line)}</p>`).join('');
 function fork(sc) {
   const f = sc.fork; const c = $('#choice'); waiting = null;   // 갈림길이 뜬 뒤 바탕을 눌러도 앞 자막 단계가 다시 돌지 않게
   // 상황 자료: 갈림길 위에 뜨는 작은 상자 (제도·경위·구도). 아베의 실제 결정은 적지 않는다
   const brief = f.brief?.length ? `<div class="brief" hidden><h3>${esc(f.name)}${f.ja ? ` <span class="ja">(${esc(f.ja)})</span>` : ''}</h3>
     ${f.brief.map(b => `<h4>${esc(b.h)}</h4><p>${esc(b.p)}</p>`).join('')}<p class="src">${esc(kdate(f.date))} 시점의 자료. 근거 자료는 이 장이 끝난 뒤에 볼 수 있다.</p><button class="close" type="button">닫기</button></div>` : '';
-  c.innerHTML = brief + `${f.voices?.length ? `<div class="voices">${voicesHtml(f)}</div>` : ''}<div class="q">${esc(f.question || '')}${brief ? '<button class="info" type="button">상황 자료 보기</button>' : ''}</div>` + mix(f.options).map(o => `<button data-o="${o.id}">${esc(o.line)}</button>`).join('');
+  c.innerHTML = brief + `${f.voices?.length ? `<div class="voices">${voicesHtml(f)}</div>` : ''}<div class="q">${esc(f.question || '')}${brief ? '<button class="info" type="button">상황 자료 보기</button>' : ''}</div><div class="opts">` + mix(f.options).map(o => `<button data-o="${o.id}">${esc(o.line)}</button>`).join('') + '</div>';
   c.className = 'on';   // 첫 선택지에 초점을 주지 않는다: 첫 줄이 늘 아베의 선택(A)이라 키보드로 넘긴 뒤엔 그것만 흰 상자로 칠해져 답이 보였다 (2026-12-09)
   const clk = f.clock ? startClock(c, f.clock) : null;   // 남은 시간 시계 (예: ISIL 72시간)
   const wasMusic = AU.musicId; if (AU.ctx && AUD().music.tense) { sfx('ui-open', 0.5); music('tense'); }
@@ -371,7 +373,7 @@ function startFuse(c, sec) {                              // 갈림길 위 실�
 }
 function quick(sc) {                                     // 몇 초 안에 고르는 짧은 결정 (스토리 트리·결산에는 들어가지 않고 의심만 움직인다)
   const q = sc.quick, c = $('#choice'); let done = false; waiting = null;
-  c.innerHTML = `<div class="q">${esc(q.question)}</div><div class="fuse"><b></b></div>` + mix(q.options.map((o, i) => [o, i])).map(([o, i]) => `<button data-o="${i}">${esc(o.line)}</button>`).join('');
+  c.innerHTML = `<div class="q">${esc(q.question)}</div><div class="fuse"><b></b></div><div class="opts">` + mix(q.options.map((o, i) => [o, i])).map(([o, i]) => `<button data-o="${i}">${esc(o.line)}</button>`).join('') + '</div>';
   c.className = 'on quick';
   const bar = c.querySelector('.fuse b'); bar.style.transition = `width ${q.sec * SPEED}s linear`; requestAnimationFrame(() => requestAnimationFrame(() => bar.style.width = '0%'));
   let el = 0; const beep = setInterval(() => { el += 0.5; const late = el >= q.sec - 3; if (late || el % 1 === 0) sfx('clock', late ? 0.6 : 0.35, late ? 1.25 : 1); if (late) c.classList.add('late'); }, 500 * SPEED); ticks.push(beep);
@@ -687,8 +689,17 @@ function sourcesPanel() {
 $('#sub').onclick = advance; $('#stage').onclick = advance;
 $('#skip').onclick = () => { const j = flow.findIndex(s => s.group !== 'opening'); S.replay ? menu() : play(j); };
 addEventListener('keydown', e => {
-  if (e.key === 'Escape') { const bx = document.querySelector('#choice .brief:not([hidden])'); return bx ? bx.querySelector('.close').click() : menu(); }
-  if ([' ', 'Enter', 'ArrowRight'].includes(e.key) && !e.target.closest('button')) { e.preventDefault(); advance(); }
+  if (e.key === 'Escape') { const bx = document.querySelector('#choice .brief:not([hidden])'); return bx ? bx.querySelector('.close').click() : askQuit(); }
+  if ([' ', 'Enter', 'ArrowRight'].includes(e.key) && !e.target.closest('button') && !$('#quit')) { e.preventDefault(); advance(); }   // 그만할지 묻는 창이 떠 있으면 뒤의 자막을 넘기지 않는다
 });
+function askQuit() {                                       // Esc: 바로 제목으로 나가지 않고 화면 안에서 한 번 묻는다 (confirm()은 막힌 브라우저가 있다). 묻는 동안에도 뒤의 장면은 멈추지 않는다
+  const old = $('#quit'); if (old) return old.remove();    // 창이 떠 있을 때 한 번 더 누르면 닫힌다
+  if (!D) return;
+  if (!S || S.replay || $('#menu').className) return menu();   // 제목·출처 화면·오프닝 다시 보기에서는 잃을 것이 없어 묻지 않는다
+  const q = document.createElement('div'); q.id = 'quit';
+  q.innerHTML = `<div><b>정말 그만하시겠습니까?</b>${localStorage.getItem(SAVE) ? '<p>여기까지는 저장되어 있습니다.<br>제목 화면의 「이어하기」를 누르면 이 장면부터 다시 할 수 있습니다.</p>' : ''}<div class="row"><button type="button" data-quit="1">그만하기</button><button type="button">계속하기</button></div></div>`;
+  q.onclick = e => { if (e.target !== q && e.target.tagName !== 'BUTTON') return; q.remove(); if (e.target.dataset.quit) menu(); };   // 창 밖을 눌러도 닫힌다
+  $('#screen').appendChild(q); q.querySelector('button:last-child').focus({ preventScroll: true });
+}
 window.dbg = { play: i => play(i), jump: id => play(flow.findIndex(s => s.id === id)), S: () => S };
 load();
