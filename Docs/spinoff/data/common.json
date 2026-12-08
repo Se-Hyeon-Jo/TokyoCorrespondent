@@ -2,6 +2,15 @@
  "config": {
   "start": 10,
   "escape": 50,
+  "limit": {
+   "policy": 180,
+   "tmi": 12,
+   "penalty": {
+    "policy": 2,
+    "tmi": 1
+   },
+   "lateLine": "비서관: ……결정이 없으시군요. 시간이 없습니다, 제가 처리하겠습니다."
+  },
   "minFigure": 6,
   "weights": {
    "policy": {

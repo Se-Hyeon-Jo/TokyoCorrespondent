@@ -281,8 +281,11 @@ function fork(sc) {
   const bx = c.querySelector('.brief');
   if (bx) { c.querySelector('.info').onclick = () => { clk?.cost(); bx.hidden = false; bx.querySelector('.close').focus({ preventScroll: true }); bx.scrollTop = 0; }; bx.querySelector('.close').onclick = () => { bx.hidden = true; c.querySelector('button[data-o]').focus(); }; }
   enqueue([...f.options.map(o => o.then && D.branches[o.then[0]]), flow[S.i + 1]]);   // 고르는 동안 각 선택지의 첫 장면을 받아 둔다
-  c.onclick = e => {
-    const o = f.options.find(x => x.id === e.target.dataset.o); if (!o) return;
+  const L = D.config.limit || {}, lim = f.clock ? 0 : (f.sec ?? L[f.type] ?? 0);   // 실시간 제한(초): 긴 정책 갈림길은 길게, 짧은 습관 질문은 짧게. 72시간 시계가 있는 갈림길은 그 시계만
+  const fuse = lim ? startFuse(c, lim) : null;
+  let done = false;
+  const choose = (o, late) => {
+    if (done) return; done = true; fuse?.stop();
     const left = clk ? clk.stop() : null;
     c.className = ''; c.onclick = null; sfx('ui-select', 0.6); if (AU.ctx) auLoop('music', wasMusic, 'music', 1, 2.5);
     const w = D.config.weights[f.type][o.grade] ?? 0;
@@ -292,12 +295,15 @@ function fork(sc) {
     Object.entries(o.effects || {}).forEach(([k, v]) => S.effects[k] = (S.effects[k] || 0) + v);
     if (o.then) flow.splice(S.i + 1, 0, ...o.then.map(id => branchScene(id, sc)));
     const lines = [o.react].filter(Boolean);
+    if (late) { bump(L.penalty?.[f.type] || 0); lines.unshift(L.lateLine || ''); }   // 시간 초과: 의심이 오르고 비서관이 대신 처리한다
     if (clk && left <= f.clock.late) { bump(f.clock.penalty); lines.unshift(f.clock.lateLine.replace('{h}', Math.round(f.clock.from - left))); }
     const sig = D.config.signals.find(s => S.score >= s.at && !S.shown.includes(s.at));
     if (sig) { S.shown.push(sig.at); at(lines.length ? 3 : 1, () => { $('#signal').textContent = sig.text; $('#signal').className = 'on'; }); }
     let n = 0; const step = () => { if (n >= lines.length) { say(''); return at(sig ? 4 : 1, next); } const l = lines[n++]; say(l); waiting = step; const k = l.split('\n')[0]; AU.voiceLine = k; voice(k, d => hold(l, step, d ? Math.max(d.duration + 1, 4.5) : 4.5)); };   // 반응 멘트에도 음성 (첫 줄)
     step();
   };
+  if (lim) at(lim, () => choose([...f.options].sort((x, y) => String(y.grade).localeCompare(String(x.grade)))[0], true));   // 시간이 다 되면 아베와 가장 먼 쪽(D)으로 처리된다 — 망설임은 아베답지 않다
+  c.onclick = e => { const o = f.options.find(x => x.id === e.target.dataset.o); if (o) choose(o); };
 }
 
 
@@ -315,6 +321,13 @@ function startClock(c, k) {                               // 갈림길 위 남�
     cost() { if (!k.cost) return; left = Math.max(0, left - k.cost * 60); draw(); const t = document.createElement('i'); t.textContent = `−${k.cost}시간`; el.appendChild(t); setTimeout(() => t.remove(), 1600); sfx('clock', 0.5); },
     stop() { clearInterval(id); el.remove(); return left / 60; },
   };
+}
+function startFuse(c, sec) {                              // 갈림길 위 실시간 제한: 줄어드는 막대와 남은 시간. 마지막 10초는 초침이 울리고 3초부터 빨라진다
+  const el = document.createElement('div'); el.className = 'fuse'; el.innerHTML = '<b></b><i></i>'; c.querySelector('.q').after(el);
+  const bar = el.querySelector('b'), num = el.querySelector('i'); bar.style.transition = `width ${sec * SPEED}s linear`; requestAnimationFrame(() => requestAnimationFrame(() => bar.style.width = '0%'));
+  let left = sec; const draw = () => { num.textContent = sec >= 60 ? `${Math.floor(left / 60)}:${String(Math.ceil(left % 60)).padStart(2, '0')}` : String(Math.ceil(left)); }; draw();
+  const id = setInterval(() => { left = Math.max(0, left - 0.5); draw(); const late = left <= 3; if (left <= 10 && (late || left % 1 === 0)) sfx('clock', late ? 0.6 : 0.35, late ? 1.25 : 1); if (late) c.classList.add('late'); }, 500 * SPEED); ticks.push(id);
+  return { stop() { clearInterval(id); el.remove(); } };
 }
 function quick(sc) {                                     // 몇 초 안에 고르는 짧은 결정 (스토리 트리·결산에는 들어가지 않고 의심만 움직인다)
   const q = sc.quick, c = $('#choice'); let done = false;
