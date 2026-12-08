@@ -273,6 +273,62 @@ button:hover,button:focus-visible{background:#fff;color:#000;outline:none}
 #panel.crit .one{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
 #panel.crit .lnk.a{min-width:0;background:none;border:none;padding:0;color:#fff;line-height:1.35}
 
+/* 연표 (피그마 46:2) · 용어 (48:2): #panel.crit 의 자리 규칙(.a .bx .g …)을 같이 쓴다. 1px = 1/19.2 cqw */
+#panel.crit .tab{font-weight:700;line-height:1.4}
+#panel.crit .tab.off{color:#5a5a5a}#panel.crit .tab:hover{color:#fff}#panel.crit .tab.off:hover{color:#9a9a9a}
+#panel.chron .rail{position:absolute;left:0;right:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5.7cqw,#000 92.2cqw,transparent);mask-image:linear-gradient(90deg,transparent,#000 5.7cqw,#000 92.2cqw,transparent)}
+#panel.chron .rail::-webkit-scrollbar{display:none}
+#panel.chron .trk{position:relative;display:flex;align-items:flex-start;gap:2.083cqw;padding:0 7.3cqw 0 6.25cqw;width:max-content;height:100%;box-sizing:border-box}
+#panel.chron .trk::before{content:"";position:absolute;left:0;right:0;top:2.604cqw;height:2px;margin-top:-1px;background:#3a3a3a}
+#panel.chron .ev{position:relative;flex:none;width:11.458cqw;padding-top:4.0625cqw;white-space:normal;word-break:keep-all;user-select:none}
+#panel.chron .ev.fk{width:20.833cqw}
+#panel.chron .ev.hi{animation:evhi 2.4s ease-out}@keyframes evhi{0%,40%{background:#ffffff14}100%{background:#fff0}}
+#panel.chron .yr{position:absolute;left:.417cqw;top:.833cqw;font-size:.781cqw;font-weight:500;color:#cfcfcf;line-height:1.5}
+#panel.chron .dt{position:absolute;left:0;top:2.396cqw;width:.417cqw;height:.417cqw;border-radius:50%;background:#8a8a8a}
+#panel.chron .fk .dt{top:2.292cqw;width:.625cqw;height:.625cqw;background:#e04a3a}
+#panel.chron .ev>small{display:block;font-size:.833cqw;font-weight:500;color:#9a9a9a;line-height:1.5}
+#panel.chron .ev>p{margin:.417cqw 0 0;font-size:.9375cqw;line-height:1.55;color:#ddd}
+#panel.chron .pic{margin-top:.3125cqw;height:11.72cqw;background:#222 center/cover;box-sizing:border-box}
+#panel.chron .diff .pic{border:2px solid #e04a3a}
+#panel.chron h3{margin:1.04cqw 0 0;font-size:1.25cqw;font-weight:700;line-height:1.5;color:#fff}
+#panel.chron h3 .ja,#panel.lex .ent .ja{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif}
+#panel.chron h3 .ja{display:inline-block;font-size:.833cqw;font-weight:400;color:#8a8a8a}
+#panel.chron .abe,#panel.chron .you{position:relative;margin-top:.9375cqw;padding-left:.833cqw}
+#panel.chron .you{margin-top:1.146cqw}
+#panel.chron .abe::before,#panel.chron .you::before{content:"";position:absolute;left:0;top:.16cqw;bottom:.16cqw;width:2px;background:#e04a3a}
+#panel.chron .you::before{background:#fff}
+#panel.chron .abe b,#panel.chron .you b{display:block;font-size:.885cqw;font-weight:500;line-height:1.55;color:#fff}
+#panel.chron .abe p,#panel.chron .you p{margin:.3125cqw 0 0;font-size:.833cqw;line-height:1.6;color:#b4b4b4}
+#panel.chron .you small{display:block;margin-top:.2cqw;font-size:.677cqw;color:#7a7a7a;line-height:1.5}
+#panel.chron .you.same p{margin:0;color:#9a9a9a}
+#panel.chron .chl.on{color:#fff;font-weight:500}
+#panel.chron .bx.tick{background:#6a6a6a}#panel.chron .bx.mid{background:#5a5a5a}
+#panel.chron .bx.view{background:#fff;transition:left .2s,width .2s}
+#panel.chron .scrub{cursor:pointer}
+#panel.lex .list{display:grid;grid-template-columns:15.625cqw 15.625cqw;gap:1.5625cqw}
+#panel.lex .list small{display:block;margin:0 0 .52cqw;font-size:.781cqw;font-weight:500;color:#8a8a8a;line-height:1.5}
+#panel.lex .list button+small{margin-top:1.25cqw}
+#panel.lex .it{display:block;width:16.146cqw;min-width:0;height:2.083cqw;margin-left:-.729cqw;padding:0 0 0 .729cqw;background:none;border:none;font-size:.9375cqw;line-height:2.083cqw;color:#c4c4c4;text-align:left;white-space:nowrap}
+#panel.lex .it:hover{color:#fff}
+#panel.lex .it.on{background:#ffffff14;box-shadow:inset 3px 0 #fff;color:#fff;font-weight:500}
+#panel.lex .ent{display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none}
+#panel.lex .ent::-webkit-scrollbar{display:none}
+#panel.lex .ent h2{margin:0;padding:0;border:none;font-size:2.29cqw;font-weight:700;line-height:1.4;color:#fff}
+#panel.lex .ent .ja{margin:0;font-size:1.146cqw;line-height:1.5;color:#9a9a9a}
+#panel.lex .ent .pic{flex:none;margin-top:1.2cqw;height:17.19cqw;background:#222 center/cover}
+#panel.lex .ent>small{margin-top:.52cqw;font-size:.729cqw;line-height:1.5;color:#7a7a7a}
+#panel.lex .ent .v{margin:1.354cqw 0 0;font-size:1.04cqw;line-height:1.7;color:#e6e6e6}
+#panel.lex .ent h3{margin:1.77cqw 0 .52cqw;font-size:.9375cqw;font-weight:700;line-height:1.5;color:#fff}
+#panel.lex .row{flex:none;display:grid;grid-template-columns:1.354cqw 6.458cqw 1fr 1.04cqw;align-items:center;width:100%;min-width:0;height:2.5cqw;padding:0;background:none;border:none;border-top:1px solid #2e2e2e;font-size:.885cqw;color:#ddd;text-align:left}
+#panel.lex .row:last-of-type{border-bottom:1px solid #2e2e2e}
+#panel.lex .row i{width:.417cqw;height:.417cqw;margin-left:.104cqw;border-radius:50%;background:#8a8a8a}
+#panel.lex .row.fk i{width:.625cqw;height:.625cqw;margin-left:0;background:#e04a3a}
+#panel.lex .row span{font-size:.833cqw;font-weight:500;color:#9a9a9a}
+#panel.lex .row b{font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#panel.lex .row.fk b{color:#fff}
+#panel.lex .row u{text-decoration:none;text-align:right;font-size:.833cqw;color:#7a7a7a}
+#panel.lex .row:hover b,#panel.lex .row:hover u{color:#e04a3a}
+
 /* ── 기록 창 (type: record): 그림을 어둡게 하고 가운데 「기록」 카드. 숫자가 하루 넘어가며 플래시 ── */
 #stage .record{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .8s;background:radial-gradient(ellipse at 50% 45%,#0006 0,#000c 75%)}
 #stage .record.on{opacity:1}

@@ -479,7 +479,7 @@ function tree() {                                          // 길 그림 (결산
   p.onclick = e => {
     const nd = e.target.closest('.n'); if (nd) return detail({ round: +nd.dataset.r, back: true }, +nd.dataset.i);
     const l = e.target.closest('.lnk'); if (!l) return;
-    ({ fin: result, chap: () => detail({ round: 1, back: true }, 0), quiz, more, menu })[l.dataset.go]();
+    ({ fin: result, chap: () => detail({ round: 1, back: true }, 0), quiz, more: () => chron(), menu })[l.dataset.go]();
   };
 }
 // ── 결산 (피그마 38:2) · 판단 기준 (42:2): 아베와의 일치율과 「선택의 정치 성향」. 점수표·정당 자리는 data/leaning.json ──
@@ -585,14 +585,84 @@ function quiz(i = 0, sel = -1, done = false) {           // 확인 문제: 듀�
   const sk = p.querySelector('.skip'); if (sk) sk.onclick = () => quiz(i + 1);
   p.querySelector('.go').onclick = () => done ? quiz(i + 1) : quiz(i, sel, true);
 }
-function more() {                                          // 연표 · 용어 · 당신이 만든 일본
-  const policy = S.log.filter(l => D.forks[l.fork]?.type === 'policy');
-  const tl = policy.map(l => { const f = D.forks[l.fork], o = f.options.find(x => x.id === l.opt); return `<tr><td>${kdate(f.date)}</td><td class="you">${esc(o.outcome || o.line)}${o.grade !== 'A' ? '<span class="fic">가상 전개</span>' : ''}</td><td>${esc(f.actual.after || f.actual.summary)}</td></tr>`; }).join('');
-  panel(`<h1>연표 · 용어</h1>
-  <h2>당신이 만든 일본 · 실제 일본</h2><table><tr><th>때</th><th>당신의 일본</th><th>실제 일본</th></tr>${tl}</table>
-  <h2>연표 2012–2022</h2><table>${(D.timeline || []).map(t => `<tr><td>${esc(kdate(t.d))}</td><td>${esc(t.t)}${t.fork && D.forks[t.fork] ? ` <small class="you">갈림길 · ${esc(D.forks[t.fork].name)}</small>` : ''}</td></tr>`).join('')}</table>
-  <h2>용어</h2><table>${(D.glossary || []).map(g => `<tr><td><b>${esc(g.k)}</b></td><td>${esc(g.v)}</td></tr>`).join('')}</table>
-  <p><small>${esc(D.title.note || '')}</small></p>`, result, '결산으로 ▸');
+// ── 연표 (피그마 46:2) · 용어 (48:2): 위 탭 둘, 닫기는 온 곳(길 그림)으로 ──
+const lexTop = (tab, extra = '') => BG() + ['연표', '용어'].map((t, i) => `<button class="lnk a tab ${tab === i ? '' : 'off'}" data-go="${i ? 'lex' : 'chron'}" style="left:${PX(100 + i * 99)};top:${PX(62)};font-size:${PX(34)}">${t}</button>`).join('')
+  + extra + `<button class="lnk a" style="left:${PX(1660)};top:${PX(66)};width:${PX(160)};text-align:right;font-size:${PX(20)}" data-go="close">닫기 ✕</button>`;
+function lexNav(e, back) {                                 // 두 화면이 같이 쓰는 클릭: 탭 · 닫기
+  const b = e.target.closest('[data-go]'); if (!b) return false;
+  ({ chron: () => chron(null, back), lex: () => lexicon(null, back), close: back })[b.dataset.go]?.(); return true;
+}
+function chron(at = null, back = tree) {                   // 연표: 옆으로 넘기는 띠. 갈림길이 있던 날은 장면 사진 + 빨간 줄(아베) · 흰 줄(당신), 그 사이 일은 날짜와 한 줄
+  const TL = D.timeline || [], CH = D.rounds.map(r => ({ r: r.round, y: +r.title.years.slice(0, 4), t: r.title.years }));
+  const chOf = d => [...CH].reverse().find(c => +d.slice(0, 4) >= c.y) || CH[0];
+  const cols = TL.map((t, i) => {
+    const f = t.fork && D.forks[t.fork], yr = t.d.slice(0, 4), head = `${yr !== TL[i - 1]?.d.slice(0, 4) ? `<b class="yr">${yr}</b>` : ''}<i class="dt"></i><small>${sdate(t.d)}</small>`;
+    if (!f) return `<div class="ev" data-i="${i}">${head}<p>${esc(t.t)}</p></div>`;
+    const a = f.options.find(x => x.grade === 'A') || f.options[0], o = f.options.find(x => x.id === S.picks[f.id]), diff = o && o.grade !== 'A';
+    return `<div class="ev fk ${diff ? 'diff' : ''}" data-i="${i}">${head}<div class="pic" style="background-image:url(media/${esc(f.scene.img)})"></div>
+      <h3>${esc(f.name)} ${f.ja ? `<span class="ja">${esc(f.ja)}</span>` : ''}</h3>
+      <div class="abe"><b>${esc(a.line)}</b><p>${esc(f.actual.after || f.actual.summary)}</p></div>
+      ${!o ? '' : diff ? `<div class="you"><b>${esc(o.line)}</b><p>${esc(o.head || first(o.outcome))}</p><small>가상 전개</small></div>` : '<div class="you same"><p>당신도 같은 길을 골랐다.</p></div>'}</div>`;
+  }).join('');
+  const t0 = Date.parse(TL[0].d), t1 = Date.parse(TL[TL.length - 1].d), X = d => 100 + (Date.parse(d) - t0) / (t1 - t0) * 1720;   // 아래 띠: 2012–2022 전체를 시간 비례로
+  let sb = BOX(100, 991, 1720, 2, 'track');
+  CH.forEach((c, i) => { const x = i ? X(`${c.y}-01-01`) : 100; if (i) sb += BOX(x, 984, 1, 16, 'mid'); sb += TX(`${c.r}장  ${esc(c.t)}`, i ? x + 10 : x, 952, 15, `chl g`).replace('class="a', `data-r="${c.r}" class="a`); });
+  TL.forEach(t => sb += BOX(X(t.d) - 1, t.fork ? 984 : 987, 2, t.fork ? 16 : 10, t.fork ? 'red' : 'tick'));
+  show('crit chron', lexTop(0, BOX(1180, 88, 28, 2, 'white') + TX('당신의 길', 1218, 76, 15, 'l') + BOX(1330, 88, 28, 2, 'red') + TX('아베의 길', 1368, 76, 15, 'red')
+    + TX('', 100, 150, 16, 'm g cap') + `<div class="rail" style="top:${PX(190)};height:${PX(752)}"><div class="trk">${cols}</div></div>`
+    + sb + `<i class="a bx view" style="top:${PX(990)};height:${PX(4)}"></i><div class="a scrub" style="left:${PX(90)};top:${PX(940)};width:${PX(1740)};height:${PX(70)}"></div>`));
+  const p = $('#panel'), rail = p.querySelector('.rail'), evs = [...rail.querySelectorAll('.ev')], view = p.querySelector('.view'), cap = p.querySelector('.cap');
+  const go = (i, smooth) => rail.scrollTo({ left: evs[i].offsetLeft - rail.clientWidth * 120 / 1920, behavior: smooth ? 'smooth' : 'auto' });
+  const upd = () => {                                      // 지금 보이는 구간 → 아래 흰 막대 · 위 「n장」
+    const L = rail.scrollLeft + rail.clientWidth * .06, R = rail.scrollLeft + rail.clientWidth * .92;
+    const vis = evs.filter(e => e.offsetLeft + e.offsetWidth > L && e.offsetLeft < R); if (!vis.length) return;
+    const a = TL[vis[0].dataset.i].d, b = TL[vis[vis.length - 1].dataset.i].d, c = chOf(a);
+    view.style.left = PX(X(a) - 4); view.style.width = PX(X(b) - X(a) + 8);
+    cap.textContent = `${c.r}장 · ${c.t}`; p.querySelectorAll('.chl').forEach(l => l.classList.toggle('on', +l.dataset.r === c.r));
+  };
+  rail.onscroll = upd;
+  rail.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { rail.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });   // 세로 휠도 옆으로
+  let drag = null;                                         // 끌어서 넘기기
+  rail.onpointerdown = e => { if (e.pointerType === 'mouse') drag = { x: e.clientX, s: rail.scrollLeft }; };
+  rail.onpointermove = e => { if (drag) rail.scrollLeft = drag.s - (e.clientX - drag.x); };
+  rail.onpointerup = rail.onpointerleave = () => drag = null;
+  p.onclick = e => {
+    if (lexNav(e, back)) return;
+    const s = e.target.closest('.scrub'); if (!s) return;   // 아래 띠를 누르면 가장 가까운 날로
+    const r = s.getBoundingClientRect(), x = 90 + (e.clientX - r.left) / r.width * 1740;
+    go(TL.reduce((m, t, i) => Math.abs(X(t.d) - x) < Math.abs(X(TL[m].d) - x) ? i : m, 0), true);
+  };
+  const j = at ? TL.findIndex(t => t.d === at) : -1;
+  if (j >= 0) { go(j); evs[j].classList.add('hi'); }
+  upd();
+}
+const gname = k => {                                       // 「각의(閣議)·각의결정(閣議決定)」 → 한국어 「각의 · 각의결정」, 일본어 「閣議 · 閣議決定」
+  const ja = [], ko = k.replace(/\(([^)]*)\)/g, (_, s) => { const keep = s.split(/,\s*/).filter(x => !(/[぀-ヿ一-鿿]/.test(x) && ja.push(x))); return keep.length ? `(${keep.join(', ')})` : ''; });
+  return { ko: ko.replace(/\s*·\s*/g, ' · ').trim(), ja: ja.join(' · ') };
+};
+function sceneOf(img) {                                    // 사진 이름으로 장면(장 · 장소 · 날짜) 찾기
+  for (const r of D.rounds) { const s = r.scenes.find(x => x.img === img); if (s) return { ...s, round: r.round }; }
+  return null;
+}
+function lexicon(k = null, back = tree) {                  // 용어: 왼쪽 묶음별 목록, 오른쪽 뜻 · 장면 사진 · 연표에서 그 말이 나온 날
+  const G = D.glossary || [], g = G.find(x => x.k === k) || G[0], nm = gname(g.k);
+  const W = g.w || [nm.ko], rows = (D.timeline || []).filter(t => W.some(w => t.t.includes(w)));
+  const sent = t => { const s = t.split('. '); return (s.find(x => W.some(w => x.includes(w))) || s[0]).replace(/\.$/, '') + '.'; };   // 그 말이 든 문장 하나
+  const fk = rows.map(t => t.fork && D.forks[t.fork]).find(Boolean), sc = fk ? { ...fk.scene, round: fk.round } : g.img && sceneOf(g.img);
+  const groups = [...new Set(G.map(x => x.g))].map(n => G.filter(x => x.g === n));
+  let n = 0; const cut = groups.findIndex(x => (n += x.length) >= G.length / 2) + 1;   // 두 단으로: 앞 묶음들이 절반을 넘을 때까지 왼쪽
+  const col = gs => `<div>${gs.map(x => `<small>${esc(x[0].g)}</small>${x.map(y => `<button class="it ${y === g ? 'on' : ''}" data-k="${esc(y.k)}">${esc(gname(y.k).ko)}</button>`).join('')}`).join('')}</div>`;
+  show('crit lex', lexTop(1, `<div class="a list" style="left:${PX(100)};top:${PX(160)};width:${PX(640)}">${col(groups.slice(0, cut))}${col(groups.slice(cut))}</div>` + BOX(790, 160, 1, 840, 'hair')
+    + `<div class="a ent" style="left:${PX(850)};top:${PX(150)};width:${PX(970)};height:${PX(850)}"><h2>${esc(nm.ko)}</h2>${nm.ja ? `<p class="ja">${esc(nm.ja)}</p>` : ''}
+      ${sc ? `<div class="pic" style="background-image:url(media/${esc(sc.img)})"></div><small>${sc.round}장 · ${esc(sc.place || '')}${sc.date ? `, ${kdate(sc.date)}` : ''} · 재구성한 장면</small>` : ''}
+      <p class="v">${esc(g.v)}</p>
+      ${rows.length ? `<h3>연표에서</h3>${rows.map(t => `<button class="row ${t.fork ? 'fk' : ''}" data-d="${t.d}"><i></i><span>${sdate(t.d)}</span><b>${esc(sent(t.t))}</b><u>▸</u></button>`).join('')}` : ''}</div>`));
+  const p = $('#panel');
+  p.onclick = e => {
+    if (lexNav(e, back)) return;
+    const it = e.target.closest('.it'); if (it) return lexicon(it.dataset.k, back);
+    const r = e.target.closest('.row'); if (r) chron(r.dataset.d, back);   // 날짜 줄 → 연표의 그날
+  };
 }
 function sourcesPanel() {
   const used = new Set(); Object.values(D.forks).forEach(f => { (f.actual.sources || []).forEach(s => used.add(s)); f.options.forEach(o => (o.basis || []).forEach(s => used.add(s))); });
