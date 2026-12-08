@@ -2,7 +2,7 @@
 // 장면 = 그림(또는 영상) + 자막 묶음 (+ 갈림길). 갈림길의 등급이 숨은 의심 점수를 움직이고, 깃발이 뒤 장면 판본을 고른다.
 const $ = s => document.querySelector(s);
 const SAVE = 'abe-save';
-let D, flow = [], S, timers = [], waiting = null;
+let D, flow = [], S, timers = [], waiting = null, SCENE = 0;   // SCENE: 장면이 바뀔 때마다 +1. 앞 장면 영상이 늦게 준비돼 뒤늦게 켜지는 자막·효과음 시계를 버리는 데 쓴다
 
 const fresh = () => ({ i: 0, score: D.config.start, log: [], flags: [], picks: {}, effects: { support: 0, economy: 0, korea: 0, world: 0 }, shown: [] });
 const SPEED = location.search.includes('fast') ? 0.03 : 1;   // ?fast : 시험 재생(자막 시간 단축)
@@ -83,8 +83,10 @@ const music = id => auLoop('music', id ? AUD().music[id] || null : null, 'music'
 const amb = (id, vol = 1) => auLoop('amb', id ? AUD().amb[id] || null : null, 'amb', vol, 1);
 async function sfx(id, vol = 1, rate = 1) {
   if (!AU.ctx) return; const g0 = AU.gen; const d = await auBuf(AUD().sfx[id]); if (!d || AU.gen !== g0) return;
-  const s = AU.ctx.createBufferSource(); s.buffer = d; s.playbackRate.value = rate; const g = AU.ctx.createGain(); g.gain.value = vol; s.connect(g); g.connect(AU.bus.sfx); s.start(); return s;
+  const s = AU.ctx.createBufferSource(); s.buffer = d; s.playbackRate.value = rate; const g = AU.ctx.createGain(); g.gain.value = vol; s.connect(g); g.connect(AU.bus.sfx); s.start();
+  (AU.live ||= new Set()).add({ s, g }); s.onended = () => AU.live.forEach(x => x.s === s && AU.live.delete(x)); return s;
 }
+function hushSfx() { if (!AU.live) return; AU.live.forEach(x => { fade(x.g, 0, 0.5); setTimeout(() => { try { x.s.stop(); } catch (e) {} }, 600); }); AU.live.clear(); }   // 장면이 바뀌면 울리던 효과음을 끈다
 function voice(line, cb) {                              // 일본어 음성: 있으면 틀고, 길이를 알려 준다 (없으면 null)
   const f = D.voice && D.voice[line]; if (!f || !AU.ctx) return cb(null);
   auBuf(f).then(d => { if (AU.voiceLine !== line) return; if (d) { const sr = AU.ctx.createBufferSource(); sr.buffer = d; sr.connect(AU.bus.voice); sr.start(); AU.voice = sr; } cb(d); });
@@ -94,10 +96,10 @@ const preVoice = sc => { if (!AU.ctx || !sc || !D.voice) return; [...(sc.subs ||
 // 경보: 여러 휴대폰이 엇갈려 울리듯 반복하고 화면이 붉게 깜박인다. stop()까지 계속
 let ALARM = null;
 function alarm(a) {
-  stopAlarm(); const live = [], st = $('#stage'); st.classList.add('alarm');
-  const ring = () => { [[0, 1, a.vol], [0.35, 1.06, a.vol * 0.7], [0.8, 0.94, a.vol * 0.55]].slice(0, a.phones || 3).forEach(([d, r, v]) => setTimeout(() => sfx(a.sfx, v, r).then(x => x && live.push(x)), d * 1000)); };
+  stopAlarm(); const live = [], tos = [], st = $('#stage'); let dead = false; st.classList.add('alarm');
+  const ring = () => { [[0, 1, a.vol], [0.35, 1.06, a.vol * 0.7], [0.8, 0.94, a.vol * 0.55]].slice(0, a.phones || 3).forEach(([d, r, v]) => tos.push(setTimeout(() => sfx(a.sfx, v, r).then(x => { if (!x) return; if (dead) { try { x.stop(); } catch (e) {} } else live.push(x); }), d * 1000))); };
   ring(); const id = setInterval(ring, a.every * 1000);   // 자막 넘김(clear)에도 끊기지 않게 ticks에 넣지 않는다
-  ALARM = { stop() { clearInterval(id); live.forEach(x => { try { x.stop(); } catch (e) {} }); st.classList.remove('alarm'); } };
+  ALARM = { stop() { dead = true; clearInterval(id); tos.forEach(clearTimeout); live.forEach(x => { try { x.stop(); } catch (e) {} }); st.classList.remove('alarm'); } };
 }
 function stopAlarm() { if (ALARM) { ALARM.stop(); ALARM = null; } }
 const duck = on => { if (AU.bus) fade(AU.bus.music, on ? AU.MUSIC * 0.5 : AU.MUSIC, 0.6); };      // 자막이 떠 있는 동안 음악을 절반으로
@@ -110,7 +112,7 @@ const auPre = scs => { if (!AU.ctx) return; scs.filter(Boolean).forEach(sc => { 
 addEventListener('pointerdown', () => { if (!auInit()) return; AU.ctx.resume(); if ($('#menu').classList.contains('on')) music('title'); }, { once: true });
 
 // ── 타이틀 ──
-function menu() { stopAlarm();
+function menu() { stopAlarm(); hushSfx(); SCENE++;
   if (D) meter(false);
   clear(); S = null;
   $('#panel').className = ''; $('#choice').className = ''; $('#stage').innerHTML = ''; $('#sub').textContent = ''; $('#tag').textContent = $('#date').textContent = '';
@@ -130,7 +132,7 @@ function menu() { stopAlarm();
     if (go === 'start' && saved && !e.target.dataset.sure) { e.target.dataset.sure = 1; e.target.textContent = '한 번 더 누르면 처음부터 (저장 지워짐)'; return; }   // confirm()은 막힌 브라우저가 있어 화면 안에서 확인
     m.className = '';
     m.querySelectorAll('video').forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); });   // 제목 영상 내려받기를 멈춰 첫 장면에 회선을 양보
-    if (go === 'resume') { S = JSON.parse(saved); buildFlow(); const j = S.id ? flow.findIndex(s => s.id === S.id) : S.i; play(j >= 0 ? j : flow.findIndex(s => s.type === 'ending')); return; }
+    if (go === 'resume') { S = { ...fresh(), ...JSON.parse(saved) }; buildFlow(); const j = S.id ? flow.findIndex(s => s.id === S.id) : S.i; play(j >= 0 ? j : flow.findIndex(s => s.type === 'ending')); return; }   // 옛 저장본엔 shown 같은 새 칸이 없어 갈림길에서 멈추던 것 (2026-12-08)
     S = fresh(); buildFlow();
     if (go === 'start') play(0);
     if (go === 'opening') { S.replay = true; play(0); }
@@ -140,7 +142,7 @@ function menu() { stopAlarm();
 
 // ── 재생 ──
 function play(i) {
-  clear(); stopAlarm(); $('#flash')?.remove();
+  clear(); stopAlarm(); hushSfx(); SCENE++; $('#flash')?.remove();
   $('#choice').className = ''; $('#panel').className = '';
   if (i >= flow.length) return menu();
   let sc = flow[i];
@@ -209,9 +211,9 @@ function media(sc, cls = '', onShow) {
   const bg = $('#stage');
   bg.querySelectorAll('.text-scene,.roundtitle').forEach(x => { x.style.transition = 'opacity .8s'; x.style.opacity = 0; setTimeout(() => x.remove(), 800); });   // 글 상자·장 제목은 다음 장면이 오면 바로 걷는다
   bg.appendChild(w); [...bg.querySelectorAll('.shot')].slice(0, -2).forEach(x => x.remove());
-  let shown = false;
+  let shown = false; const tok = SCENE;
   const prev = [...bg.querySelectorAll('.shot video')].filter(x => x !== v);
-  const go = () => { if (shown) return; shown = true; w.classList.add('on'); if (v && v.isConnected) v.play().catch(() => {}); prev.forEach(hush); if (onShow) onShow(); };
+  const go = () => { if (shown || tok !== SCENE) return; shown = true; w.classList.add('on'); if (v && v.isConnected) v.play().catch(() => {}); prev.forEach(hush); if (onShow) onShow(); };   // 이미 다음 장면으로 넘어갔으면 앞 장면의 자막·효과음 시계를 켜지 않는다 (지진 경보가 몇 장면 뒤에 울리고 자막이 겹치던 것)
   const wait = v && v.readyState < 3;                       // 아직 안 받아졌으면 받아질 때까지 앞 장면을 유지 (보통 2.5초, 앞 장면이 없으면 8초)
   if (wait) v.addEventListener('canplay', go, { once: true });
   setTimeout(go, wait ? (prev.length ? 2500 : 8000) : 30);
