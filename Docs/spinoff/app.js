@@ -157,6 +157,7 @@ function play(i) {
   if (sc.type === 'text') return textScene(sc);
   if (sc.type === 'roundtitle') return roundTitle(sc);
   if (sc.type === 'record') return record(sc);
+  if (sc.type === 'handshake') return handshake(sc);
   if (sc.type === 'round_end') return roundEnd(sc);
   if (sc.type === 'ending') { const list = S.score <= D.config.escape ? D.ending.escape : D.ending.death; flow.splice(i, 1, ...list.map(x => ({ ...x, group: 'ending' }))); return play(i); }
   if (sc.type === 'result') return result();
@@ -278,6 +279,15 @@ function record(sc) {                                      // 기록 창: 그림
   [2.3, 2.7, 3.4].forEach(t => at(t, flash));                                                                        // 이어지는 카메라 플래시
   const close = () => { waiting = null; d.classList.remove('on'); hushSfx(); setTimeout(() => d.remove(), 800); at(0.7, next); };
   at(1.2, () => { waiting = close; });                     // 숫자가 넘어가기 전에 실수로 넘기지 않게 잠깐 뒤부터 누를 수 있다
+}
+function handshake(sc) {                                   // 오사카 G20 악수 (g20.js): 누르고 있는 동안 악수가 이어진다. 끝나면 의심·깃발, 5초 미만이면 외신 속보, 그리고 다음 장면
+  $('#date').textContent = kdate(sc.date); const tag = $('#tag'); tag.textContent = sc.tag ?? '재구성한 가상 장면'; tag.className = ''; say('');
+  const g = G20.run({ ctx: auInit, out: () => AU.bus && AU.bus.sfx, sound: () => SOUND, media: VB(), sub: say, done: r => {
+    if (r.d) bump(r.d);
+    r.flags.forEach(f => !S.flags.includes(f) && S.flags.push(f));
+    const go = () => { g.remove(); at(0.6, next); };
+    if (r.news) flash({ grade: 'B', kr: { head: r.news, sub: 'G20 환영식 악수가 몇 초 만에 끝났다는 보도가 이어졌다.' } }, go); else go();
+  } });
 }
 function roundTitle(sc) {
   media(sc);

@@ -15,6 +15,7 @@ for r in rounds:
     for sc in r['scenes'] + list(r.get('branches', {}).values()):
         if sc.get('fork'): forks.append((r['round'], sc['fork']))
 scenes += common['opening'] + sum(common['ending'].values(), [])
+if any(s.get('type') == 'handshake' for s in scenes): flags_set.add('g20-long')   # 오사카 G20 악수(g20.js)가 12초 넘게 잡으면 세우는 깃발
 ids = [s['id'] for s in scenes] + list(branches)
 dup = {i for i in ids if ids.count(i) > 1}
 if dup: err(f'장면 id 중복: {dup}')
