@@ -196,8 +196,8 @@ function media(sc, cls = '', onShow) {
   if (sc.video) {
     v = pre[sc.video] || preload(sc) || pre[sc.video]; delete pre[sc.video];
     v.loop = !!sc.loop; v.muted = !SOUND; v.volume = 1; w.appendChild(v);
-    const toImg = () => { if (!sc.img || !v.parentNode) return; const im = new Image(); im.className = `cam-${sc.cam || 'push'}`; im.alt = ''; im.onerror = ph; im.src = `media/${sc.img}`; v.replaceWith(im); };   // 영상이 없으면 그림으로
-    if (v.error || v.networkState === 3) toImg(); else v.addEventListener('error', toImg, { once: true });
+    const toImg = () => { if (!sc.img || !v.parentNode) return; v.pause(); const im = new Image(); im.className = `cam-${sc.cam || 'push'}`; im.alt = ''; im.onerror = ph; im.src = `media/${sc.img}`; v.replaceWith(im); };   // 영상이 없으면 그림으로
+    if (v.error) toImg(); else v.addEventListener('error', toImg, { once: true });   // networkState로는 판단하지 않는다: 방금 만든 영상은 잠깐 「출처 없음」이라, 멀쩡한 장 제목 영상을 그림으로 바꾸고 떼어낸 영상의 소리만 끝없이 나던 버그
     if (!sc.loop) {
       v.ontimeupdate = () => { const r = v.duration - v.currentTime; if (r < 1.2) v.volume = Math.max(0, r / 1.2); };   // 끝나기 전 소리 줄이기
       v.onended = () => v.classList.add('held');                                                                      // 마지막 프레임에서 천천히 줌
@@ -210,7 +210,7 @@ function media(sc, cls = '', onShow) {
   bg.appendChild(w); [...bg.querySelectorAll('.shot')].slice(0, -2).forEach(x => x.remove());
   let shown = false;
   const prev = [...bg.querySelectorAll('.shot video')].filter(x => x !== v);
-  const go = () => { if (shown) return; shown = true; w.classList.add('on'); if (v) v.play().catch(() => {}); prev.forEach(hush); if (onShow) onShow(); };
+  const go = () => { if (shown) return; shown = true; w.classList.add('on'); if (v && v.isConnected) v.play().catch(() => {}); prev.forEach(hush); if (onShow) onShow(); };
   const wait = v && v.readyState < 3;                       // 아직 안 받아졌으면 받아질 때까지 앞 장면을 유지 (보통 2.5초, 앞 장면이 없으면 8초)
   if (wait) v.addEventListener('canplay', go, { once: true });
   setTimeout(go, wait ? (prev.length ? 2500 : 8000) : 30);
