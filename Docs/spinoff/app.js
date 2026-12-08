@@ -7,7 +7,7 @@ let D, flow = [], S, timers = [], waiting = null;
 const fresh = () => ({ i: 0, score: D.config.start, log: [], flags: [], picks: {}, effects: { support: 0, economy: 0, korea: 0, world: 0 }, shown: [] });
 const SPEED = location.search.includes('fast') ? 0.03 : 1;   // ?fast : 시험 재생(자막 시간 단축)
 const at = (sec, f) => timers.push(setTimeout(f, sec * 1000 * SPEED));
-const clear = () => { timers.forEach(clearTimeout); timers = []; waiting = null; };
+const clear = () => { timers.forEach(clearTimeout); timers = []; waiting = null; AU.gen = (AU.gen || 0) + 1; };   // gen: 장면·줄이 바뀐 뒤 늦게 도착한 효과음은 버린다
 const has = f => f[0] === '!' ? !S.flags.includes(f.slice(1)) : S.flags.includes(f);
 const meter = (show = true) => {                              // 항상 보이는 의심 게이지 (0~100, 탈출선 눈금)
   const m = $('#meter'); if (!m) return; const v = Math.max(0, Math.min(100, S ? S.score : 0));
@@ -79,7 +79,7 @@ async function auLoop(slot, name, bus, vol, xf) {              // 음악·환경
 const music = id => auLoop('music', id ? AUD().music[id] || null : null, 'music', 1, 2.5);          // id: 'calm'|'tense'|'storm'|'end'|null(끔)
 const amb = (id, vol = 1) => auLoop('amb', id ? AUD().amb[id] || null : null, 'amb', vol, 1);
 async function sfx(id, vol = 1) {
-  if (!AU.ctx) return; const d = await auBuf(AUD().sfx[id]); if (!d) return;
+  if (!AU.ctx) return; const g0 = AU.gen; const d = await auBuf(AUD().sfx[id]); if (!d || AU.gen !== g0) return;
   const s = AU.ctx.createBufferSource(); s.buffer = d; const g = AU.ctx.createGain(); g.gain.value = vol; s.connect(g); g.connect(AU.bus.sfx); s.start();
 }
 function voice(line, cb) {                              // 일본어 음성: 있으면 틀고, 길이를 알려 준다 (없으면 null)
@@ -94,8 +94,8 @@ function auScene(sc) {                                        // 장면에 적�
   if ('music' in sc) music(sc.music);
   if ('amb' in sc) amb(sc.amb, sc.video ? 0.4 : 1); else if (sc.video && AU.amb) amb(AU.ambId && Object.keys(AUD().amb).find(k => AUD().amb[k] === AU.ambId), 0.4);
 }
-const auPre = scs => { if (!AU.ctx) return; scs.filter(Boolean).forEach(sc => { preVoice(sc); const a = AUD(); auBuf(a.music[sc.music]); auBuf(a.amb[sc.amb]); (sc.sfx || []).forEach(x => auBuf(a.sfx[x[0]])); }); };
-addEventListener('pointerdown', () => { if (!auInit()) return; AU.ctx.resume(); auBuf(AUD().music.tense); if ($('#menu').classList.contains('on')) music('title'); }, { once: true });   // 갈림길 음악은 미리 받아 둔다
+const auPre = scs => { if (!AU.ctx) return; scs.filter(Boolean).forEach(sc => { preVoice(sc); const a = AUD(); auBuf(a.music[sc.music]); auBuf(a.amb[sc.amb]); (sc.sfx || []).forEach(x => auBuf(a.sfx[x[0]])); if (sc.fork) { auBuf(a.music.tense); auBuf(a.sfx['ui-open']); } }); };   // 갈림길 음악은 두 장면 앞에서 미리
+addEventListener('pointerdown', () => { if (!auInit()) return; AU.ctx.resume(); if ($('#menu').classList.contains('on')) music('title'); }, { once: true });
 
 // ── 타이틀 ──
 function menu() {
@@ -112,6 +112,7 @@ function menu() {
     <button data-go="opening">오프닝 다시 보기</button>
     <button data-go="sources">자료와 출처</button></nav>
   <div class="note">${esc(D.title.note || '')}</div>`;
+  enqueue(D.opening.slice(0, 2), m.querySelector('video'));   // 제목을 보는 동안 첫 두 장면 영상을 미리 받아 둔다 (처음 켤 때 걸어가는 장면이 늦게 나오던 것)
   m.onclick = e => {
     const go = e.target.dataset.go; if (!go) return;
     if (go === 'start' && saved && !confirm('저장된 진행이 지워집니다. 처음부터 시작할까요?')) return;
@@ -176,7 +177,8 @@ function pump() {
   track(preload(sc));
 }
 
-function media(sc, cls = '') {
+const hush = v => { let k = 10; const t0 = v.volume, iv = setInterval(() => { v.volume = Math.max(0, t0 * --k / 10); if (!k) { clearInterval(iv); v.pause(); } }, 80); };   // 앞 장면 영상 소리를 0.8초에 걸쳐 줄이고 멈춤 (빨리 넘길 때 겹치던 것)
+function media(sc, cls = '', onShow) {
   const w = document.createElement('div'); w.className = 'shot';
   const ph = () => { const d = document.createElement('div'); d.className = 'ph'; d.innerHTML = `${esc(sc.place || '')}\n<small>${esc(sc.id)}</small>`; w.replaceChildren(d); };
   let v = null;
@@ -194,29 +196,31 @@ function media(sc, cls = '') {
   bg.querySelectorAll('.text-scene,.roundtitle').forEach(x => { x.style.transition = 'opacity .8s'; x.style.opacity = 0; setTimeout(() => x.remove(), 800); });   // 글 상자·장 제목은 다음 장면이 오면 바로 걷는다
   bg.appendChild(w); [...bg.querySelectorAll('.shot')].slice(0, -2).forEach(x => x.remove());
   let shown = false;
-  const go = () => { if (shown) return; shown = true; w.classList.add('on'); if (v) v.play().catch(() => {}); };
-  const wait = v && v.readyState < 3;                       // 아직 안 받아졌으면 받아질 때까지(최대 2.5초) 앞 장면을 유지
+  const prev = [...bg.querySelectorAll('.shot video')].filter(x => x !== v);
+  const go = () => { if (shown) return; shown = true; w.classList.add('on'); if (v) v.play().catch(() => {}); prev.forEach(hush); if (onShow) onShow(); };
+  const wait = v && v.readyState < 3;                       // 아직 안 받아졌으면 받아질 때까지 앞 장면을 유지 (보통 2.5초, 앞 장면이 없으면 8초)
   if (wait) v.addEventListener('canplay', go, { once: true });
-  setTimeout(go, wait ? 2500 : 30);
+  setTimeout(go, wait ? (prev.length ? 2500 : 8000) : 30);
   enqueue([flow[S.i + 1], flow[S.i + 2]], v);
   return w;
 }
 
 function shot(sc) {
-  media(sc);
   $('#date').textContent = kdate(sc.date);
   const tag = $('#tag'); tag.textContent = sc.tag ?? '재구성한 가상 장면'; tag.className = sc.fiction ? 'fiction' : '';
   const subs = sc.subs || [];
   let n = 0;
   const fx = k => (sc.sfx || []).filter(x => (x[1] ?? 0) === k).forEach(x => sfx(x[0], x[2]));   // sfx: [[이름, 자막 번호, 음량]] — 그 자막이 뜰 때 울린다 (-1 = 장면 시작)
-  fx(-1); (sc.sfx || []).forEach(x => typeof x[1] === 'string' && x[1][0] === '@' && at(+x[1].slice(1), () => sfx(x[0], x[2])));   // '@4' = 장면 시작 4초 뒤
   const step = () => {
     if (n >= subs.length) { say(''); return sc.fork ? fork(sc) : at(sc.hold ?? 1.2, next); }
     fx(n); const line = subs[n++]; say(line); waiting = step;
     voice(line, d => hold(line, step, d ? Math.max(d.duration + 0.5, 1.2 + line.length * 0.04) : undefined));   // 음성이 있으면 음성 길이만큼
   };
-  if (sc.cut) at(sc.cut, next);                          // cut: 영상 몇 초에서 자막과 상관없이 다음 장면으로
-  at(sc.delay ?? 1, step);
+  media(sc, '', () => {                                   // 영상이 실제로 보이는 순간부터 시계를 센다 (받는 중이면 그만큼 늦게)
+    fx(-1); (sc.sfx || []).forEach(x => typeof x[1] === 'string' && x[1][0] === '@' && at(+x[1].slice(1), () => sfx(x[0], x[2])));   // '@4' = 장면 시작 4초 뒤
+    if (sc.cut) at(sc.cut, next);                        // cut: 영상 몇 초에서 자막과 상관없이 다음 장면으로
+    at(sc.delay ?? 1, step);
+  });
 }
 function hold(line, f, dur) {                            // 짧은 줄은 길이만큼 기다렸다 넘기고, 40자 넘는 줄은 클릭할 때까지 둔다
   waiting = f;
