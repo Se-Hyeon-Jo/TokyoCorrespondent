@@ -139,7 +139,7 @@ function menu() { stopAlarm();
 
 // ── 재생 ──
 function play(i) {
-  clear(); stopAlarm();
+  clear(); stopAlarm(); $('#flash')?.remove();
   $('#choice').className = ''; $('#panel').className = ''; $('#signal').className = '';
   if (i >= flow.length) return menu();
   let sc = flow[i];
@@ -270,7 +270,7 @@ function roundTitle(sc) {
 // ── 갈림길 ──
 const voicesHtml = f => (f.voices || []).map(v => `<p><b class="${v.side === '찬' ? 'pro' : 'con'}">${esc(v.side)}</b><span>${esc(v.who)}</span> ${esc(v.line)}</p>`).join('');
 function fork(sc) {
-  const f = sc.fork; const c = $('#choice');
+  const f = sc.fork; const c = $('#choice'); waiting = null;   // 갈림길이 뜬 뒤 바탕을 눌러도 앞 자막 단계가 다시 돌지 않게
   // 상황 자료: 갈림길 위에 뜨는 작은 상자 (제도·경위·구도). 아베의 실제 결정은 적지 않는다
   const brief = f.brief?.length ? `<div class="brief" hidden><h3>${esc(f.name)}${f.ja ? ` <span class="ja">(${esc(f.ja)})</span>` : ''}</h3>
     ${f.brief.map(b => `<h4>${esc(b.h)}</h4><p>${esc(b.p)}</p>`).join('')}<p class="src">${esc(kdate(f.date))} 시점의 자료. 근거 자료는 이 장이 끝난 뒤에 볼 수 있다.</p><button class="close" type="button">닫기</button></div>` : '';
@@ -299,7 +299,7 @@ function fork(sc) {
     if (clk && left <= f.clock.late) { bump(f.clock.penalty); lines.unshift(f.clock.lateLine.replace('{h}', Math.round(f.clock.from - left))); }
     const sig = D.config.signals.find(s => S.score >= s.at && !S.shown.includes(s.at));
     if (sig) { S.shown.push(sig.at); at(lines.length ? 3 : 1, () => { $('#signal').textContent = sig.text; $('#signal').className = 'on'; }); }
-    let n = 0; const step = () => { if (n >= lines.length) { say(''); return at(sig ? 4 : 1, next); } const l = lines[n++]; say(l); waiting = step; const k = l.split('\n')[0]; AU.voiceLine = k; voice(k, d => hold(l, step, d ? Math.max(d.duration + 1, 4.5) : 4.5)); };   // 반응 멘트에도 음성 (첫 줄)
+    let n = 0; const step = () => { if (n >= lines.length) { say(''); return o.kr ? flash(o, () => at(sig ? 4 : 1, next)) : at(sig ? 4 : 1, next); } const l = lines[n++]; say(l); waiting = step; const k = l.split('\n')[0]; AU.voiceLine = k; voice(k, d => hold(l, step, d ? Math.max(d.duration + 1, 4.5) : 4.5)); };   // 반응 멘트에도 음성 (첫 줄)
     step();
   };
   if (lim) at(lim, () => choose([...f.options].sort((x, y) => String(y.grade).localeCompare(String(x.grade)))[0], true));   // 시간이 다 되면 아베와 가장 먼 쪽(D)으로 처리된다 — 망설임은 아베답지 않다
@@ -322,6 +322,14 @@ function startClock(c, k) {                               // 갈림길 위 남�
     stop() { clearInterval(id); el.remove(); return left / 60; },
   };
 }
+function flash(o, cb) {                                   // 서울 발 속보: 한국에 닿는 선택 뒤, TV 속보 띠가 왼쪽에서 들어오고 속마음 한 줄(음성)을 말한 뒤 걷힌다. 클릭하면 바로
+  const k = o.kr, el = document.createElement('div'); el.id = 'flash';
+  el.innerHTML = `<small>서울 · 이튿날 아침<i>${o.grade === 'A' ? '실제 보도를 바탕으로' : '가상 전개'}</i></small><div class="h"><b>속보</b><span>${esc(k.head)}</span></div><div class="s"><span>${esc(k.sub)}</span></div>`;
+  $('#stage').appendChild(el); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on'))); sfx('news', 0.6);
+  let out = false; const done = () => { if (out) return; out = true; el.classList.remove('on'); setTimeout(() => el.remove(), 700); say(''); cb(); };
+  waiting = done;
+  at(2.2, () => { if (!k.me) return at(5, done); say(k.me); waiting = done; voice(k.me, d => hold(k.me, done, d ? Math.max(d.duration + 1.2, 5) : 5)); });
+}
 function startFuse(c, sec) {                              // 갈림길 위 실시간 제한: 줄어드는 막대와 남은 시간. 마지막 10초는 초침이 울리고 3초부터 빨라진다
   const el = document.createElement('div'); el.className = 'fuse'; el.innerHTML = '<b></b><i></i>'; c.querySelector('.q').after(el);
   const bar = el.querySelector('b'), num = el.querySelector('i'); bar.style.transition = `width ${sec * SPEED}s linear`; requestAnimationFrame(() => requestAnimationFrame(() => bar.style.width = '0%'));
@@ -330,7 +338,7 @@ function startFuse(c, sec) {                              // 갈림길 위 실�
   return { stop() { clearInterval(id); el.remove(); } };
 }
 function quick(sc) {                                     // 몇 초 안에 고르는 짧은 결정 (스토리 트리·결산에는 들어가지 않고 의심만 움직인다)
-  const q = sc.quick, c = $('#choice'); let done = false;
+  const q = sc.quick, c = $('#choice'); let done = false; waiting = null;
   c.innerHTML = `<div class="q">${esc(q.question)}</div><div class="fuse"><b></b></div>` + q.options.map((o, i) => `<button data-o="${i}">${esc(o.line)}</button>`).join('');
   c.className = 'on quick'; c.querySelector('button[data-o]').focus();
   const bar = c.querySelector('.fuse b'); bar.style.transition = `width ${q.sec * SPEED}s linear`; requestAnimationFrame(() => requestAnimationFrame(() => bar.style.width = '0%'));
