@@ -26,6 +26,7 @@ async function load() {
   const [common, ...rounds] = files;
   const db = await fetch(`data/sources-db.json${VQ}`).then(r => r.json()).catch(() => []);
   D = { ...common, rounds, sources: {} };
+  D.leaning = await fetch(`data/leaning.json${VQ}`).then(r => r.json()).catch(() => null);   // 결산: 선택지 점수표·정당 자리 (노션 「판단 기준」)
   D.voice = await fetch(`data/voice.json${VQ}`).then(r => r.json()).catch(() => ({}));   // 자막 한 줄 → 일본어 음성 파일
   db.forEach(r => D.sources[r.id] = r);                       // 기존 출처 DB (759건 중 2012~2022)
   files.forEach(f => Object.assign(D.sources, f.sources || {})); // 새로 조사한 출처
@@ -417,8 +418,7 @@ function panel(html, onNext, label = '다음 ▸') {
 // ── 결산: 스토리 트리 (피그마 29:3) — 장면 사진이 노드, 빨간 선 = 아베의 길, 흰 선 = 당신의 길 ──
 const sdate = d => (d || '').split('-').map(Number).join('. ');
 const allForks = () => D.rounds.flatMap(r => roundForks(r).map((x, i) => ({ ...x, round: r.round, idx: i, years: r.title.years })));
-function result() {
-  localStorage.removeItem(SAVE); music('end'); amb(null);
+function tree() {                                          // 길 그림 (결산에서 「길 그림 보기」)
   const fx = allForks(), n = fx.length, per = Math.ceil(n / 2);
   const pct = Math.max(0, Math.min(100, S.score)), escd = S.score <= D.config.escape, same = fx.filter(x => !x.diff).length;
   const P = v => (v / 19.2).toFixed(3) + 'cqw';                        // 피그마 1920 기준 px → cqw
@@ -450,13 +450,100 @@ function result() {
     <div class="sus"><small>의심</small><b>${pct} / ${D.config.escape}</b><i><u style="--w:${pct}%"></u><s style="left:${D.config.escape}%"></s></i></div></header>
   <svg viewBox="0 0 1920 1080" preserveAspectRatio="none" fill="none" stroke-width="2">${paths}</svg>${nodes}
   <footer><b>아베와 같은 길  ${same} / ${n}</b><span>엔딩 :  ${escd ? '당신은 빠져나왔다. 2022. 7. 8 나라' : '2022. 7. 8  나라, 유세 중에 쓰러졌다'}</span>
-    <button class="lnk" data-go="chap">장별로 보기 ▸</button><button class="lnk" data-go="quiz">확인 문제 풀기 ▸</button><button class="lnk" data-go="more">연표 · 용어 ▸</button><button class="lnk" data-go="menu">처음으로</button></footer>`);
+    <button class="lnk" data-go="fin">결산으로 ▸</button><button class="lnk" data-go="chap">장별로 보기 ▸</button><button class="lnk" data-go="quiz">확인 문제 풀기 ▸</button><button class="lnk" data-go="more">연표 · 용어 ▸</button><button class="lnk" data-go="menu">처음으로</button></footer>`);
   const p = $('#panel');
   p.onclick = e => {
     const nd = e.target.closest('.n'); if (nd) return detail({ round: +nd.dataset.r, back: true }, +nd.dataset.i);
     const l = e.target.closest('.lnk'); if (!l) return;
-    ({ chap: () => detail({ round: 1, back: true }, 0), quiz, more, menu })[l.dataset.go]();
+    ({ fin: result, chap: () => detail({ round: 1, back: true }, 0), quiz, more, menu })[l.dataset.go]();
   };
+}
+// ── 결산 (피그마 38:2) · 판단 기준 (42:2): 아베와의 일치율과 「선택의 정치 성향」. 점수표·정당 자리는 data/leaning.json ──
+const PX = v => (v / 19.2).toFixed(3) + 'cqw';                                   // 피그마 1920 기준 px → cqw
+const TX = (t, x, y, size, cls = '', w = 0, al = '') => `<div class="a ${cls}" style="left:${PX(x)};top:${PX(y)};font-size:${PX(size)}${w ? `;width:${PX(w)}` : ''}${al ? `;text-align:${al}` : ''}">${t}</div>`;
+const BOX = (x, y, w, h, cls = '') => `<i class="a bx ${cls}" style="left:${PX(x)};top:${PX(y)};width:${PX(w)};height:${PX(h)}"></i>`;
+const DOT = (cx, cy, d, cls) => `<i class="a dot ${cls}" style="left:${PX(cx - d / 2)};top:${PX(cy - d / 2)};width:${PX(d)};height:${PX(d)}"></i>`;
+const BG = () => `<div class="bg" style="background-image:url(media/${esc(D.ending.nara[1]?.img || 'nara-street.jpg')})"></div>`;
+const first = s => strip(s).split(/[.。]/)[0];
+function leaning() {                                       // 내 선택·아베의 자리(축별 평균), 일치율, 축을 움직인 선택, 정당과의 거리
+  const L = D.leaning, fx = allForks().filter(x => L.tags[x.f.id.toLowerCase()]);
+  const tag = (x, id) => L.tags[x.f.id.toLowerCase()][id] || {};
+  const mean = pick => Object.fromEntries(L.axes.map(a => { const v = fx.map(x => pick(x)[a.k]).filter(v => v !== undefined); return [a.k, v.length ? v.reduce((p, q) => p + q, 0) / v.length : 0]; }));
+  const me = mean(x => tag(x, x.o.id)), abe = mean(x => tag(x, x.a.id));
+  const moved = fx.flatMap(x => Object.entries(tag(x, x.o.id)).filter(([, v]) => v).map(([k, v]) => ({ x, k, v, same: tag(x, x.a.id)[k] === v })));
+  const dist = p => Math.hypot(...L.axes.filter(a => !a.noParty).map(a => me[a.k] - p[a.k]));
+  const parties = L.parties.map(p => ({ ...p, d: dist(p) })).sort((a, b) => a.d - b.d);
+  const same = fx.filter(x => !x.diff).length;
+  return { L, fx, me, abe, moved, parties, same, n: fx.length, pct: Math.round(same / fx.length * 100) };
+}
+const names = xs => xs.map(x => esc(x.f.name)).join(' · ');
+function result() {
+  localStorage.removeItem(SAVE); music('end'); amb(null);
+  if (!D.leaning) return tree();
+  const R = leaning(), { L, me, abe } = R, sus = Math.max(0, Math.min(100, S.score)), E = D.config.escape;
+  const grade = R.pct >= 90 ? '거의 같았다' : R.pct >= 65 ? '많이 유사했다' : R.pct >= 40 ? '절반 정도 유사했다' : R.pct >= 15 ? '조금 유사했다' : '거의 달랐다';
+  let h = BG();
+  h += TX(`당신의 선택은 아베와 ${grade}.`, 100, 62, 34, 'b');
+  h += TX('의심', 1620, 52, 14, 'g', 200, 'right') + TX(`${sus} / ${E}`, 1620, 70, 30, 'b', 200, 'right') + BOX(1620, 120, 200, 4, 'track') + BOX(1620, 120, 200 * sus / 100, 4, 'red') + BOX(1620 + 200 * E / 100 - 1, 116, 2, 12, 'red');
+  h += TX('아베와의 일치율', 100, 176, 18, 'm') + TX(`${R.pct}%`, 94, 196, 150, 'b huge');
+  D.rounds.forEach((r, i) => {                             // 장별 네 칸: 흰색 = 아베와 같은 길, 빨강 = 다른 길
+    const y = 420 + i * 100, fx = R.fx.filter(x => x.round === r.round), diff = fx.filter(x => x.diff);
+    h += TX(`${r.round}장`, 100, y, 18, 'b') + TX(esc(r.title.years), 146, y + 4, 13, 'g');
+    fx.forEach((x, j) => h += BOX(280 + j * 98, y + 11, 90, 6, x.diff ? 'red' : 'white'));
+    h += TX(`${Math.round((fx.length - diff.length) / fx.length * 100)}%`, 670, y, 18, 'b') + TX(names(diff), 280, y + 28, 13, 'red');
+  });
+  h += TX('선택으로 본 정치 성향', 860, 170, 22, 'b') + BOX(860, 214, 4, 22, 'red') + TX('당신이 아니라 당신이 고른 선택의 성향이다. 아베인 척 살아남으려고 고른 선택이라, 아베 쪽으로 쏠리기 쉽다.', 876, 212, 15, 'l', 780);
+  h += DOT(1638, 181, 12, 'white') + TX('내 선택', 1650, 171, 14) + DOT(1748, 181, 12, 'red') + TX('아베', 1760, 171, 14, 'red');
+  const far = [...L.axes].sort((a, b) => Math.abs(me[b.k] - abe[b.k]) - Math.abs(me[a.k] - abe[a.k]));
+  L.axes.forEach((a, i) => {
+    const y = 262 + i * 150, mv = R.moved.filter(m => m.k === a.k), sm = mv.filter(m => m.same), df = mv.filter(m => !m.same);
+    const line = !mv.length ? '이 축을 움직인 선택은 없었다.' : [sm.length && `${names(sm.map(m => m.x))}에서는 아베와 같은 쪽을 골랐다`, df.length && `${names(df.map(m => m.x))}에서는 아베와 다른 쪽이었다`].filter(Boolean).join(', ') + '.';
+    h += TX(esc(a.name), 860, y, 18, 'm') + TX(esc(a.lo), 860, y + 36, 14, 'g', 110) + TX(esc(a.hi), 1700, y + 36, 14, 'g', 120, 'right') + BOX(962, y + 44, 760, 2, 'track') + BOX(1341, y + 39, 2, 12, 'track');
+    h += DOT(1342 + abe[a.k] * 380, y + 45, 16, 'red') + DOT(1342 + me[a.k] * 380, y + 45, 16, 'white') + TX(line, 860, y + 72, 15, 'l', 960);
+  });
+  const near = far[far.length - 1], gap = Math.abs(me[near.k] - abe[near.k]);
+  h += TX(`${esc(far[0].short)} 문제에서 아베와 가장 멀었고, ${esc(near.short)}에서는 아베와 ${gap < 0.2 ? '거의 같았다' : '가장 가까웠다'}.`.replace('외교 문제', '다른 나라 문제').replace('결정 문제', '결정에서'), 860, 866, 24, 'b', 960);
+  h += TX(`이 선택들과 가장 가까운 일본 정당은 ${esc(R.parties[0].name)}이다.`, 860, 908, 22, 'b red', 960);
+  h += BOX(100, 972, 1720, 1, 'hair') + `<div class="a links" style="left:${PX(1000)};top:${PX(986)};width:${PX(820)}"><button class="lnk" data-go="crit">판단 기준 보기 ▸</button><button class="lnk" data-go="tree">길 그림 보기 ▸</button><button class="lnk" data-go="quiz">확인 문제 풀기 ▸</button></div>`;
+  show('fin', h);
+  $('#panel').onclick = e => { const l = e.target.closest('.lnk'); if (l) ({ crit: criteria, tree, quiz })[l.dataset.go](); };
+}
+function criteria() {                                      // 13-B: 왜 이 정당인가
+  const R = leaning(), { L, me } = R, top = R.parties[0];
+  let h = BG();
+  h += TX(`왜 ${esc(top.name)}인가`, 100, 62, 34, 'b') + `<button class="lnk a" style="left:${PX(1660)};top:${PX(66)};width:${PX(160)};text-align:right;font-size:${PX(20)}" data-go="back">닫기 ✕</button>`;
+  h += TX('판단 기준', 100, 170, 18, 'm');
+  ['선택 하나하나를 네 축 위에서 −1 · 0 · +1로 매긴다.', '축마다 열여섯 선택의 평균을 내어 선택의 자리를 구한다.', '2021년 중의원 선거 후보자 조사로 구한 다섯 정당의 자리와 거리를 재어, 가장 가까운 정당을 고른다.']
+    .forEach((t, i) => h += TX(String(i + 1), 100, 206 + i * 32, 15, 'red') + TX(t, 124, 206 + i * 32, 15, 'l', 660));
+  h += TX('자리를 움직인 선택', 100, 318, 18, 'm');
+  const rows = R.moved.slice(0, 12), AX = Object.fromEntries(L.axes.map(a => [a.k, a]));
+  rows.forEach((m, i) => { const y = 356 + i * 36, a = AX[m.k]; h += TX(`${esc(m.x.f.name)} — ${esc(first(m.x.o.line))}`, 100, y, 15, 'one ' + (m.same ? 'red' : ''), 420) + TX(esc(a.short), 540, y, 14, 'g', 110) + TX(esc(m.v > 0 ? a.hi : a.lo), 660, y, 14, m.same ? 'red' : '', 150) + BOX(100, y + 28, 720, 1, 'hair'); });
+  h += TX(R.moved.length > 12 ? `빨간 글씨는 아베와 같은 방향으로 움직인 선택이다. 자리를 움직인 선택 ${R.moved.length}개 중 12개만 보인다.` : '빨간 글씨는 아베와 같은 방향으로 움직인 선택이다.', 100, 792, 14, 'g', 720);
+  h += TX('선택의 자리와 다섯 정당', 860, 170, 18, 'm') + DOT(1638, 181, 12, 'white') + TX('내 선택', 1650, 171, 14) + BOX(1746, 176, 2, 10, 'white') + TX('정당', 1760, 171, 14);
+  L.axes.forEach((a, i) => {
+    const y = 262 + i * 92;
+    h += TX(esc(a.name), 860, y - 48, 16, 'm') + TX(esc(a.lo), 860, y - 8, 13, 'g', 160) + TX(esc(a.hi), 1740, y - 8, 13, 'g', 80, 'right') + BOX(1050, y, 680, 2, 'track');
+    if (a.noParty) h += TX(esc(a.noParty), 1050, y + 10, 12, 'g', 680);
+    else {
+      const rowsY = [-24, 10, -40, 26], used = rowsY.map(() => []);                    // 겹치는 정당 이름은 위·아래 줄로 비켜 놓는다
+      [...L.parties].sort((p, q) => p[a.k] - q[a.k]).forEach(p => {
+        const x = 1390 + p[a.k] * 340, r = used.findIndex(u => u.every(v => Math.abs(v - x) >= 72)); used[r < 0 ? 3 : r].push(x);
+        const red = p.name === top.name ? 'red' : 'white';
+        h += BOX(x - 1, y - 6, 2, 14, red) + TX(esc(p.short), x - 40, y + rowsY[r < 0 ? 3 : r], 12, red, 80, 'center');
+      });
+    }
+    h += DOT(1390 + me[a.k] * 340, y + 1, 14, 'white');
+  });
+  h += TX('정당과의 거리 · 가까울수록 짧다', 860, 596, 18, 'm');
+  R.parties.forEach((p, i) => {
+    const y = 634 + i * 56, red = i === 0 ? 'red' : '';
+    const gaps = L.axes.filter(a => !a.noParty).map(a => ({ a, g: me[a.k] - p[a.k] })).sort((u, v) => Math.abs(v.g) - Math.abs(u.g));
+    const why = gaps.filter(g => Math.abs(g.g) >= 0.25).slice(0, 2).map((g, j) => `${esc(g.a.short)}에서는 ${j ? '' : '이 선택들이 '}더 ${esc(g.g > 0 ? g.a.hi : g.a.lo)} 쪽`).join(', ');
+    h += TX(esc(p.name), 860, y, 16, red || 'b') + BOX(1050, y + 10, 300, 4, 'track') + BOX(1050, y + 10, Math.min(300, p.d * 150), 4, red || 'white') + TX(p.d.toFixed(2), 1360, y, 15, red, 50) + TX((why || '세 축 모두 가깝다') + '.', 1430, y + 1, 14, 'g', 390);
+  });
+  h += TX(esc(L.source), 860, 920, 13, 'g', 960) + BOX(100, 972, 1720, 1, 'hair') + `<div class="a links" style="left:${PX(1500)};top:${PX(986)};width:${PX(320)}"><button class="lnk" data-go="back">결산으로 돌아가기 ▸</button></div>`;
+  show('crit', h);
+  $('#panel').onclick = e => { if (e.target.closest('.lnk')) result(); };
 }
 function quiz(i = 0, sel = -1, done = false) {           // 확인 문제: 듀오링고 식 한 문제씩 (피그마 31:3·31:40·31:80). 점수는 남기지 않는다
   const Q = D.quiz || [], q = Q[i]; if (!q) return result();

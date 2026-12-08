@@ -162,9 +162,9 @@ button:hover,button:focus-visible{background:#fff;color:#000;outline:none}
 @keyframes meterup{0%{transform:scale(1)}20%{transform:scale(1.08);background:#300a}100%{transform:scale(1)}}
 
 /* ── 최종 결산: 스토리 트리 (피그마 29:3, 1920 기준 좌표를 cqw로) ── */
-#panel.tree{padding:0;overflow:hidden;background:#0a0b0d;color:#fff;font-size:.68cqw;line-height:1.3}
-#panel.tree .bg{position:absolute;inset:0;background:center/cover;opacity:.14}
-#panel.tree .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a0b0d33,#0a0b0df2)}
+#panel.tree,#panel.fin,#panel.crit{padding:0;overflow:hidden;background:#0a0b0d;color:#fff;font-size:.68cqw;line-height:1.3}
+#panel.tree .bg,#panel.fin .bg,#panel.crit .bg{position:absolute;inset:0;background:center/cover;opacity:.14}
+#panel.tree .bg::after,#panel.fin .bg::after,#panel.crit .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a0b0d33,#0a0b0df2)}
 #panel.tree svg{position:absolute;inset:0;width:100%;height:100%;background:none;border:none}
 #panel.tree header{position:absolute;left:5.2cqw;right:5.2cqw;top:2.7cqw;height:4cqw}
 #panel.tree header small{display:block;font-size:.73cqw;color:#9a9a9a}
@@ -190,8 +190,8 @@ button:hover,button:focus-visible{background:#fff;color:#000;outline:none}
 #panel.tree footer{position:absolute;left:5.2cqw;right:5.2cqw;top:50.6cqw;border-top:1px solid #2e2e2e;padding-top:1cqw;display:flex;align-items:center;gap:2cqw}
 #panel.tree footer b{font-size:1.04cqw;font-weight:700}
 #panel.tree footer span{font-size:.78cqw;color:#9a9a9a;flex:1}
-#panel.tree .lnk{min-width:0;background:none;border:none;padding:.2em .4em;font-size:1.04cqw;font-weight:500;color:#fff}
-#panel.tree .lnk:hover{color:#e04a3a;background:none}
+#panel.tree .lnk,#panel.fin .lnk,#panel.crit .lnk{min-width:0;background:none;border:none;padding:.2em .4em;font-size:1.04cqw;font-weight:500;color:#fff}
+#panel.tree .lnk:hover,#panel.fin .lnk:hover,#panel.crit .lnk:hover{color:#e04a3a;background:none}
 
 /* ── 확인 문제: 듀오링고 식 (피그마 31:3·31:40·31:80, 1920 기준 → cqw) ── */
 #panel.quiz{padding:0;overflow:hidden;background:#0a0b0d;color:#fff}
@@ -256,3 +256,18 @@ button:hover,button:focus-visible{background:#fff;color:#000;outline:none}
 #flash .h span{flex:1;background:#f5f2ec;color:#141414;font-size:1.75cqw;font-weight:700;line-height:1.3;padding:.55cqw 1.4cqw;display:flex;align-items:center}
 #flash .s{background:#141414e0;color:#fff;font-size:1.25cqw;line-height:1.4;padding:.5cqw 1.4cqw .55cqw 8.1cqw;box-shadow:inset 6.7cqw 0 0 #c8322b59}
 @media (prefers-reduced-motion:reduce){#flash{transition:opacity .3s;transform:none}}
+
+/* 결산 13 · 판단 기준 13-B (피그마 38:2 · 42:2): 자리는 전부 1920 기준 px → cqw 로 인라인 */
+#panel.fin .a,#panel.crit .a{position:absolute;line-height:1.35;white-space:nowrap;color:#fff}
+#panel.fin .a[style*="width"],#panel.crit .a[style*="width"]{white-space:normal;word-break:keep-all}
+#panel.fin .b,#panel.crit .b{font-weight:700}#panel.fin .m,#panel.crit .m{font-weight:500}
+#panel.fin .g,#panel.crit .g{color:#9a9a9a}#panel.fin .l,#panel.crit .l{color:#ddd}#panel.fin .red,#panel.crit .red{color:#e04a3a}
+#panel.fin .huge{line-height:1.1;letter-spacing:-.02em}
+#panel.fin .bx,#panel.crit .bx{display:block}
+#panel.fin .bx.track,#panel.crit .bx.track{background:#2a2a2a}#panel.fin .bx.hair,#panel.crit .bx.hair{background:#2e2e2e}
+#panel.fin .bx.red,#panel.crit .bx.red,#panel.fin .dot.red{background:#e04a3a}#panel.fin .bx.white,#panel.crit .bx.white,#panel.fin .dot.white,#panel.crit .dot.white{background:#fff}
+#panel.fin .dot,#panel.crit .dot{display:block;border-radius:50%}
+#panel.fin .links,#panel.crit .links{display:flex;justify-content:flex-end;gap:2.2cqw}
+#panel.fin .links .lnk,#panel.crit .links .lnk{font-size:1.04cqw;padding:0}
+#panel.crit .one{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+#panel.crit .lnk.a{min-width:0;background:none;border:none;padding:0;color:#fff;line-height:1.35}
