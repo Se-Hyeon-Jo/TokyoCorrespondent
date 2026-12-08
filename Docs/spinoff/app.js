@@ -7,7 +7,8 @@ let D, flow = [], S, timers = [], waiting = null;
 const fresh = () => ({ i: 0, score: D.config.start, log: [], flags: [], picks: {}, effects: { support: 0, economy: 0, korea: 0, world: 0 }, shown: [] });
 const SPEED = location.search.includes('fast') ? 0.03 : 1;   // ?fast : 시험 재생(자막 시간 단축)
 const at = (sec, f) => timers.push(setTimeout(f, sec * 1000 * SPEED));
-const clear = () => { timers.forEach(clearTimeout); timers = []; waiting = null; AU.gen = (AU.gen || 0) + 1; };   // gen: 장면·줄이 바뀐 뒤 늦게 도착한 효과음은 버린다
+let ticks = [];
+const clear = () => { timers.forEach(clearTimeout); timers = []; ticks.forEach(clearInterval); ticks = []; waiting = null; AU.gen = (AU.gen || 0) + 1; };   // gen: 장면·줄이 바뀐 뒤 늦게 도착한 효과음은 버린다
 const has = f => f[0] === '!' ? !S.flags.includes(f.slice(1)) : S.flags.includes(f);
 const meter = (show = true) => {                              // 항상 보이는 의심 게이지 (0~100, 탈출선 눈금)
   const m = $('#meter'); if (!m) return; const v = Math.max(0, Math.min(100, S ? S.score : 0));
@@ -78,9 +79,9 @@ async function auLoop(slot, name, bus, vol, xf) {              // 음악·환경
 }
 const music = id => auLoop('music', id ? AUD().music[id] || null : null, 'music', 1, 2.5);          // id: 'calm'|'tense'|'storm'|'end'|null(끔)
 const amb = (id, vol = 1) => auLoop('amb', id ? AUD().amb[id] || null : null, 'amb', vol, 1);
-async function sfx(id, vol = 1) {
+async function sfx(id, vol = 1, rate = 1) {
   if (!AU.ctx) return; const g0 = AU.gen; const d = await auBuf(AUD().sfx[id]); if (!d || AU.gen !== g0) return;
-  const s = AU.ctx.createBufferSource(); s.buffer = d; const g = AU.ctx.createGain(); g.gain.value = vol; s.connect(g); g.connect(AU.bus.sfx); s.start();
+  const s = AU.ctx.createBufferSource(); s.buffer = d; s.playbackRate.value = rate; const g = AU.ctx.createGain(); g.gain.value = vol; s.connect(g); g.connect(AU.bus.sfx); s.start(); return s;
 }
 function voice(line, cb) {                              // 일본어 음성: 있으면 틀고, 길이를 알려 준다 (없으면 null)
   const f = D.voice && D.voice[line]; if (!f || !AU.ctx) return cb(null);
@@ -88,6 +89,15 @@ function voice(line, cb) {                              // 일본어 음성: 있
 }
 const stopVoice = () => { if (AU.voice) { try { AU.voice.stop(); } catch (e) {} AU.voice = null; } };
 const preVoice = sc => { if (!AU.ctx || !sc || !D.voice) return; [...(sc.subs || []), ...(sc.variants || []).flatMap(v => v.subs || [])].forEach(l => D.voice[l] && auBuf(D.voice[l])); };
+// 경보: 여러 휴대폰이 엇갈려 울리듯 반복하고 화면이 붉게 깜박인다. stop()까지 계속
+let ALARM = null;
+function alarm(a) {
+  stopAlarm(); const live = [], st = $('#stage'); st.classList.add('alarm');
+  const ring = () => { [[0, 1, a.vol], [0.35, 1.06, a.vol * 0.7], [0.8, 0.94, a.vol * 0.55]].slice(0, a.phones || 3).forEach(([d, r, v]) => setTimeout(() => sfx(a.sfx, v, r).then(x => x && live.push(x)), d * 1000)); };
+  ring(); const id = setInterval(ring, a.every * 1000);   // 자막 넘김(clear)에도 끊기지 않게 ticks에 넣지 않는다
+  ALARM = { stop() { clearInterval(id); live.forEach(x => { try { x.stop(); } catch (e) {} }); st.classList.remove('alarm'); } };
+}
+function stopAlarm() { if (ALARM) { ALARM.stop(); ALARM = null; } }
 const duck = on => { if (AU.bus) fade(AU.bus.music, on ? AU.MUSIC * 0.5 : AU.MUSIC, 0.6); };      // 자막이 떠 있는 동안 음악을 절반으로
 function auScene(sc) {                                        // 장면에 적힌 음악·환경음. 안 적혀 있으면 앞 장면 것이 이어진다
   if (!AU.ctx) return; preVoice(sc);
@@ -98,7 +108,7 @@ const auPre = scs => { if (!AU.ctx) return; scs.filter(Boolean).forEach(sc => { 
 addEventListener('pointerdown', () => { if (!auInit()) return; AU.ctx.resume(); if ($('#menu').classList.contains('on')) music('title'); }, { once: true });
 
 // ── 타이틀 ──
-function menu() {
+function menu() { stopAlarm();
   if (D) meter(false);
   clear(); S = null;
   $('#panel').className = ''; $('#choice').className = ''; $('#stage').innerHTML = ''; $('#sub').textContent = ''; $('#tag').textContent = $('#date').textContent = '';
@@ -115,7 +125,7 @@ function menu() {
   enqueue(D.opening.slice(0, 2), m.querySelector('video'));   // 제목을 보는 동안 첫 두 장면 영상을 미리 받아 둔다 (처음 켤 때 걸어가는 장면이 늦게 나오던 것)
   m.onclick = e => {
     const go = e.target.dataset.go; if (!go) return;
-    if (go === 'start' && saved && !confirm('저장된 진행이 지워집니다. 처음부터 시작할까요?')) return;
+    if (go === 'start' && saved && !e.target.dataset.sure) { e.target.dataset.sure = 1; e.target.textContent = '한 번 더 누르면 처음부터 (저장 지워짐)'; return; }   // confirm()은 막힌 브라우저가 있어 화면 안에서 확인
     m.className = '';
     m.querySelectorAll('video').forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); });   // 제목 영상 내려받기를 멈춰 첫 장면에 회선을 양보
     if (go === 'resume') { S = JSON.parse(saved); buildFlow(); const j = S.id ? flow.findIndex(s => s.id === S.id) : S.i; play(j >= 0 ? j : flow.findIndex(s => s.type === 'ending')); return; }
@@ -128,7 +138,7 @@ function menu() {
 
 // ── 재생 ──
 function play(i) {
-  clear();
+  clear(); stopAlarm();
   $('#choice').className = ''; $('#panel').className = ''; $('#signal').className = '';
   if (i >= flow.length) return menu();
   let sc = flow[i];
@@ -185,6 +195,8 @@ function media(sc, cls = '', onShow) {
   if (sc.video) {
     v = pre[sc.video] || preload(sc) || pre[sc.video]; delete pre[sc.video];
     v.loop = !!sc.loop; v.muted = !SOUND; v.volume = 1; w.appendChild(v);
+    const toImg = () => { if (!sc.img || !v.parentNode) return; const im = new Image(); im.className = `cam-${sc.cam || 'push'}`; im.alt = ''; im.onerror = ph; im.src = `media/${sc.img}`; v.replaceWith(im); };   // 영상이 없으면 그림으로
+    if (v.error || v.networkState === 3) toImg(); else v.addEventListener('error', toImg, { once: true });
     if (!sc.loop) {
       v.ontimeupdate = () => { const r = v.duration - v.currentTime; if (r < 1.2) v.volume = Math.max(0, r / 1.2); };   // 끝나기 전 소리 줄이기
       v.onended = () => v.classList.add('held');                                                                      // 마지막 프레임에서 천천히 줌
@@ -212,11 +224,12 @@ function shot(sc) {
   let n = 0;
   const fx = k => (sc.sfx || []).filter(x => (x[1] ?? 0) === k).forEach(x => sfx(x[0], x[2]));   // sfx: [[이름, 자막 번호, 음량]] — 그 자막이 뜰 때 울린다 (-1 = 장면 시작)
   const step = () => {
-    if (n >= subs.length) { say(''); return sc.fork ? fork(sc) : at(sc.hold ?? 1.2, next); }
+    if (n >= subs.length) { say(''); return sc.fork ? fork(sc) : sc.quick ? quick(sc) : at(sc.hold ?? 1.2, next); }
     fx(n); const line = subs[n++]; say(line); waiting = step;
     voice(line, d => hold(line, step, d ? Math.max(d.duration + 0.5, 1.2 + line.length * 0.04) : undefined));   // 음성이 있으면 음성 길이만큼
   };
   media(sc, '', () => {                                   // 영상이 실제로 보이는 순간부터 시계를 센다 (받는 중이면 그만큼 늦게)
+    if (sc.alarm) at(sc.alarm.at ?? 0, () => alarm(sc.alarm));
     fx(-1); (sc.sfx || []).forEach(x => typeof x[1] === 'string' && x[1][0] === '@' && at(+x[1].slice(1), () => sfx(x[0], x[2])));   // '@4' = 장면 시작 4초 뒤
     if (sc.cut) at(sc.cut, next);                        // cut: 영상 몇 초에서 자막과 상관없이 다음 장면으로
     at(sc.delay ?? 1, step);
@@ -262,12 +275,14 @@ function fork(sc) {
     ${f.brief.map(b => `<h4>${esc(b.h)}</h4><p>${esc(b.p)}</p>`).join('')}<p class="src">${esc(kdate(f.date))} 시점의 자료. 근거 자료는 이 장이 끝난 뒤에 볼 수 있다.</p><button class="close" type="button">닫기</button></div>` : '';
   c.innerHTML = brief + `${f.voices?.length ? `<div class="voices">${voicesHtml(f)}</div>` : ''}<div class="q">${esc(f.question || '')}${brief ? '<button class="info" type="button">상황 자료 보기</button>' : ''}</div>` + f.options.map(o => `<button data-o="${o.id}">${esc(o.line)}</button>`).join('');
   c.className = 'on'; c.querySelector('button[data-o]').focus();
+  const clk = f.clock ? startClock(c, f.clock) : null;   // 남은 시간 시계 (예: ISIL 72시간)
   const wasMusic = AU.musicId; if (AU.ctx && AUD().music.tense) { sfx('ui-open', 0.5); music('tense'); }
   const bx = c.querySelector('.brief');
-  if (bx) { c.querySelector('.info').onclick = () => { bx.hidden = false; bx.querySelector('.close').focus({ preventScroll: true }); bx.scrollTop = 0; }; bx.querySelector('.close').onclick = () => { bx.hidden = true; c.querySelector('button[data-o]').focus(); }; }
+  if (bx) { c.querySelector('.info').onclick = () => { clk?.cost(); bx.hidden = false; bx.querySelector('.close').focus({ preventScroll: true }); bx.scrollTop = 0; }; bx.querySelector('.close').onclick = () => { bx.hidden = true; c.querySelector('button[data-o]').focus(); }; }
   enqueue([...f.options.map(o => o.then && D.branches[o.then[0]]), flow[S.i + 1]]);   // 고르는 동안 각 선택지의 첫 장면을 받아 둔다
   c.onclick = e => {
     const o = f.options.find(x => x.id === e.target.dataset.o); if (!o) return;
+    const left = clk ? clk.stop() : null;
     c.className = ''; c.onclick = null; sfx('ui-select', 0.6); if (AU.ctx) auLoop('music', wasMusic, 'music', 1, 2.5);
     const w = D.config.weights[f.type][o.grade] ?? 0;
     S.score += w; S.picks[f.id] = o.id; S.log.push({ fork: f.id, opt: o.id, grade: o.grade, delta: w, score: S.score });
@@ -276,11 +291,46 @@ function fork(sc) {
     Object.entries(o.effects || {}).forEach(([k, v]) => S.effects[k] = (S.effects[k] || 0) + v);
     if (o.then) flow.splice(S.i + 1, 0, ...o.then.map(id => branchScene(id, sc)));
     const lines = [o.react].filter(Boolean);
+    if (clk && left <= f.clock.late) { bump(f.clock.penalty); lines.unshift(f.clock.lateLine.replace('{h}', Math.round(f.clock.from - left))); }
     const sig = D.config.signals.find(s => S.score >= s.at && !S.shown.includes(s.at));
     if (sig) { S.shown.push(sig.at); at(lines.length ? 3 : 1, () => { $('#signal').textContent = sig.text; $('#signal').className = 'on'; }); }
     let n = 0; const step = () => { if (n >= lines.length) { say(''); return at(sig ? 4 : 1, next); } const l = lines[n++]; say(l); hold(l, step, 4.5); };
     step();
   };
+}
+
+
+// ── 시간 압박 ──
+function bump(w) {                                       // 의심을 w만큼 올린다(게이지 흔들림·소리 포함)
+  if (!w) return; S.score += w; meter();
+  const m = $('#meter'); m.classList.remove('up'); void m.offsetWidth; m.classList.add('up'); sfx(S.score > D.config.escape ? 'meter-over' : 'meter-up', 0.5);
+}
+function startClock(c, k) {                               // 갈림길 위 남은 시간. 실제 1초 = 게임 k.rate분, 상황 자료를 열 때마다 k.cost시간
+  let left = k.from * 60; const el = document.createElement('div'); el.className = 'clock';
+  const draw = () => { const h = Math.floor(left / 60), m = Math.floor(left % 60); el.innerHTML = `<small>${esc(k.label)}</small><b>${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}</b>`; el.classList.toggle('low', left <= k.late * 60); };
+  draw(); c.prepend(el);
+  const id = setInterval(() => { left = Math.max(0, left - k.rate / 4); draw(); }, 250 * SPEED); ticks.push(id);
+  return {
+    cost() { if (!k.cost) return; left = Math.max(0, left - k.cost * 60); draw(); const t = document.createElement('i'); t.textContent = `−${k.cost}시간`; el.appendChild(t); setTimeout(() => t.remove(), 1600); sfx('clock', 0.5); },
+    stop() { clearInterval(id); el.remove(); return left / 60; },
+  };
+}
+function quick(sc) {                                     // 몇 초 안에 고르는 짧은 결정 (스토리 트리·결산에는 들어가지 않고 의심만 움직인다)
+  const q = sc.quick, c = $('#choice'); let done = false;
+  c.innerHTML = `<div class="q">${esc(q.question)}</div><div class="fuse"><b></b></div>` + q.options.map((o, i) => `<button data-o="${i}">${esc(o.line)}</button>`).join('');
+  c.className = 'on quick'; c.querySelector('button[data-o]').focus();
+  const bar = c.querySelector('.fuse b'); bar.style.transition = `width ${q.sec * SPEED}s linear`; requestAnimationFrame(() => requestAnimationFrame(() => bar.style.width = '0%'));
+  let el = 0; const beep = setInterval(() => { el += 0.5; const late = el >= q.sec - 3; if (late || el % 1 === 0) sfx('clock', late ? 0.6 : 0.35, late ? 1.25 : 1); if (late) c.classList.add('late'); }, 500 * SPEED); ticks.push(beep);
+  const hb = () => sfx('heartbeat', 0.8); hb(); const hbId = setInterval(hb, 3900 * SPEED); ticks.push(hbId);
+  const go = o => {
+    if (done) return; done = true; clearInterval(beep); clearInterval(hbId); stopAlarm(); c.className = ''; c.onclick = null; sfx('ui-select', 0.6);
+    bump(o.delta || 0);
+    const lines = o.react || []; let n = 0;
+    const step = () => { if (n >= lines.length) { say(''); return at(1, next); } const l = lines[n++]; say(l); hold(l, step, 4); };
+    step();
+  };
+  at(q.sec, () => go(q.timeout));
+  c.onclick = e => { const i = e.target.dataset.o; if (i != null) go(q.options[+i]); };
 }
 
 // ── 라운드 끝: 신문 1면 → 갈림길 하나씩(당신의 길 · 아베의 길) ──

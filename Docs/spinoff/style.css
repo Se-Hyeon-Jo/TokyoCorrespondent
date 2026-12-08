@@ -226,3 +226,23 @@ button:hover,button:focus-visible{background:#fff;color:#000;outline:none}
 #panel.quiz .band b{position:absolute;left:17.7cqw;top:1.45cqw;font-size:1.46cqw;font-weight:700;line-height:1.35}
 #panel.quiz .band.ng b{color:#e04a3a}
 #panel.quiz .band p{position:absolute;left:17.7cqw;top:3.65cqw;width:46.9cqw;margin:0;font-size:.885cqw;line-height:1.6;color:#d8d8d8}
+
+/* 시간 압박 */
+#choice .clock{position:absolute;top:6%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;background:#000b;border:1px solid #c33;padding:.4em 1.4em;font-variant-numeric:tabular-nums;text-shadow:none}
+#choice .clock small{font-size:1cqw;color:#e88;letter-spacing:.1em}
+#choice .clock b{font-size:3.2cqw;font-weight:600;color:#fff;letter-spacing:.06em}
+#choice .clock.low b{color:#ff5a5a;animation:blink 1s steps(2) infinite}
+#choice .clock i{position:absolute;right:-5.5em;top:30%;color:#ff5a5a;font-style:normal;font-size:1.4cqw;animation:rise 1.6s ease-out forwards}
+@keyframes rise{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-1.5em)}}
+@keyframes blink{50%{opacity:.45}}
+#choice.quick{background:radial-gradient(ellipse at center,transparent 40%,#5000008c)}
+#choice .fuse{width:46%;height:.7cqw;background:#ffffff22;margin-bottom:1cqw}
+#choice .fuse b{display:block;height:100%;width:100%;background:#ff4a4a}
+
+
+/* 경보 */
+#stage.alarm::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 18cqw #ff0000;animation:alarmPulse .75s ease-in-out infinite}
+@keyframes alarmPulse{0%,100%{opacity:.15}50%{opacity:.75}}
+#choice.quick.late .fuse b{animation:blink .3s steps(2) infinite}
+#choice.quick.late .q{color:#ff8080}
+@media (prefers-reduced-motion:reduce){#stage.alarm::after{animation:none;opacity:.4}}
