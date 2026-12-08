@@ -238,7 +238,7 @@
     "외할아버지 기시 노부스케는 국회를 둘러싼 수십만 명의 함성 속에서 미일 안보조약(日米安保条約) 개정을 밀어붙였다.",
     "소년은 그 집에서 자랐다."
    ],
-   "music": "calm",
+   "music": "epic",
    "sfx": [
     [
      "crowd-cheer",
@@ -317,7 +317,8 @@
    "어떻게든 들키지 않고 아베인 척을 해야 살아남는다.",
    "들킨다면 그대로 아베의 육신에서 빠져나오지 못해, 2022년 7월 8일 나라에서 틀림없이 암살당할 것이다."
   ],
-  "button": "차에 오르기"
+  "button": "차에 오르기",
+  "music": "calm"
  },
  "ending": {
   "nara": [
@@ -865,7 +866,8 @@
    "calm": "bgm-calm.m4a",
    "tense": "bgm-tense.mp3",
    "storm": "bgm-storm.m4a",
-   "end": "bgm-end.m4a"
+   "end": "bgm-end.m4a",
+   "epic": "bgm-epic.m4a"
   },
   "amb": {
    "office": "amb-office.mp3",
@@ -911,6 +913,11 @@
     "u": "https://amachamusic.chagasi.com/music_kanashiminotexture1.html"
    },
    {
+    "t": "배경음악 1곡: 홀스트 「행성」 중 「화성, 전쟁의 신」(1914~16) — 1960~2012 기억 장면",
+    "o": "연주 The United States Air Force Band(1998) · 미국 정부 저작물이라 공공 저작물(퍼블릭 도메인), 작곡도 저작권 만료 · 위키미디어 공용에서 받음",
+    "u": "https://commons.wikimedia.org/wiki/File:Holst-_mars.ogg"
+   },
+   {
     "t": "효과음·환경음 24개(경보음, 지진, 충격, 노크, 차 문, 카메라, 종이, 펜, 건배, 비, 비둘기, 절 종, 환호, 박수, 헬기, 까마귀, 심장 소리, 시계, 결정 버튼, 타자기, 도로, 매미, 에어컨)",
     "o": "効果音ラボ(soundeffect-lab.info) · 상업 이용 무료, 출처 표기 불요, 파일 재배포만 금지(앱·게임에 넣는 것은 허용)",
     "u": "https://soundeffect-lab.info/agreement/"
@@ -926,7 +933,7 @@
     "u": ""
    },
    {
-    "t": "일본어 대사 음성 608줄: 아베 = VOICEVOX:青山龍星, 비서관 = VOICEVOX:剣崎雌雄, 외무성·경산성 담당 = VOICEVOX:麒ヶ島宗麟 (합성 음성, 실제 인물의 목소리가 아님)",
+    "t": "일본어 대사·나레이션 음성 약 700줄: 1960~2012 기억 장면 나레이션 = VOICEVOX:離途, 아베 = VOICEVOX:青山龍星, 비서관 = VOICEVOX:剣崎雌雄, 외무성·경산성 담당 = VOICEVOX:麒ヶ島宗麟 (합성 음성, 실제 인물의 목소리가 아님)",
     "o": "VOICEVOX(voicevox.hiroshiba.jp) · 무료, 「VOICEVOX:캐릭터명」 표기 조건 · 대사는 이 프로젝트에서 한국어 자막을 일본어로 옮긴 것 · 실존 인물 발언이 아니라 교육용 가상 재현임을 밝힘",
     "u": "https://voicevox.hiroshiba.jp/term/"
    }

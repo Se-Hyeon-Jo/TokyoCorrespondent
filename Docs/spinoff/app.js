@@ -238,7 +238,7 @@ function shot(sc) {
 }
 function hold(line, f, dur) {                            // 짧은 줄은 길이만큼 기다렸다 넘기고, 40자 넘는 줄은 클릭할 때까지 둔다
   waiting = f;
-  if (line.length > 40 && SPEED === 1) $('#sub').classList.add('wait');
+  if (dur == null && line.length > 40 && SPEED === 1) $('#sub').classList.add('wait');   // 음성이 있으면 긴 줄도 영화처럼 음성이 끝나면 넘어간다 (클릭하면 바로)
   else at(dur ?? Math.min(8, 1.6 + line.length * 0.06), f);
 }
 function say(line) {
@@ -295,7 +295,7 @@ function fork(sc) {
     if (clk && left <= f.clock.late) { bump(f.clock.penalty); lines.unshift(f.clock.lateLine.replace('{h}', Math.round(f.clock.from - left))); }
     const sig = D.config.signals.find(s => S.score >= s.at && !S.shown.includes(s.at));
     if (sig) { S.shown.push(sig.at); at(lines.length ? 3 : 1, () => { $('#signal').textContent = sig.text; $('#signal').className = 'on'; }); }
-    let n = 0; const step = () => { if (n >= lines.length) { say(''); return at(sig ? 4 : 1, next); } const l = lines[n++]; say(l); hold(l, step, 4.5); };
+    let n = 0; const step = () => { if (n >= lines.length) { say(''); return at(sig ? 4 : 1, next); } const l = lines[n++]; say(l); waiting = step; const k = l.split('\n')[0]; AU.voiceLine = k; voice(k, d => hold(l, step, d ? Math.max(d.duration + 1, 4.5) : 4.5)); };   // 반응 멘트에도 음성 (첫 줄)
     step();
   };
 }
@@ -327,7 +327,7 @@ function quick(sc) {                                     // 몇 초 안에 고�
     if (done) return; done = true; clearInterval(beep); clearInterval(hbId); stopAlarm(); c.className = ''; c.onclick = null; sfx('ui-select', 0.6);
     bump(o.delta || 0);
     const lines = o.react || []; let n = 0;
-    const step = () => { if (n >= lines.length) { say(''); return at(1, next); } const l = lines[n++]; say(l); hold(l, step, 4); };
+    const step = () => { if (n >= lines.length) { say(''); return at(1, next); } const l = lines[n++]; say(l); waiting = step; voice(l, d => hold(l, step, d ? Math.max(d.duration + 0.8, 4) : 4)); };
     step();
   };
   at(q.sec, () => go(q.timeout));
