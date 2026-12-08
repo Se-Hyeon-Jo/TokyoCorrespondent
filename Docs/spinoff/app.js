@@ -19,13 +19,14 @@ const kdate = d => d ? d.replace(/(\d+)-(\d+)-(\d+)/, (_, y, m, dd) => `${y}년 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const src = ids => (ids || []).map(id => D.sources[id] ? `<a href="${esc(D.sources[id].u)}" target="_blank" rel="noopener">${esc(D.sources[id].t)}</a>` : `<span class="src">[출처 미확인: ${esc(id)}]</span>`).join(' · ');
 
+const VQ = (() => { const v = document.currentScript && new URL(document.currentScript.src).searchParams.get('v'); return v ? `?v=${v}` : ''; })();   // 배포 꼬리표(app.js?v=…)를 데이터 파일에도 붙여, 배포 뒤에도 옛 장면 순서가 캐시로 남지 않게
 async function load() {
   const names = ['common', 'round1', 'round2', 'round3', 'round4'];
-  const files = await Promise.all(names.map(n => fetch(`data/${n}.json`).then(r => r.json())));
+  const files = await Promise.all(names.map(n => fetch(`data/${n}.json${VQ}`).then(r => r.json())));
   const [common, ...rounds] = files;
-  const db = await fetch('data/sources-db.json').then(r => r.json()).catch(() => []);
+  const db = await fetch(`data/sources-db.json${VQ}`).then(r => r.json()).catch(() => []);
   D = { ...common, rounds, sources: {} };
-  D.voice = await fetch('data/voice.json').then(r => r.json()).catch(() => ({}));   // 자막 한 줄 → 일본어 음성 파일
+  D.voice = await fetch(`data/voice.json${VQ}`).then(r => r.json()).catch(() => ({}));   // 자막 한 줄 → 일본어 음성 파일
   db.forEach(r => D.sources[r.id] = r);                       // 기존 출처 DB (759건 중 2012~2022)
   files.forEach(f => Object.assign(D.sources, f.sources || {})); // 새로 조사한 출처
   D.branches = Object.assign({}, ...files.map(f => f.branches || {}));
