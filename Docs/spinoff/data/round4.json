@@ -666,6 +666,21 @@
       "music": "calm"
     },
     {
+      "id": "r4-record",
+      "type": "record",
+      "date": "2020-08-24",
+      "img": "r3-kantei2.jpg",
+      "cam": "push",
+      "place": "총리관저 복도",
+      "record": {
+        "title": "연속 재임 일수 역대 최장",
+        "from": 2798,
+        "to": 2799,
+        "unit": "일",
+        "note": "외종조부 사토 에이사쿠(佐藤栄作)의 2,798일을 넘어서다 · 1964–1972"
+      }
+    },
+    {
       "id": "r4-f4",
       "type": "shot",
       "date": "2020-08-28",

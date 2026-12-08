@@ -156,6 +156,7 @@ function play(i) {
   $('#vignette').className = S.score >= D.config.signals[2].at ? 'on' : '';
   if (sc.type === 'text') return textScene(sc);
   if (sc.type === 'roundtitle') return roundTitle(sc);
+  if (sc.type === 'record') return record(sc);
   if (sc.type === 'round_end') return roundEnd(sc);
   if (sc.type === 'ending') { const list = S.score <= D.config.escape ? D.ending.escape : D.ending.death; flow.splice(i, 1, ...list.map(x => ({ ...x, group: 'ending' }))); return play(i); }
   if (sc.type === 'result') return result();
@@ -263,6 +264,20 @@ function textScene(sc) {
   d.innerHTML = `<p>${esc(sc.lines.join('\n'))}</p><button>${esc(sc.button || '다음')}</button>`;   // 단추를 글 아래에 같이 둔다 (글이 길어도 안 가림)
   d.querySelector('button').onclick = next; $('#stage').appendChild(d); d.querySelector('button').focus();
   $('#date').textContent = ''; $('#tag').textContent = ''; $('#choice').className = '';
+}
+function record(sc) {                                      // 기록 창: 그림 위에 「기록」 카드 하나(자막 없음). 숫자가 하루 넘어가고 플래시·박수, 누르면 다음 장면 (예: 2020.8.24 연속 재임 역대 최장)
+  media(sc); say('');
+  $('#date').textContent = kdate(sc.date); const tag = $('#tag'); tag.textContent = sc.tag ?? ''; tag.className = '';
+  const r = sc.record, n = x => Number(x).toLocaleString('ko-KR'), d = document.createElement('div'); d.className = 'record';
+  d.innerHTML = `<div class="flash"></div><div class="card"><span class="kicker">${esc(r.kicker || '기록')}</span><h2>${esc(r.title)}</h2><div class="rule"></div><div class="days"><span>${n(r.from)}</span><small>${esc(r.unit || '')}</small></div><div class="vs">${esc(r.note || '')}</div></div>`;
+  $('#stage').appendChild(d); requestAnimationFrame(() => d.classList.add('on'));
+  const N = d.querySelector('.days span'), F = d.querySelector('.flash');
+  const flash = () => { F.classList.remove('go'); void F.offsetWidth; F.classList.add('go'); };
+  sfx('applause', 0.6);
+  at(1.9, () => { N.textContent = n(r.to); N.parentNode.classList.add('tick'); flash(); sfx('camera-burst', 0.5); });   // 하루 넘어가는 순간
+  [2.3, 2.7, 3.4].forEach(t => at(t, flash));                                                                        // 이어지는 카메라 플래시
+  const close = () => { waiting = null; d.classList.remove('on'); hushSfx(); setTimeout(() => d.remove(), 800); at(0.7, next); };
+  at(1.2, () => { waiting = close; });                     // 숫자가 넘어가기 전에 실수로 넘기지 않게 잠깐 뒤부터 누를 수 있다
 }
 function roundTitle(sc) {
   media(sc);

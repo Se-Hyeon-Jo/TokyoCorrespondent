@@ -272,3 +272,21 @@ button:hover,button:focus-visible{background:#fff;color:#000;outline:none}
 #panel.fin .links .lnk,#panel.crit .links .lnk{font-size:1.04cqw;padding:0}
 #panel.crit .one{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
 #panel.crit .lnk.a{min-width:0;background:none;border:none;padding:0;color:#fff;line-height:1.35}
+
+/* ── 기록 창 (type: record): 그림을 어둡게 하고 가운데 「기록」 카드. 숫자가 하루 넘어가며 플래시 ── */
+#stage .record{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .8s;background:radial-gradient(ellipse at 50% 45%,#0006 0,#000c 75%)}
+#stage .record.on{opacity:1}
+#stage .record .flash{position:absolute;inset:0;background:#fff;opacity:0}
+#stage .record .flash.go{animation:recFlash .45s ease-out}@keyframes recFlash{0%{opacity:.75}100%{opacity:0}}
+#stage .record .card{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:60cqw;text-align:center}
+#stage .record .card>*{opacity:0;transform:translateY(.8cqw);transition:opacity .9s,transform .9s}
+#stage .record.on .card>*{opacity:1;transform:none}
+#stage .record.on .card>:nth-child(2){transition-delay:.3s}#stage .record.on .card>:nth-child(3){transition-delay:.6s}#stage .record.on .card>:nth-child(4){transition-delay:.9s}#stage .record.on .card>:nth-child(5){transition-delay:1.4s}
+#stage .record .kicker{display:inline-block;font-size:1.15cqw;font-weight:700;letter-spacing:.35em;color:#fff;background:#c0392b;padding:.35em .6em .35em .95em}
+#stage .record h2{margin:1.4cqw 0 0;font-family:"Noto Serif KR","Apple Myungjo",Batang,serif;font-size:3.4cqw;font-weight:700;letter-spacing:.04em}
+#stage .record .rule{height:1px;margin:1.4cqw auto;width:0;background:linear-gradient(90deg,transparent,#d8c08a,transparent);transition:width 1.4s .5s}
+#stage .record.on .rule{width:70%}
+#stage .record .days{font-family:"Noto Serif KR","Apple Myungjo",Batang,serif;font-size:8.4cqw;font-weight:900;line-height:1;color:#f1e6c8;text-shadow:0 0 2cqw #d8c08a55;font-variant-numeric:tabular-nums}
+#stage .record .days small{font-size:.32em;font-weight:500;margin-left:.15em;color:#ddd}
+#stage .record .days.tick{animation:recTick .5s cubic-bezier(.2,1.6,.4,1)}@keyframes recTick{0%{transform:scale(1.18);color:#fff}100%{transform:none}}
+#stage .record .vs{margin-top:1.4cqw;font-size:1.35cqw;color:#bbb}
