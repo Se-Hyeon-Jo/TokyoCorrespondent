@@ -176,15 +176,15 @@ function preload(sc) {
 function enqueue(scs, current) {                       // current: 지금 화면의 영상 (다 받아진 뒤에 줄을 시작)
   queue = scs.filter(s => s && (s.video || s.img));
   const keep = new Set(queue.map(s => s.video));
-  for (const k in pre) if (!keep.has(k) && pre[k] !== busy) { pre[k].removeAttribute('src'); pre[k].load(); delete pre[k]; }   // 안 쓸 것은 내려받기 중단
+  for (const k in pre) if (!keep.has(k)) { if (pre[k] === busy) busy = null; pre[k].removeAttribute('src'); pre[k].load(); delete pre[k]; }   // 안 쓸 것은 내려받기 중단. 받는 중인 것도 끊는다: 건너뛰기·이어하기 뒤 옛 미리받기가 계속 받아져 지금 영상이 3~4초씩 멈추던 것 (2026-12-09)
   if (current) track(current); else pump();
 }
-function track(v) {                                    // v가 끝까지 받아지면(신호가 없어도 8초 뒤엔) 다음 것을 받는다
+function track(v) {                                    // v가 끝까지 받아지거나 브라우저가 받기를 멈추면(suspend) 다음 것을 받는다. 예전엔 8초가 지나면 무조건 다음 것을 받기 시작해, 덜 받은 지금 영상과 회선을 나눠 쓰다 멈췄다 (2026-12-09)
   busy = v;
   const done = () => { if (busy !== v) return; busy = null; v.removeEventListener('progress', check); pump(); };
   const check = () => { if (v.duration && v.buffered.length && v.buffered.end(v.buffered.length - 1) >= v.duration - 0.3) done(); };
-  v.addEventListener('progress', check); v.addEventListener('error', done, { once: true });
-  setTimeout(done, 8000); check();
+  v.addEventListener('progress', check); v.addEventListener('error', done, { once: true }); v.addEventListener('suspend', done, { once: true });
+  setTimeout(done, 20000); check();   // 20초: 신호가 끝내 안 올 때만
 }
 function pump() {
   if (busy) return;
@@ -193,7 +193,7 @@ function pump() {
   track(preload(sc));
 }
 
-const hush = v => { let k = 10; const t0 = v.volume, iv = setInterval(() => { v.volume = Math.max(0, t0 * --k / 10); if (!k) { clearInterval(iv); v.pause(); } }, 80); };   // 앞 장면 영상 소리를 0.8초에 걸쳐 줄이고 멈춤 (빨리 넘길 때 겹치던 것)
+const hush = v => { let k = 10; const t0 = v.volume, iv = setInterval(() => { v.volume = Math.max(0, t0 * --k / 10); if (!k) { clearInterval(iv); v.pause(); setTimeout(() => { v.removeAttribute('src'); v.load(); }, 500); } }, 80); };   // 앞 장면 영상 소리를 0.8초에 걸쳐 줄이고 멈춤 (빨리 넘길 때 겹치던 것). 새 장면이 다 덮은 뒤(1.3초)엔 내려받기도 끊는다: 덜 받은 채 넘긴 영상이 뒤에서 회선을 나눠 써 지금 영상이 멈추던 것 (2026-12-09)
 function media(sc, cls = '', onShow) {
   const w = document.createElement('div'); w.className = 'shot';
   const ph = () => { const d = document.createElement('div'); d.className = 'ph'; d.innerHTML = `${esc(sc.place || '')}\n<small>${esc(sc.id)}</small>`; w.replaceChildren(d); };
@@ -262,7 +262,7 @@ function textScene(sc) {
   media({ ...sc, img: sc.img, cam: 'drift' }); say('');   // 앞 장면 자막을 걷는다
   const d = document.createElement('div'); d.className = 'text-scene fade';
   d.innerHTML = `<p>${esc(sc.lines.join('\n'))}</p><button>${esc(sc.button || '다음')}</button>`;   // 단추를 글 아래에 같이 둔다 (글이 길어도 안 가림)
-  d.querySelector('button').onclick = next; $('#stage').appendChild(d); d.querySelector('button').focus();
+  d.querySelector('button').onclick = e => { e.stopPropagation(); next(); }; $('#stage').appendChild(d); d.querySelector('button').focus();   // stopPropagation: 클릭이 #stage까지 올라가 advance()로 다음 장면(1장 제목)까지 0.01초 만에 넘기던 것 (2026-12-09)
   $('#date').textContent = ''; $('#tag').textContent = ''; $('#choice').className = '';
 }
 function record(sc) {                                      // 기록 창: 그림 위에 「기록」 카드 하나(자막 없음). 숫자가 하루 넘어가고 플래시·박수, 누르면 다음 장면 (예: 2020.8.24 연속 재임 역대 최장)
@@ -287,18 +287,19 @@ function roundTitle(sc) {
 }
 
 // ── 갈림길 ──
+const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };   // 선택지 순서 섞기: 데이터는 늘 A(아베의 답)가 맨 위라 그대로 두면 답이 보인다 (12/7 수정 목록의 보류 항목, 2026-12-09)
 const voicesHtml = f => (f.voices || []).map(v => `<p><b class="${v.side === '찬' ? 'pro' : 'con'}">${esc(v.side)}</b><span>${esc(v.who)}</span> ${esc(v.line)}</p>`).join('');
 function fork(sc) {
   const f = sc.fork; const c = $('#choice'); waiting = null;   // 갈림길이 뜬 뒤 바탕을 눌러도 앞 자막 단계가 다시 돌지 않게
   // 상황 자료: 갈림길 위에 뜨는 작은 상자 (제도·경위·구도). 아베의 실제 결정은 적지 않는다
   const brief = f.brief?.length ? `<div class="brief" hidden><h3>${esc(f.name)}${f.ja ? ` <span class="ja">(${esc(f.ja)})</span>` : ''}</h3>
     ${f.brief.map(b => `<h4>${esc(b.h)}</h4><p>${esc(b.p)}</p>`).join('')}<p class="src">${esc(kdate(f.date))} 시점의 자료. 근거 자료는 이 장이 끝난 뒤에 볼 수 있다.</p><button class="close" type="button">닫기</button></div>` : '';
-  c.innerHTML = brief + `${f.voices?.length ? `<div class="voices">${voicesHtml(f)}</div>` : ''}<div class="q">${esc(f.question || '')}${brief ? '<button class="info" type="button">상황 자료 보기</button>' : ''}</div>` + f.options.map(o => `<button data-o="${o.id}">${esc(o.line)}</button>`).join('');
-  c.className = 'on'; c.querySelector('button[data-o]').focus();
+  c.innerHTML = brief + `${f.voices?.length ? `<div class="voices">${voicesHtml(f)}</div>` : ''}<div class="q">${esc(f.question || '')}${brief ? '<button class="info" type="button">상황 자료 보기</button>' : ''}</div>` + mix(f.options).map(o => `<button data-o="${o.id}">${esc(o.line)}</button>`).join('');
+  c.className = 'on';   // 첫 선택지에 초점을 주지 않는다: 첫 줄이 늘 아베의 선택(A)이라 키보드로 넘긴 뒤엔 그것만 흰 상자로 칠해져 답이 보였다 (2026-12-09)
   const clk = f.clock ? startClock(c, f.clock) : null;   // 남은 시간 시계 (예: ISIL 72시간)
   const wasMusic = AU.musicId; if (AU.ctx && AUD().music.tense) { sfx('ui-open', 0.5); music('tense'); }
   const bx = c.querySelector('.brief');
-  if (bx) { c.querySelector('.info').onclick = () => { clk?.cost(); bx.hidden = false; bx.querySelector('.close').focus({ preventScroll: true }); bx.scrollTop = 0; }; bx.querySelector('.close').onclick = () => { bx.hidden = true; c.querySelector('button[data-o]').focus(); }; }
+  if (bx) { c.querySelector('.info').onclick = () => { clk?.cost(); bx.hidden = false; bx.querySelector('.close').focus({ preventScroll: true }); bx.scrollTop = 0; }; bx.querySelector('.close').onclick = () => { bx.hidden = true; }; }
   enqueue([...f.options.map(o => o.then && D.branches[o.then[0]]), flow[S.i + 1]]);   // 고르는 동안 각 선택지의 첫 장면을 받아 둔다
   const L = D.config.limit || {}, lim = f.clock ? 0 : (f.sec ?? L[f.type] ?? 0);   // 실시간 제한(초): 긴 정책 갈림길은 길게, 짧은 습관 질문은 짧게. 72시간 시계가 있는 갈림길은 그 시계만
   const fuse = lim ? startFuse(c, lim) : null;
@@ -360,8 +361,8 @@ function startFuse(c, sec) {                              // 갈림길 위 실�
 }
 function quick(sc) {                                     // 몇 초 안에 고르는 짧은 결정 (스토리 트리·결산에는 들어가지 않고 의심만 움직인다)
   const q = sc.quick, c = $('#choice'); let done = false; waiting = null;
-  c.innerHTML = `<div class="q">${esc(q.question)}</div><div class="fuse"><b></b></div>` + q.options.map((o, i) => `<button data-o="${i}">${esc(o.line)}</button>`).join('');
-  c.className = 'on quick'; c.querySelector('button[data-o]').focus();
+  c.innerHTML = `<div class="q">${esc(q.question)}</div><div class="fuse"><b></b></div>` + mix(q.options.map((o, i) => [o, i])).map(([o, i]) => `<button data-o="${i}">${esc(o.line)}</button>`).join('');
+  c.className = 'on quick';
   const bar = c.querySelector('.fuse b'); bar.style.transition = `width ${q.sec * SPEED}s linear`; requestAnimationFrame(() => requestAnimationFrame(() => bar.style.width = '0%'));
   let el = 0; const beep = setInterval(() => { el += 0.5; const late = el >= q.sec - 3; if (late || el % 1 === 0) sfx('clock', late ? 0.6 : 0.35, late ? 1.25 : 1); if (late) c.classList.add('late'); }, 500 * SPEED); ticks.push(beep);
   const hb = () => sfx('heartbeat', 0.8); hb(); const hbId = setInterval(hb, 3900 * SPEED); ticks.push(hbId);
