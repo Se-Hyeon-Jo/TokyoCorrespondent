@@ -113,7 +113,7 @@ function menu() { stopAlarm();
   if (D) meter(false);
   clear(); S = null;
   $('#panel').className = ''; $('#choice').className = ''; $('#stage').innerHTML = ''; $('#sub').textContent = ''; $('#tag').textContent = $('#date').textContent = '';
-  $('#vignette').className = ''; $('#signal').className = ''; $('#skip').hidden = true;
+  $('#vignette').className = ''; $('#skip').hidden = true;
   const saved = localStorage.getItem(SAVE);
   const m = $('#menu'); m.className = 'on'; if (AU.ctx) { music('title'); amb(null); }
   m.innerHTML = `<div class="bg" style="${D.title.img ? `background-image:url(media/${esc(D.title.img)})` : ''}">${D.title.video ? `<video autoplay muted loop playsinline src="${(D.config.videoBase || 'media/') + esc(D.title.video)}"></video>` : ''}</div>
@@ -140,7 +140,7 @@ function menu() { stopAlarm();
 // ── 재생 ──
 function play(i) {
   clear(); stopAlarm(); $('#flash')?.remove();
-  $('#choice').className = ''; $('#panel').className = ''; $('#signal').className = '';
+  $('#choice').className = ''; $('#panel').className = '';
   if (i >= flow.length) return menu();
   let sc = flow[i];
   if (sc.if && !has(sc.if)) return play(i + 1);                                           // 깃발이 있을 때만 나오는 장면
@@ -289,8 +289,7 @@ function fork(sc) {
     const left = clk ? clk.stop() : null;
     c.className = ''; c.onclick = null; sfx('ui-select', 0.6); if (AU.ctx) auLoop('music', wasMusic, 'music', 1, 2.5);
     const w = D.config.weights[f.type][o.grade] ?? 0;
-    S.score += w; S.picks[f.id] = o.id; S.log.push({ fork: f.id, opt: o.id, grade: o.grade, delta: w, score: S.score });
-    meter(); if (w > 0) { const m = $('#meter'); m.classList.remove('up'); void m.offsetWidth; m.classList.add('up'); sfx(S.score > D.config.escape ? 'meter-over' : 'meter-up', 0.5); }
+    bump(w); S.picks[f.id] = o.id; S.log.push({ fork: f.id, opt: o.id, grade: o.grade, delta: w, score: S.score });
     (o.flags || []).forEach(fl => !S.flags.includes(fl) && S.flags.push(fl));
     Object.entries(o.effects || {}).forEach(([k, v]) => S.effects[k] = (S.effects[k] || 0) + v);
     if (o.then) flow.splice(S.i + 1, 0, ...o.then.map(id => branchScene(id, sc)));
@@ -298,8 +297,8 @@ function fork(sc) {
     if (late) { bump(L.penalty?.[f.type] || 0); lines.unshift(L.lateLine || ''); }   // 시간 초과: 의심이 오르고 비서관이 대신 처리한다
     if (clk && left <= f.clock.late) { bump(f.clock.penalty); lines.unshift(f.clock.lateLine.replace('{h}', Math.round(f.clock.from - left))); }
     const sig = D.config.signals.find(s => S.score >= s.at && !S.shown.includes(s.at));
-    if (sig) { S.shown.push(sig.at); at(lines.length ? 3 : 1, () => { $('#signal').textContent = sig.text; $('#signal').className = 'on'; }); }
-    let n = 0; const step = () => { if (n >= lines.length) { say(''); return o.kr ? flash(o, () => at(sig ? 4 : 1, next)) : at(sig ? 4 : 1, next); } const l = lines[n++]; say(l); waiting = step; const k = l.split('\n')[0]; AU.voiceLine = k; voice(k, d => hold(l, step, d ? Math.max(d.duration + 1, 4.5) : 4.5)); };   // 반응 멘트에도 음성 (첫 줄)
+    if (sig) { S.shown.push(sig.at); lines.push(sig.text); }   // 의심이 선을 넘은 첫 순간: 주위의 반응이 반응 멘트 뒤에 보통 대사(음성)로 이어진다. 옛 화면 위 회색 글씨(#signal)는 없앴다 (2026-12-08)
+    let n = 0; const step = () => { if (n >= lines.length) { say(''); return o.kr ? flash(o, () => at(1, next)) : at(1, next); } const l = lines[n++]; say(l); waiting = step; const k = l.split('\n')[0]; AU.voiceLine = k; voice(k, d => hold(l, step, d ? Math.max(d.duration + 1, 4.5) : 4.5)); };   // 반응 멘트에도 음성 (첫 줄)
     step();
   };
   if (lim) at(lim, () => choose([...f.options].sort((x, y) => String(y.grade).localeCompare(String(x.grade)))[0], true));   // 시간이 다 되면 아베와 가장 먼 쪽(D)으로 처리된다 — 망설임은 아베답지 않다
@@ -311,6 +310,9 @@ function fork(sc) {
 function bump(w) {                                       // 의심을 w만큼 올린다(게이지 흔들림·소리 포함)
   if (!w) return; S.score += w; meter();
   const m = $('#meter'); m.classList.remove('up'); void m.offsetWidth; m.classList.add('up'); sfx(S.score > D.config.escape ? 'meter-over' : 'meter-up', 0.5);
+  if (!S.tipped && !m.hidden) {                           // 게이지가 처음 움직일 때 한 번만: 이 숫자가 무엇이고 선을 넘으면 어떻게 되는지
+    S.tipped = true; const t = document.createElement('span'); t.className = 'tip'; t.textContent = `주위가 당신을 의심한다. ${D.config.escape}을 넘으면 들킨다.`; m.appendChild(t); setTimeout(() => t.remove(), 8000);
+  }
 }
 function startClock(c, k) {                               // 갈림길 위 남은 시간. 실제 1초 = 게임 k.rate분, 상황 자료를 열 때마다 k.cost시간
   let left = k.from * 60; const el = document.createElement('div'); el.className = 'clock';

@@ -28,8 +28,6 @@ body{display:grid;place-items:center;user-select:none;word-break:keep-all;overfl
 #sub .who{color:#fff;font-size:1em;font-weight:400;display:inline}#sub .who::after{content:": "}
 #sub.narr{color:#e0e0e0}
 #sub.wait::after{content:"▸";margin-left:.5em;opacity:.7;animation:blink 1.2s steps(2) infinite}@keyframes blink{50%{opacity:0}}
-#signal{position:absolute;z-index:3;left:8%;right:8%;top:14%;text-align:center;font-size:1.6cqw;color:#bbb;opacity:0;transition:opacity 2s;white-space:pre-line}
-#signal.on{opacity:1}
 #vignette{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 3s;box-shadow:inset 0 0 18cqw 8cqw #000}
 #vignette.on{opacity:1;animation:heart 1.1s ease-in-out infinite}
 @keyframes heart{0%,100%{box-shadow:inset 0 0 18cqw 8cqw #000}12%{box-shadow:inset 0 0 22cqw 11cqw #000}}
@@ -147,7 +145,7 @@ button:hover,button:focus-visible{background:#fff;color:#000;outline:none}
 #panel.det .meter i{display:block;height:.9cqw;background:#2a2a2a;position:relative}
 #panel.det .meter i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:#c0392b;transition:width 1.2s ease-out}
 /* 줄 맞춤: 자막·질문·선택지는 줄 길이를 고르게(마지막 줄에 한두 낱말만 남지 않게), 긴 글은 마지막 줄이 너무 짧지 않게 */
-#sub,#choice .q,#choice button,.roundtitle,#signal{text-wrap:balance}
+#sub,#choice .q,#choice button,.roundtitle{text-wrap:balance}
 #panel p,#panel dd,#panel li,#panel h1,#panel h2,.text-scene p{text-wrap:pretty}
 
 /* 의심 게이지: 날짜 띠 아래 왼쪽, 늘 보임 */
@@ -159,6 +157,8 @@ button:hover,button:focus-visible{background:#fff;color:#000;outline:none}
 #meter i u{position:absolute;top:-.25cqw;bottom:-.25cqw;width:1px;background:#e66;opacity:.9}
 #meter.over i b{background:#c0392b}#meter.over .v{color:#f66}
 #meter.up{animation:meterup 1.2s ease-out}
+#meter .tip{position:absolute;left:0;top:100%;margin-top:.5cqw;white-space:nowrap;background:#000a;color:#ffb0b0;font-size:1.05cqw;padding:.35em .8em;animation:tip 8s forwards}
+@keyframes tip{0%,8%{opacity:0}16%,80%{opacity:1}100%{opacity:0}}
 @keyframes meterup{0%{transform:scale(1)}20%{transform:scale(1.08);background:#300a}100%{transform:scale(1)}}
 
 /* ── 최종 결산: 스토리 트리 (피그마 29:3, 1920 기준 좌표를 cqw로) ── */
