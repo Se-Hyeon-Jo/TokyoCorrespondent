@@ -364,7 +364,7 @@ function startClock(c, k) {                               // 갈림길 위 남�
 }
 function flash(o, cb) {                                   // 서울 발 속보: 한국에 닿는 선택 뒤, TV 속보 띠가 왼쪽에서 들어오고 속마음 한 줄(음성)을 말한 뒤 걷힌다. 클릭하면 바로
   const k = o.kr, el = document.createElement('div'); el.id = 'flash';
-  el.innerHTML = `<small>한국 · 이튿날 아침<i>${o.grade === 'A' ? '실제 보도를 바탕으로' : '가상 전개'}${k.src ? ` · ${esc(cite(k.src))}` : ''}</i></small><div class="h"><b>속보</b><span>${esc(k.head)}</span></div><div class="s"><span>${esc(k.sub)}</span></div>`;
+  el.innerHTML = `<small>한국 · ${esc(k.when || '이튿날 아침')}<i>${o.grade === 'A' ? '실제 보도를 바탕으로' : '가상 전개'}${k.src ? ` · ${esc(cite(k.src))}` : ''}</i></small><div class="h"><b>속보</b><span>${esc(k.head)}</span></div><div class="s"><span>${esc(k.sub)}</span></div>`;
   $('#stage').appendChild(el); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on'))); sfx('news', 0.6);
   let out = false; const done = () => { if (out) return; out = true; el.classList.remove('on'); setTimeout(() => el.remove(), 700); say(''); cb(); };
   waiting = done;
